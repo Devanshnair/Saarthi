@@ -1,8 +1,9 @@
-from fastapi import FastAPI, Depends, HTTPException, status
+from fastapi import FastAPI, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 import models, auth, database, schemas
+import cloudinary.uploader
 from routers import faq_generator
 
 app = FastAPI()
@@ -56,5 +57,33 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
     token = auth.create_access_token(data={"sub": str(user.id)})
     return {
         "access_token": token, 
-        "token_type": "bearer", 
+        "token_type": "bearer"
     }
+
+
+@app.post("/upload_document", response_model=schemas.DocumentOut)
+async def upload_document(file: UploadFile = File(...), db: Session = Depends(database.get_db), current_user: models.User = Depends(auth.get_current_user)):
+    ext = file.filename.split('.')[-1].lower()
+    allowed_exts = ["pdf", "docx", "txt", "csv", "md"]
+    if ext not in allowed_exts:
+        raise HTTPException(status_code=400, detail=f"Extension .{ext} not supported")
+    try:
+        upload_result = cloudinary.uploader.upload(
+            file.file,
+            folder=f"user_{current_user.id}_docs",
+            resource_type="auto"
+        ) 
+        storage_url = upload_result.get("secure_url")
+        new_doc = models.Document(
+            user_id=current_user.id,
+            file_name=file.filename,
+            file_type=ext,
+            storage_path=storage_url,
+            status="pending" 
+        )
+        db.add(new_doc)
+        db.commit()
+        db.refresh(new_doc)
+        return new_doc
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")

@@ -1,5 +1,6 @@
 from pydantic import BaseModel, ConfigDict, HttpUrl
 from typing import Optional
+from datetime import datetime
 
 class UserBase(BaseModel):
     username: str 
@@ -20,6 +21,18 @@ class UserOut(UserBase):
 class Token(BaseModel):
     access_token: str
     token_type: str
-    api_key: str
+    #api_key: str
+
+
+class DocumentOut(BaseModel):
+    id: int
+    file_name: str
+    file_type: str
+    storage_path: str
+    status: str
+    uploaded_at: datetime
+
+    model_config = ConfigDict(from_attributes=True)
+
 
 
