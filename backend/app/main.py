@@ -4,9 +4,14 @@ from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 import models, auth, database, schemas
 import cloudinary.uploader
+from qdrant_client import QdrantClient
+from qdrant_client.http import models as qdrant_models
 from routers import faq_generator, chat, faqs
 
 app = FastAPI()
+
+qdrant_client = QdrantClient(url="http://localhost:6333")
+COLLECTION_NAME = "AIPCSAS"
 
 app.add_middleware(
     CORSMiddleware, 
@@ -94,6 +99,34 @@ async def upload_document(file: UploadFile = File(...), db: Session = Depends(da
 def get_documents(db: Session = Depends(database.get_db), current_user: models.User = Depends(auth.get_current_user)):
     docs = db.query(models.Document).filter(models.Document.user_id == current_user.id).order_by(models.Document.uploaded_at.desc()).all()
     return docs
+
+@app.delete("/documents/{document_id}")
+def delete_document(document_id: int, db: Session = Depends(database.get_db), current_user: models.User = Depends(auth.get_current_user)):
+    doc = db.query(models.Document).filter(models.Document.id == document_id, models.Document.user_id == current_user.id).first()
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+    
+    # 1. Delete from Qdrant
+    try:
+        qdrant_client.delete(
+            collection_name=COLLECTION_NAME,
+            points_selector=qdrant_models.Filter(
+                must=[
+                    qdrant_models.FieldCondition(
+                        key="metadata.document_id",
+                        match=qdrant_models.MatchValue(value=document_id)
+                    )
+                ]
+            )
+        )
+    except Exception as e:
+        print(f"Error deleting from Qdrant: {e}")
+        # Continue deleting from DB even if Qdrant fails
+
+    # 2. Delete from Postgres
+    db.delete(doc)
+    db.commit()
+    return {"message": "Document deleted successfully"}
 
 @app.get("/me", response_model=schemas.UserOut)
 def read_users_me(current_user: models.User = Depends(auth.get_current_user)):

@@ -50,6 +50,29 @@ export default function DocumentsPage() {
     }
   };
 
+  const handleDelete = async (docId: number) => {
+    if (!confirm("Are you sure you want to delete this document? This will also remove it from the AI's knowledge base.")) return;
+    
+    try {
+      const token = localStorage.getItem("supportos_token");
+      const res = await fetch(`${BACKEND_URL}/documents/${docId}`, {
+        method: "DELETE",
+        headers: { "Authorization": `Bearer ${token}` }
+      });
+      
+      if (res.ok) {
+        toast.success("Document deleted successfully");
+        fetchDocs(); // Refresh list
+      } else {
+        const err = await res.json();
+        toast.error(`Delete failed: ${err.detail || "Unknown error"}`);
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("Network error during delete");
+    }
+  };
+
   useEffect(() => {
     fetchDocs();
   }, []);
@@ -246,8 +269,11 @@ export default function DocumentsPage() {
                         <a href={doc.storage_path} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Preview">
                           <Eye size={16} />
                         </a>
-                        {/* Make delete functional if you want to implement it later */}
-                        <button className="text-muted-foreground hover:text-danger transition-colors" aria-label="Delete">
+                        <button 
+                          onClick={() => handleDelete(doc.id)}
+                          className="text-muted-foreground hover:text-danger transition-colors" 
+                          aria-label="Delete"
+                        >
                           <Trash2 size={16} />
                         </button>
                       </td>

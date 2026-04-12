@@ -1,17 +1,44 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '@/store';
-import { fetchNextStep, setSource, setDocIds, resetGenerator, popStep, saveFAQs } from '@/store/faqGenerationSlice';
+import {
+  fetchNextStep,
+  setSource,
+  setDocIds,
+  setFaqCategory,
+  resetGenerator,
+  popStep,
+  saveFAQs,
+  type UIComponentBlock,
+} from '@/store/faqGenerationSlice';
 import { 
   Sparkles, FileText, Upload, ArrowRight, Loader2, Send, 
   CheckCircle2, ChevronDown, ChevronUp, Save, RotateCcw, 
-  Undo2, User, Bot, Clock, BrainCircuit, Search, Eye, X, Check
+  Undo2, User, Bot, Clock, BrainCircuit, Search, Eye, X, Check, Layers
 } from 'lucide-react';
+
+const CATEGORY_LABEL_BY_VALUE: Record<string, string> = {
+  all: 'All categories',
+  orders: 'Orders',
+  account: 'Account',
+  refunds: 'Refunds & billing',
+  shipping: 'Shipping & delivery',
+  technical: 'Technical',
+};
+
+function categoryLabelForSlug(slug: string): string {
+  return CATEGORY_LABEL_BY_VALUE[slug] ?? slug;
+}
+
+function postgresCategoryForSave(slug: string | null): string {
+  if (!slug || slug === 'all') return 'AI Generated';
+  return categoryLabelForSlug(slug);
+}
 
 export default function FAQGenerator() {
   const dispatch = useDispatch<AppDispatch>();
-  const { history, isLoading, error, selectedDocIds } = useSelector(
+  const { history, isLoading, error, selectedDocIds, faqCategory } = useSelector(
     (state: RootState) => state.faqGenerator
   );
 
@@ -22,6 +49,19 @@ export default function FAQGenerator() {
   const [previewDoc, setPreviewDoc] = useState<any>(null);
   const [selectedFAQIds, setSelectedFAQIds] = useState<string[]>([]);
   const [queuedFiles, setQueuedFiles] = useState<File[]>([]);
+  const bootstrapStarted = useRef(false);
+
+  const loadWizardBootstrap = useCallback(() => {
+    void dispatch(fetchNextStep(undefined));
+  }, [dispatch]);
+
+  // Load step 1 from the server (server-driven UI)
+  useEffect(() => {
+    if (history.length > 0) return;
+    if (bootstrapStarted.current) return;
+    bootstrapStarted.current = true;
+    loadWizardBootstrap();
+  }, [history.length, loadWizardBootstrap]);
 
   // Auto-scroll to bottom on new messages
   useEffect(() => {
@@ -46,7 +86,7 @@ export default function FAQGenerator() {
     if (selectedDocIds.length === docs.length) {
       dispatch(setDocIds([]));
     } else {
-      dispatch(setDocIds(docs.map(d => d.id)));
+      dispatch(setDocIds(docs.map((d) => String(d.id))));
     }
   };
 
@@ -78,7 +118,7 @@ export default function FAQGenerator() {
         });
         if (res.ok) {
           const data = await res.json();
-          uploadedDocIds.push(data.id);
+          uploadedDocIds.push(String(data.id));
         }
       }
       
@@ -101,6 +141,16 @@ export default function FAQGenerator() {
     if (!promptValue.trim()) return;
     dispatch(fetchNextStep({ prompt: promptValue }));
     setPromptValue("");
+  };
+
+  const handleCategorySelect = (value: string) => {
+    const label = categoryLabelForSlug(value);
+    dispatch(setFaqCategory(value));
+    void dispatch(
+      fetchNextStep({
+        prompt: `Category: ${label}`,
+      })
+    );
   };
 
   const handleGoBack = () => {
@@ -233,16 +283,26 @@ export default function FAQGenerator() {
                   </div>
                 )}
 
-                {msg.component && (
-                  <div className="mt-2 w-full max-w-2xl bg-surface-2 border border-[#2A2A2A] rounded-xl p-5 shadow-inner">
-                    {msg.component.type === 'choice_buttons' && (
+                {((): UIComponentBlock[] => {
+                  if (msg.components?.length) return msg.components;
+                  if (msg.component) return [msg.component];
+                  return [];
+                })().map((block, bi) => (
+                  <div
+                    key={`${msg.id}-ui-${bi}`}
+                    className="mt-2 w-full max-w-2xl bg-surface-2 border border-[#2A2A2A] rounded-xl p-5 shadow-inner"
+                  >
+                    {block.type === 'choice_buttons' && (
                       <div className="space-y-4">
-                        <p className="text-sm font-medium text-muted-foreground uppercase tracking-tight mb-2">Select an option:</p>
+                        <p className="text-sm font-medium text-muted-foreground uppercase tracking-tight mb-2">
+                          {(block.payload as { title?: string }).title || 'Select an option:'}
+                        </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {msg.component.payload.options.map((opt: any) => (
+                          {(block.payload as { options: { value: string; label: string }[] }).options.map((opt) => (
                             <button
                               key={opt.value}
-                              onClick={() => handleSourceSelect(opt.value)}
+                              type="button"
+                              onClick={() => handleSourceSelect(opt.value as 'existing_docs' | 'new_upload')}
                               className="flex items-center justify-between p-3.5 bg-surface border border-[#333] rounded-lg hover:border-pop hover:bg-pop/5 transition-all text-left group"
                             >
                               <div className="flex items-center gap-3">
@@ -256,68 +316,119 @@ export default function FAQGenerator() {
                       </div>
                     )}
 
-                    {msg.component.type === 'document_selector' && (
+                    {block.type === 'category_selector' && (
+                      <div className="space-y-4">
+                        <div className="flex items-center gap-3 mb-1">
+                          <div className="w-8 h-8 rounded-full bg-pop/10 flex items-center justify-center">
+                            <Layers size={16} className="text-pop" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold">
+                              {(block.payload as { title?: string }).title || 'FAQ category'}
+                            </p>
+                            {(block.payload as { description?: string }).description && (
+                              <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
+                                {(block.payload as { description: string }).description}
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {(block.payload as { categories: { value: string; label: string }[] }).categories.map(
+                            (opt) => (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                onClick={() => handleCategorySelect(opt.value)}
+                                className={`flex items-center justify-between px-3 py-2.5 rounded-lg border text-left text-sm font-medium transition-all ${
+                                  faqCategory === opt.value
+                                    ? 'border-pop bg-pop/10 text-pop'
+                                    : 'border-[#333] bg-surface hover:border-pop/50 text-foreground'
+                                }`}
+                              >
+                                <span>{opt.label}</span>
+                                <ArrowRight size={14} className="opacity-40" />
+                              </button>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    )}
+
+                    {block.type === 'document_selector' && (
                       <div className="space-y-4">
                         <div className="flex flex-col gap-3">
                           <div className="flex items-center justify-between">
-                            <h4 className="text-sm font-semibold">{msg.component.payload.title} ({msg.component.payload.documents?.length || 0})</h4>
+                            <h4 className="text-sm font-semibold">
+                              {(block.payload as { title?: string }).title || 'Documents'} (
+                              {(block.payload as { documents?: unknown[] }).documents?.length || 0})
+                            </h4>
                             <div className="flex items-center gap-3">
-                               <button 
-                                onClick={() => handleSelectAllDocs(msg.component.payload.documents || [])}
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  handleSelectAllDocs((block.payload as { documents: { id: string }[] }).documents || [])
+                                }
                                 className="text-[10px] text-pop hover:underline uppercase font-bold tracking-widest"
-                               >
-                                 {selectedDocIds.length === msg.component.payload.documents?.length ? 'Deselect All' : 'Select All'}
-                               </button>
-                               <span className="text-[10px] text-muted-foreground uppercase">{selectedDocIds.length} Selected</span>
+                              >
+                                {selectedDocIds.length === (block.payload as { documents?: { id: string }[] }).documents?.length
+                                  ? 'Deselect All'
+                                  : 'Select All'}
+                              </button>
+                              <span className="text-[10px] text-muted-foreground uppercase">{selectedDocIds.length} Selected</span>
                             </div>
                           </div>
-                          
-                          {/* Selector Search */}
+
                           <div className="relative">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-faint" size={14} />
-                            <input 
+                            <input
                               type="text"
                               value={docSearch}
                               onChange={(e) => setDocSearch(e.target.value)}
-                              placeholder="Search 35+ documents..."
+                              placeholder="Search documents…"
                               className="w-full bg-surface border border-[#333] rounded-lg pl-9 pr-4 py-2 text-xs focus:outline-none focus:border-pop transition-all"
                             />
                           </div>
                         </div>
 
                         <div className="grid grid-cols-1 gap-1.5 max-h-60 overflow-y-auto pr-2 custom-scrollbar">
-                          {msg.component.payload.documents
-                            ?.filter((doc: any) => doc.name.toLowerCase().includes(docSearch.toLowerCase()))
-                            .map((doc: any) => (
+                          {(block.payload as { documents?: { id: string; name: string; type?: string; size?: string }[] })
+                            .documents?.filter((doc) => doc.name.toLowerCase().includes(docSearch.toLowerCase()))
+                            .map((doc) => (
                               <div
                                 key={doc.id}
                                 className={`flex items-center gap-3 p-2.5 rounded-lg border transition-all group ${
-                                  selectedDocIds.includes(doc.id) 
-                                    ? 'bg-pop/5 border-pop/40 shadow-inner' 
+                                  selectedDocIds.includes(doc.id)
+                                    ? 'bg-pop/5 border-pop/40 shadow-inner'
                                     : 'bg-surface border-[#333] hover:border-[#444]'
                                 }`}
                               >
-                                <div 
+                                <div
                                   onClick={() => handleDocToggle(doc.id)}
                                   className={`w-4 h-4 rounded border flex items-center justify-center cursor-pointer transition-colors ${
                                     selectedDocIds.includes(doc.id) ? 'bg-pop border-pop' : 'border-[#444] bg-surface-2'
                                   }`}
                                 >
-                                  {selectedDocIds.includes(doc.id) && <Check size={12} className="text-primary-foreground font-bold" />}
+                                  {selectedDocIds.includes(doc.id) && (
+                                    <Check size={12} className="text-primary-foreground font-bold" />
+                                  )}
                                 </div>
-                                
+
                                 <FileText size={16} className={selectedDocIds.includes(doc.id) ? 'text-pop' : 'text-muted-foreground'} />
-                                
+
                                 <div className="flex-1 min-w-0 pointer-events-none">
                                   <p className="text-xs font-medium truncate">{doc.name}</p>
-                                  <p className="text-[10px] text-muted-faint">{doc.size} • {doc.type}</p>
+                                  <p className="text-[10px] text-muted-faint">
+                                    {[doc.size, doc.type].filter(Boolean).join(' • ') || 'Indexed'}
+                                  </p>
                                 </div>
 
                                 <div className="flex items-center gap-1 opacity-10 sm:opacity-0 group-hover:opacity-100 transition-opacity">
-                                  <button 
+                                  <button
+                                    type="button"
                                     onClick={() => setPreviewDoc(doc)}
                                     className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-surface-2 rounded"
-                                    title="Preview content"
+                                    title="Preview (filename only until preview API exists)"
                                   >
                                     <Eye size={14} />
                                   </button>
@@ -329,6 +440,7 @@ export default function FAQGenerator() {
                         {selectedDocIds.length > 0 && (
                           <div className="pt-2 border-t border-[#333] flex justify-end">
                             <button
+                              type="button"
                               onClick={handleConfirmDocs}
                               className="flex items-center gap-2 px-4 py-2 bg-pop text-primary-foreground rounded-lg text-xs font-bold shadow-lg hover:bg-pop-muted transition-all"
                             >
@@ -339,29 +451,32 @@ export default function FAQGenerator() {
                       </div>
                     )}
 
-                    {msg.component.type === 'input_prompt' && (
-                       <div className="space-y-4">
+                    {block.type === 'input_prompt' && (
+                      <div className="space-y-4">
                         <div className="flex items-center gap-3 mb-1">
                           <div className="w-8 h-8 rounded-full bg-pop/10 flex items-center justify-center">
                             <Sparkles size={16} className="text-pop" />
                           </div>
-                          <p className="text-sm font-semibold">{msg.component.payload.title}</p>
+                          <p className="text-sm font-semibold">
+                            {(block.payload as { title?: string; label?: string }).title ||
+                              (block.payload as { label?: string }).label}
+                          </p>
                         </div>
-                        
+
                         <div className="pl-11 space-y-4">
-                          <div 
+                          <div
                             className="p-6 border-2 border-dashed border-[#333] rounded-xl flex flex-col items-center justify-center text-center group hover:border-pop/30 hover:bg-pop/5 transition-all cursor-pointer relative overflow-hidden"
                             onClick={() => fileInputRef.current?.click()}
                           >
-                            <input 
-                              type="file" 
-                              ref={fileInputRef} 
-                              className="hidden" 
+                            <input
+                              type="file"
+                              ref={fileInputRef}
+                              className="hidden"
                               multiple
                               accept=".pdf,.docx,.txt,.csv"
                               onChange={(e) => {
                                 if (e.target.files && e.target.files.length > 0) {
-                                  setQueuedFiles(prev => [...prev, ...Array.from(e.target.files as FileList)]);
+                                  setQueuedFiles((prev) => [...prev, ...Array.from(e.target.files as FileList)]);
                                 }
                               }}
                             />
@@ -373,25 +488,33 @@ export default function FAQGenerator() {
                           </div>
 
                           {queuedFiles.length > 0 && (
-                            <motion.div 
+                            <motion.div
                               initial={{ opacity: 0, height: 0 }}
                               animate={{ opacity: 1, height: 'auto' }}
                               className="bg-surface border border-[#333] rounded-lg p-3 space-y-3"
                             >
                               <h5 className="text-xs font-semibold flex items-center justify-between">
                                 Ready for extraction
-                                <span className="text-[10px] bg-pop/10 text-pop px-2 py-0.5 rounded-full">{queuedFiles.length} file(s)</span>
+                                <span className="text-[10px] bg-pop/10 text-pop px-2 py-0.5 rounded-full">
+                                  {queuedFiles.length} file(s)
+                                </span>
                               </h5>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 {queuedFiles.map((file, idx) => (
-                                  <div key={idx} className="flex items-center gap-2 p-2 border border-[#2A2A2A] rounded bg-surface-2 text-[11px] group">
+                                  <div
+                                    key={`${file.name}-${idx}`}
+                                    className="flex items-center gap-2 p-2 border border-[#2A2A2A] rounded bg-surface-2 text-[11px] group"
+                                  >
                                     <FileText size={12} className="text-pop min-w-max" />
-                                    <span className="truncate flex-1" title={file.name}>{file.name}</span>
-                                    <button 
+                                    <span className="truncate flex-1" title={file.name}>
+                                      {file.name}
+                                    </span>
+                                    <button
+                                      type="button"
                                       onClick={(e) => {
                                         e.stopPropagation();
-                                        setQueuedFiles(prev => prev.filter((_, i) => i !== idx));
-                                      }} 
+                                        setQueuedFiles((prev) => prev.filter((_, i) => i !== idx));
+                                      }}
                                       className="text-muted-foreground hover:text-danger opacity-0 group-hover:opacity-100 transition-opacity min-w-max p-1"
                                       title="Remove"
                                     >
@@ -400,12 +523,13 @@ export default function FAQGenerator() {
                                   </div>
                                 ))}
                               </div>
-                              <button 
-                                  onClick={handleUploadAndAnalyze}
-                                  disabled={isLoading || isUploading}
-                                  className="w-full py-2 bg-pop text-primary-foreground font-bold text-xs rounded-md shadow-lg flex items-center justify-center gap-2 hover:bg-pop/90 transition-all disabled:opacity-70 disabled:grayscale"
-                                >
-                                  {isUploading ? "Uploading & Analyzing..." : "Confirm & Analyze"} <ArrowRight size={14} />
+                              <button
+                                type="button"
+                                onClick={handleUploadAndAnalyze}
+                                disabled={isLoading || isUploading}
+                                className="w-full py-2 bg-pop text-primary-foreground font-bold text-xs rounded-md shadow-lg flex items-center justify-center gap-2 hover:bg-pop/90 transition-all disabled:opacity-70 disabled:grayscale"
+                              >
+                                {isUploading ? 'Uploading & Analyzing...' : 'Confirm & Analyze'} <ArrowRight size={14} />
                               </button>
                             </motion.div>
                           )}
@@ -413,50 +537,73 @@ export default function FAQGenerator() {
                           <div className="flex items-start gap-3 p-3 bg-surface border border-[#333] rounded-lg">
                             <Clock size={16} className="text-muted-faint mt-0.5" />
                             <div>
-                               <p className="text-[11px] font-medium text-muted-foreground">Or provide details in chat:</p>
-                               <p className="text-[10px] text-muted-faint italic leading-relaxed mt-0.5">
-                                 {msg.component.payload.description || "Be specific as possible for better extraction results."}
-                               </p>
+                              <p className="text-[11px] font-medium text-muted-foreground">Or provide details in chat:</p>
+                              <p className="text-[10px] text-muted-faint italic leading-relaxed mt-0.5">
+                                {(block.payload as { description?: string }).description ||
+                                  'Be as specific as possible for better extraction results.'}
+                              </p>
                             </div>
                           </div>
                         </div>
                       </div>
                     )}
 
-                    {msg.component.type === 'faq_list' && (
-                       <div className="space-y-4">
+                    {block.type === 'faq_list' && (
+                      <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <h4 className="text-sm font-semibold">Review Findings ({msg.component.payload.faqs.length})</h4>
+                          <h4 className="text-sm font-semibold">
+                            Review Findings ({(block.payload as { faqs: { id?: string }[] }).faqs.length})
+                          </h4>
                           <div className="flex items-center gap-2">
-                            <button 
+                            <button
+                              type="button"
                               onClick={() => {
-                                if (selectedFAQIds.length === msg.component.payload.faqs.length) {
+                                const faqs = (block.payload as { faqs: { id?: string }[] }).faqs;
+                                if (selectedFAQIds.length === faqs.length) {
                                   setSelectedFAQIds([]);
                                 } else {
-                                  setSelectedFAQIds(msg.component.payload.faqs.map((f: any) => f.id));
+                                  setSelectedFAQIds(faqs.map((f, i) => f.id || `f-${i}`));
                                 }
                               }}
                               className="text-[10px] text-pop hover:underline uppercase font-bold tracking-widest pl-2 pr-4"
                             >
-                              {selectedFAQIds.length === msg.component.payload.faqs.length ? 'Clear' : 'Select All'}
+                              {selectedFAQIds.length === (block.payload as { faqs: unknown[] }).faqs.length
+                                ? 'Clear'
+                                : 'Select All'}
                             </button>
                             <button
-                              onClick={() => { setSelectedFAQIds([]); dispatch(fetchNextStep({ prompt: "Discard these drafts and try something else." })) }}
+                              type="button"
+                              onClick={() => {
+                                setSelectedFAQIds([]);
+                                void dispatch(
+                                  fetchNextStep({ prompt: 'Discard these drafts and try something else.' })
+                                );
+                              }}
                               className="text-xs bg-surface-2 text-foreground px-3 py-2 rounded-lg font-bold flex items-center border border-[#333] hover:bg-[#333] transition-all"
                             >
                               Discard
                             </button>
-                            <button 
-                                onClick={async () => {
-                                  try {
-                                    const faqsToSave = msg.component.payload.faqs.filter((f: any, idx: number) => selectedFAQIds.includes(f.id || `f-${idx}`));
-                                    await dispatch(saveFAQs(faqsToSave)).unwrap();
-                                    dispatch(fetchNextStep({ prompt: `Approve ${selectedFAQIds.length} selected FAQs` }));
-                                    setSelectedFAQIds([]);
-                                  } catch(e) {
-                                    console.error(e);
-                                  }
-                                }} 
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  const faqs = (block.payload as { faqs: { id?: string }[] }).faqs;
+                                  const faqsToSave = faqs.filter((f, idx) =>
+                                    selectedFAQIds.includes(f.id || `f-${idx}`)
+                                  );
+                                  await dispatch(
+                                    saveFAQs({
+                                      faqs: faqsToSave,
+                                      defaultCategory: postgresCategoryForSave(faqCategory),
+                                    })
+                                  ).unwrap();
+                                  const n = selectedFAQIds.length;
+                                  void dispatch(fetchNextStep({ prompt: `Approve ${n} selected FAQs` }));
+                                  setSelectedFAQIds([]);
+                                } catch (e) {
+                                  console.error(e);
+                                }
+                              }}
                               disabled={selectedFAQIds.length === 0}
                               className="text-xs bg-pop text-primary-foreground px-4 py-2 rounded-lg font-bold flex items-center gap-2 shadow-lg disabled:opacity-50 disabled:grayscale transition-all"
                             >
@@ -465,46 +612,57 @@ export default function FAQGenerator() {
                           </div>
                         </div>
                         <div className="space-y-3 max-h-80 overflow-y-auto custom-scrollbar pr-2">
-                          {msg.component.payload.faqs?.map((faq: any, i: number) => (
-                            <div 
-                              key={faq.id || i} 
-                              onClick={() => {
-                                const id = faq.id || `f-${i}`;
-                                setSelectedFAQIds(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
-                              }}
-                              className={`p-4 rounded-xl border transition-all cursor-pointer group flex gap-3 ${
-                                selectedFAQIds.includes(faq.id || `f-${i}`)
-                                  ? 'bg-pop/5 border-pop/40 shadow-inner'
-                                  : 'bg-surface border-[#333] hover:border-[#444]'
-                              }`}
-                            >
-                              <div className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-colors flex-shrink-0 ${
-                                selectedFAQIds.includes(faq.id || `f-${i}`) ? 'bg-pop border-pop' : 'border-[#444] bg-surface-2'
-                              }`}>
-                                {selectedFAQIds.includes(faq.id || `f-${i}`) && <Check size={12} className="text-primary-foreground font-bold" />}
+                          {(block.payload as { faqs: { id?: string; question: string; answer: string; category?: string }[] }).faqs?.map(
+                            (faq, i) => (
+                              <div
+                                key={faq.id || i}
+                                onClick={() => {
+                                  const id = faq.id || `f-${i}`;
+                                  setSelectedFAQIds((prev) =>
+                                    prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+                                  );
+                                }}
+                                className={`p-4 rounded-xl border transition-all cursor-pointer group flex gap-3 ${
+                                  selectedFAQIds.includes(faq.id || `f-${i}`)
+                                    ? 'bg-pop/5 border-pop/40 shadow-inner'
+                                    : 'bg-surface border-[#333] hover:border-[#444]'
+                                }`}
+                              >
+                                <div
+                                  className={`mt-0.5 w-4 h-4 rounded border flex items-center justify-center transition-colors flex-shrink-0 ${
+                                    selectedFAQIds.includes(faq.id || `f-${i}`)
+                                      ? 'bg-pop border-pop'
+                                      : 'border-[#444] bg-surface-2'
+                                  }`}
+                                >
+                                  {selectedFAQIds.includes(faq.id || `f-${i}`) && (
+                                    <Check size={12} className="text-primary-foreground font-bold" />
+                                  )}
+                                </div>
+                                <div className="flex-1">
+                                  <p className="font-semibold text-[13px] text-foreground mb-1.5 flex items-center justify-between">
+                                    Q: {faq.question}
+                                    <span className="text-[10px] bg-surface-2 text-muted-foreground px-2 py-0.5 rounded-full uppercase tracking-tighter">
+                                      {faq.category || 'General'}
+                                    </span>
+                                  </p>
+                                  <p className="text-muted-foreground text-xs leading-relaxed">A: {faq.answer}</p>
+                                </div>
                               </div>
-                              <div className="flex-1">
-                                <p className="font-semibold text-[13px] text-foreground mb-1.5 flex items-center justify-between">
-                                  Q: {faq.question}
-                                  <span className="text-[10px] bg-surface-2 text-muted-foreground px-2 py-0.5 rounded-full uppercase tracking-tighter">
-                                    {faq.category || 'General'}
-                                  </span>
-                                </p>
-                                <p className="text-muted-foreground text-xs leading-relaxed">A: {faq.answer}</p>
-                              </div>
-                            </div>
-                          ))}
+                            )
+                          )}
                         </div>
                       </div>
                     )}
 
-                    {msg.component.type === 'confirmation' && (
+                    {block.type === 'confirmation' && (
                       <div className="text-center py-4">
                         <div className="w-12 h-12 bg-success/10 rounded-full flex items-center justify-center mx-auto mb-3">
                           <CheckCircle2 className="text-success" size={24} />
                         </div>
-                        <p className="text-sm font-medium">{msg.component.payload.message}</p>
-                        <button 
+                        <p className="text-sm font-medium">{(block.payload as { message: string }).message}</p>
+                        <button
+                          type="button"
                           onClick={() => dispatch(resetGenerator())}
                           className="mt-4 text-xs text-pop hover:underline flex items-center justify-center gap-1 mx-auto"
                         >
@@ -513,7 +671,7 @@ export default function FAQGenerator() {
                       </div>
                     )}
                   </div>
-                )}
+                ))}
                 
                 <div className={`text-[10px] text-muted-foreground mt-1 flex items-center gap-1 ${msg.role === 'user' ? 'flex-row-reverse' : ''}`}>
                   <Clock size={10} />
@@ -548,10 +706,22 @@ export default function FAQGenerator() {
           )}
 
           {error && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex justify-center">
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center gap-2">
               <div className="bg-danger/10 text-danger text-xs px-4 py-2 rounded-full border border-danger/20">
                 {error}
               </div>
+              {history.length === 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    bootstrapStarted.current = false;
+                    loadWizardBootstrap();
+                  }}
+                  className="text-xs text-pop hover:underline"
+                >
+                  Retry
+                </button>
+              )}
             </motion.div>
           )}
         </AnimatePresence>

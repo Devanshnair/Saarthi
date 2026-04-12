@@ -1,15 +1,16 @@
-import os
 import json
-import uuid
+import os
+import re
+from typing import Any, List, Optional, Tuple
+
 import google.generativeai as genai
-from qdrant_client import QdrantClient
-from qdrant_client.models import Filter, FieldCondition, MatchValue, MatchAny
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from dotenv import load_dotenv
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from qdrant_client import QdrantClient
+from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue, MinShould
 
 load_dotenv()
 
-# Initialize GenAI
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 model = genai.GenerativeModel("gemini-flash-latest")
 
@@ -17,11 +18,147 @@ qdrant = QdrantClient(url="http://localhost:6333")
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 COLLECTION_NAME = "AIPCSAS"
 
+_MAX_CONTEXT_CHARS = 48_000
+
+
+def _category_is_restricted(faq_category: Optional[str]) -> bool:
+    if not faq_category:
+        return False
+    return faq_category.strip().lower() not in ("all", "none", "")
+
+
+def _category_instruction(company_name: str, faq_category: Optional[str]) -> Tuple[str, str]:
+    """
+    Returns (instruction_block, human_label) for prompts.
+    """
+    slug = (faq_category or "all").strip().lower()
+    labels = {
+        "all": "All categories",
+        "orders": "Orders",
+        "account": "Account",
+        "refunds": "Refunds & billing",
+        "shipping": "Shipping & delivery",
+        "technical": "Technical",
+    }
+    label = labels.get(slug, slug.replace("_", " ").title())
+    if not _category_is_restricted(faq_category):
+        return (
+            f'Generate FAQs across any themes that appear in the context for "{company_name}".',
+            label,
+        )
+    return (
+        f'The user chose category "{label}". Only output FAQ pairs that are clearly about this category '
+        f'and are directly supported by the context for "{company_name}". '
+        "If the context contains no usable information for this category, return exactly an empty JSON array [] "
+        "with no other keys or text.",
+        label,
+    )
+
+
+def _chunk_text_from_payload(payload: Any) -> str:
+    if not isinstance(payload, dict):
+        return ""
+    text = payload.get("page_content") or payload.get("text") or payload.get("content")
+    if isinstance(text, str) and text.strip():
+        return text
+    meta = payload.get("metadata")
+    if isinstance(meta, dict):
+        inner = meta.get("page_content") or meta.get("text")
+        if isinstance(inner, str) and inner.strip():
+            return inner
+    return ""
+
+
+def _document_id_from_payload(payload: Any) -> Optional[int]:
+    if not isinstance(payload, dict):
+        return None
+    meta = payload.get("metadata")
+    if not isinstance(meta, dict):
+        return None
+    did = meta.get("document_id")
+    if did is None:
+        return None
+    try:
+        return int(did)
+    except (TypeError, ValueError):
+        return None
+
+
+def _safe_gemini_text(response: Any) -> str:
+    """Avoid exceptions on blocked / empty candidates; return raw model text."""
+    try:
+        if getattr(response, "candidates", None) is not None and len(response.candidates) == 0:
+            return ""
+        t = getattr(response, "text", None)
+        return (t or "").strip()
+    except Exception as e:
+        print(f"Gemini response.text unavailable: {e}")
+        return ""
+
+
+def _coerce_faq_dict(obj: Any) -> Optional[dict]:
+    if not isinstance(obj, dict):
+        return None
+    q = obj.get("question") or obj.get("Question") or obj.get("q")
+    a = obj.get("answer") or obj.get("Answer") or obj.get("a")
+    if q is None or a is None:
+        return None
+    qs, ans = str(q).strip(), str(a).strip()
+    if not qs and not ans:
+        return None
+    return {"question": qs, "answer": ans}
+
+
+def _parse_json_faq_list(raw: str) -> List[dict]:
+    """Parse Gemini output into a list of {question, answer} dicts."""
+    text = (raw or "").strip()
+    for prefix in ("```json", "```JSON", "```"):
+        if text.startswith(prefix):
+            text = text[len(prefix) :].strip()
+    if text.endswith("```"):
+        text = text[:-3].strip()
+
+    def _extract_list(data: Any) -> List[dict]:
+        if isinstance(data, list):
+            out: List[dict] = []
+            for x in data:
+                coerced = _coerce_faq_dict(x)
+                if coerced:
+                    out.append(coerced)
+            return out
+        if isinstance(data, dict):
+            for key in ("faqs", "questions", "items", "data", "results"):
+                if key in data and isinstance(data[key], list):
+                    return _extract_list(data[key])
+            coerced = _coerce_faq_dict(data)
+            return [coerced] if coerced else []
+        return []
+
+    try:
+        return _extract_list(json.loads(text))
+    except json.JSONDecodeError:
+        pass
+
+    match = re.search(r"\[[\s\S]*\]", text)
+    if match:
+        try:
+            return _extract_list(json.loads(match.group(0)))
+        except json.JSONDecodeError:
+            pass
+    return []
+
+
+def _faq_generation_config() -> Any:
+    """Prefer strict JSON array output when the SDK supports it."""
+    try:
+        return genai.GenerationConfig(response_mime_type="application/json")
+    except Exception:
+        return None
+
+
 async def retrieve_and_answer(message: str, user_id: int, company_name: str) -> str:
-    # 1. Embed the query
     query_vector = embeddings.embed_query(message)
 
-    # 2. Query Qdrant with tenant filter
     try:
         search_result = qdrant.query_points(
             collection_name=COLLECTION_NAME,
@@ -30,24 +167,24 @@ async def retrieve_and_answer(message: str, user_id: int, company_name: str) -> 
                 must=[
                     FieldCondition(
                         key="metadata.user_id",
-                        match=MatchValue(value=user_id)
+                        match=MatchValue(value=user_id),
                     )
                 ]
             ),
-            limit=3
+            limit=3,
         )
-        
-        # 3. Extract text from chunks
-        context_chunks = [hit.payload.get("page_content", "") for hit in search_result.points]
-        context_text = "\n\n---\n\n".join(context_chunks)
-        
+
+        context_chunks = [
+            _chunk_text_from_payload(hit.payload) for hit in search_result.points
+        ]
+        context_text = "\n\n---\n\n".join(t for t in context_chunks if t)
+
     except Exception as e:
         print(f"Qdrant Search Error: {e}")
         context_text = ""
 
-    # 4. Construct prompt
     prompt = f"""You are a helpful customer support AI agent for {company_name}.
-    
+
 Answer the user's question using ONLY the provided context. If the answer is not contained in the context, politely say that you don't have that information.
 
 Context from Knowledge Base:
@@ -57,57 +194,157 @@ User's Question: {message}
 
 Answer:"""
 
-    # 5. Call LLM
     response = model.generate_content(prompt)
-    return response.text
-async def generate_faqs_from_docs(document_ids: list[str], user_id: int) -> list[dict]:
-    try:
-        from qdrant_client.models import CountResult
-        
-        # Scroll points doesn't exist? Yeah it's scroll
-        result = qdrant.scroll(
-            collection_name=COLLECTION_NAME,
-            scroll_filter=Filter(
-                must=[
-                    FieldCondition(
-                        key="metadata.user_id",
-                        match=MatchValue(value=user_id)
-                    ),
-                    FieldCondition(
-                        key="metadata.document_id",
-                        match=MatchAny(any=document_ids)
-                    )
-                ]
+    return _safe_gemini_text(response) or "I could not generate a reply."
+
+
+def _scroll_chunks_for_documents(document_ids: List[int], user_id: int) -> List[str]:
+    """Retrieve all stored chunks for the given documents (tenant-scoped)."""
+    if not document_ids:
+        return []
+
+    id_set = set(document_ids)
+    # MatchAny requires a homogeneous list (all int or all str), not mixed.
+    unique_int_ids = list(dict.fromkeys(document_ids))
+    unique_str_ids = [str(i) for i in unique_int_ids]
+
+    scroll_filter = Filter(
+        must=[
+            FieldCondition(
+                key="metadata.user_id",
+                match=MatchValue(value=user_id),
             ),
-            limit=20
-        )[0]
-        
-        context_chunks = [hit.payload.get("page_content", "") for hit in result]
-        context_text = "\n\n---\n\n".join(context_chunks)
+        ],
+        min_should=MinShould(
+            conditions=[
+                FieldCondition(
+                    key="metadata.document_id",
+                    match=MatchAny(any=unique_int_ids),
+                ),
+                FieldCondition(
+                    key="metadata.document_id",
+                    match=MatchAny(any=unique_str_ids),
+                ),
+            ],
+            min_count=1,
+        ),
+    )
 
-        if not context_text.strip():
-            # If documents haven't finished crawling into Qdrant yet
-            return [{"question": "Document Processing", "answer": "The selected documents are currently being indexed. Please try extracting FAQs again in a few moments once they appear as 'Active' in your Documents tab."}]
+    texts: List[str] = []
+    offset = None
+    while True:
+        points, offset = qdrant.scroll(
+            collection_name=COLLECTION_NAME,
+            scroll_filter=scroll_filter,
+            limit=256,
+            offset=offset,
+            with_payload=True,
+        )
+        for hit in points:
+            t = _chunk_text_from_payload(hit.payload)
+            if t:
+                texts.append(t)
+        if offset is None:
+            break
 
-        prompt = f'''Generate 5 helpful Frequently Asked Questions (FAQs) based ONLY on the following text context from a knowledge base.
-Return the output strictly in the following JSON format without any markdown code block wrappers:
-[
-  {{"question": "What is...", "answer": "It is..."}}
-]
+    # Fallback: some indexed points may not match MatchAny (type mismatch in Qdrant).
+    if not texts:
+        offset = None
+        while True:
+            points, offset = qdrant.scroll(
+                collection_name=COLLECTION_NAME,
+                scroll_filter=Filter(
+                    must=[
+                        FieldCondition(
+                            key="metadata.user_id",
+                            match=MatchValue(value=user_id),
+                        ),
+                    ]
+                ),
+                limit=256,
+                offset=offset,
+                with_payload=True,
+            )
+            for hit in points:
+                did = _document_id_from_payload(hit.payload)
+                if did is not None and did in id_set:
+                    t = _chunk_text_from_payload(hit.payload)
+                    if t:
+                        texts.append(t)
+            if offset is None:
+                break
+
+    return texts
+
+
+async def generate_faqs_from_docs(
+    document_ids: List[str],
+    user_id: int,
+    company_name: str,
+    faq_category: Optional[str] = None,
+) -> List[dict]:
+    try:
+        int_ids: List[int] = []
+        for x in document_ids:
+            try:
+                int_ids.append(int(x))
+            except (TypeError, ValueError):
+                continue
+        if not int_ids:
+            return []
+
+        chunk_texts = _scroll_chunks_for_documents(int_ids, user_id)
+        joined = "\n\n---\n\n".join(chunk_texts)
+
+        if not joined.strip():
+            return [
+                {
+                    "question": "Document processing",
+                    "answer": "No indexed text was found for the selected documents. "
+                    "Confirm they are marked Active in Documents and try again after indexing finishes.",
+                }
+            ]
+
+        if len(joined) > _MAX_CONTEXT_CHARS:
+            joined = joined[:_MAX_CONTEXT_CHARS] + "\n\n[Context truncated for length.]"
+
+        cat_block, cat_label = _category_instruction(company_name, faq_category)
+        prompt = f"""You are a knowledge-base editor for "{company_name}".
+Generate up to 8 clear, accurate FAQ pairs from ONLY the following context.
+Each answer must be grounded in the context; do not invent policies.
+
+{cat_block}
+
+Return a JSON array of objects. Each object must use exactly these keys: "question" and "answer" (strings).
 
 Context:
-{context_text}
-'''
-        response = model.generate_content(prompt)
-        text = response.text.strip()
-        if text.startswith('`json'): text = text[7:]
-        if text.endswith('`'): text = text[:-3]
-        return json.loads(text.strip())
+{joined}
+"""
+        gcfg = _faq_generation_config()
+        if gcfg is not None:
+            try:
+                response = model.generate_content(prompt, generation_config=gcfg)
+            except Exception:
+                response = model.generate_content(prompt)
+        else:
+            response = model.generate_content(prompt)
+        raw = _safe_gemini_text(response)
+        parsed = _parse_json_faq_list(raw)
+        if parsed:
+            return parsed
+        print(f"FAQ doc-gen: empty parse. Model output preview: {raw[:500]!r}")
+        return []
     except Exception as e:
         print(f"FAQ Generation Error: {e}")
         return []
 
-async def generate_faqs_from_topic(topic: str, user_id: int) -> list[dict]:
+
+async def generate_faqs_from_topic(
+    topic: str,
+    user_id: int,
+    company_name: str,
+    faq_category: Optional[str] = None,
+) -> List[dict]:
     try:
         query_vector = embeddings.embed_query(topic)
         search_result = qdrant.query_points(
@@ -117,31 +354,62 @@ async def generate_faqs_from_topic(topic: str, user_id: int) -> list[dict]:
                 must=[
                     FieldCondition(
                         key="metadata.user_id",
-                        match=MatchValue(value=user_id)
+                        match=MatchValue(value=user_id),
                     )
                 ]
             ),
-            limit=10
+            limit=12,
         )
 
-        context_chunks = [hit.payload.get("page_content", "") for hit in search_result.points]
-        context_text = "\n\n---\n\n".join(context_chunks)
-        
-        prompt = f'''You are generating FAQs for a specific topic: "{topic}".
-Generate up to 5 highly relevant Frequently Asked Questions (FAQs) based on the provided topic and the context from the knowledge base (if available).
-Return the output strictly in the following JSON format without any markdown code block wrappers:
-[
-  {{"question": "What is...", "answer": "It is..."}}
-]
+        context_chunks = [
+            _chunk_text_from_payload(hit.payload) for hit in search_result.points
+        ]
+        context_text = "\n\n---\n\n".join(t for t in context_chunks if t)
+        if len(context_text) > _MAX_CONTEXT_CHARS:
+            context_text = context_text[:_MAX_CONTEXT_CHARS] + "\n\n[Context truncated.]"
 
-Context:
-{context_text if context_text.strip() else 'No relevant documents found. Generate logical FAQs based solely on the topic and general support knowledge.'}
-'''
-        response = model.generate_content(prompt)
-        text = response.text.strip()
-        if text.startswith('`json'): text = text[7:]
-        if text.endswith('`'): text = text[:-3]
-        return json.loads(text.strip())
+        cat_block, cat_label = _category_instruction(company_name, faq_category)
+        restrict = _category_is_restricted(faq_category)
+        empty_ctx = not context_text.strip()
+        topic_line = f'User topic / query: "{topic}".'
+        if restrict:
+            grounding = (
+                "Use only the knowledge-base context below. Each FAQ must be clearly about BOTH the user topic "
+                f'and the category "{cat_label}". If nothing in the context supports that combination, '
+                "return exactly an empty JSON array []."
+            )
+        else:
+            grounding = (
+                "Generate up to 8 FAQ pairs grounded in the context when possible. "
+                "If the context is empty or insufficient, you may give one brief FAQ stating that documentation "
+                "was not found; avoid inventing company-specific policies."
+            )
+
+        prompt = f"""You are a knowledge-base editor for "{company_name}".
+{topic_line}
+
+{cat_block}
+{grounding}
+
+Return a JSON array of objects. Each object must use exactly these keys: "question" and "answer" (strings).
+
+Context from knowledge base:
+{context_text if not empty_ctx else "(no matching chunks.)"}
+"""
+        gcfg = _faq_generation_config()
+        if gcfg is not None:
+            try:
+                response = model.generate_content(prompt, generation_config=gcfg)
+            except Exception:
+                response = model.generate_content(prompt)
+        else:
+            response = model.generate_content(prompt)
+        raw = _safe_gemini_text(response)
+        parsed = _parse_json_faq_list(raw)
+        if parsed:
+            return parsed
+        print(f"FAQ topic-gen: empty parse. Model output preview: {raw[:500]!r}")
+        return []
     except Exception as e:
         print(f"FAQ Generation from Topic Error: {e}")
         return []
