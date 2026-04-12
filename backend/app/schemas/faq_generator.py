@@ -1,8 +1,5 @@
 from pydantic import BaseModel, Field
 from typing import List, Optional, Union, Literal
-from uuid import UUID
-
-# --- Component Payloads ---
 
 class ChoiceOption(BaseModel):
     label: str
@@ -33,11 +30,9 @@ class FAQListPayload(BaseModel):
 
 class ConfirmationPayload(BaseModel):
     message: str
-    actions: List[str] # ["Save", "Regenerate"]
+    actions: List[str]
 
-# --- Main AI Component Response ---
-
-class AIComponentResponse(BaseModel):
+class AIComponent(BaseModel):
     type: Literal["choice_buttons", "document_selector", "input_prompt", "faq_list", "confirmation"]
     payload: Union[
         ChoiceButtonsPayload, 
@@ -47,13 +42,17 @@ class AIComponentResponse(BaseModel):
         ConfirmationPayload
     ]
 
-# --- State Persistence (for multi-step flows) ---
+class AIComponentResponse(BaseModel):
+    next_step: int
+    content: str
+    components: List[AIComponent]
 
 class FAQGenerationState(BaseModel):
     current_step: int = 1
     selected_source: Optional[str] = None
-    selected_document_id: Optional[str] = None
+    selected_document_ids: List[str] = Field(default_factory=list)
     generated_faqs: List[FAQItem] = Field(default_factory=list)
+    input_prompt: Optional[str] = None
     
 class FAQBatchSaveRequest(BaseModel):
     faqs: List[FAQItem]

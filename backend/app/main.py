@@ -4,7 +4,7 @@ from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 import models, auth, database, schemas
 import cloudinary.uploader
-from routers import faq_generator
+from routers import faq_generator, chat, faqs
 
 app = FastAPI()
 
@@ -20,6 +20,8 @@ models.Base.metadata.create_all(bind=database.engine)
 
 # Include Routers
 app.include_router(faq_generator.router)
+app.include_router(chat.router)
+app.include_router(faqs.router)
 
 @app.post("/register", response_model=schemas.UserOut)
 def register(user_in: schemas.UserCreate, db: Session = Depends(database.get_db)):
@@ -87,3 +89,12 @@ async def upload_document(file: UploadFile = File(...), db: Session = Depends(da
         return new_doc
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")
+
+@app.get("/documents", response_model=list[schemas.DocumentOut])
+def get_documents(db: Session = Depends(database.get_db), current_user: models.User = Depends(auth.get_current_user)):
+    docs = db.query(models.Document).filter(models.Document.user_id == current_user.id).order_by(models.Document.uploaded_at.desc()).all()
+    return docs
+
+@app.get("/me", response_model=schemas.UserOut)
+def read_users_me(current_user: models.User = Depends(auth.get_current_user)):
+    return current_user

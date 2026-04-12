@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSelector, useDispatch } from 'react-redux';
 import { RootState, AppDispatch } from '@/store';
-import { fetchNextStep, setSource, setDocIds, resetGenerator, popStep } from '@/store/faqGenerationSlice';
+import { fetchNextStep, setSource, setDocIds, resetGenerator, popStep, saveFAQs } from '@/store/faqGenerationSlice';
 import { 
   Sparkles, FileText, Upload, ArrowRight, Loader2, Send, 
   CheckCircle2, ChevronDown, ChevronUp, Save, RotateCcw, 
@@ -53,6 +53,48 @@ export default function FAQGenerator() {
   const handleConfirmDocs = () => {
     if (selectedDocIds.length === 0) return;
     dispatch(fetchNextStep({ prompt: `I've selected ${selectedDocIds.length} document(s) for FAQ generation.` }));
+  };
+
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleUploadAndAnalyze = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (queuedFiles.length === 0) return;
+    
+    setIsUploading(true);
+    const uploadedDocIds: string[] = [];
+    try {
+      const token = localStorage.getItem("supportos_token");
+      const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+      
+      // Upload each file
+      for (const file of queuedFiles) {
+        const formData = new FormData();
+        formData.append("file", file);
+        const res = await fetch(`${BACKEND_URL}/upload_document`, {
+          method: "POST",
+          headers: { "Authorization": `Bearer ${token}` },
+          body: formData,
+        });
+        if (res.ok) {
+          const data = await res.json();
+          uploadedDocIds.push(data.id);
+        }
+      }
+      
+      if (uploadedDocIds.length > 0) {
+        dispatch(setDocIds(uploadedDocIds));
+        // Small delay to ensure state updates before fetchNextStep
+        setTimeout(() => {
+          dispatch(fetchNextStep({ prompt: `Please extract FAQs from the ${uploadedDocIds.length} uploaded document(s).` }));
+        }, 100);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setIsUploading(false);
+      setQueuedFiles([]);
+    }
   };
 
   const handlePromptSubmit = () => {
@@ -359,15 +401,11 @@ export default function FAQGenerator() {
                                 ))}
                               </div>
                               <button 
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  dispatch(fetchNextStep({ prompt: `Please extract FAQs from the ${queuedFiles.length} uploaded document(s).` }));
-                                  setQueuedFiles([]); // Clear local queue after submission
-                                }}
-                                disabled={isLoading}
-                                className="w-full py-2 bg-pop text-primary-foreground font-bold text-xs rounded-md shadow-lg flex items-center justify-center gap-2 hover:bg-pop/90 transition-all disabled:opacity-70 disabled:grayscale"
-                              >
-                                Confirm & Analyze <ArrowRight size={14} />
+                                  onClick={handleUploadAndAnalyze}
+                                  disabled={isLoading || isUploading}
+                                  className="w-full py-2 bg-pop text-primary-foreground font-bold text-xs rounded-md shadow-lg flex items-center justify-center gap-2 hover:bg-pop/90 transition-all disabled:opacity-70 disabled:grayscale"
+                                >
+                                  {isUploading ? "Uploading & Analyzing..." : "Confirm & Analyze"} <ArrowRight size={14} />
                               </button>
                             </motion.div>
                           )}
@@ -409,7 +447,16 @@ export default function FAQGenerator() {
                               Discard
                             </button>
                             <button 
-                              onClick={() => dispatch(fetchNextStep({ prompt: `Approve ${selectedFAQIds.length} selected FAQs` }))} 
+                                onClick={async () => {
+                                  try {
+                                    const faqsToSave = msg.component.payload.faqs.filter((f: any, idx: number) => selectedFAQIds.includes(f.id || `f-${idx}`));
+                                    await dispatch(saveFAQs(faqsToSave)).unwrap();
+                                    dispatch(fetchNextStep({ prompt: `Approve ${selectedFAQIds.length} selected FAQs` }));
+                                    setSelectedFAQIds([]);
+                                  } catch(e) {
+                                    console.error(e);
+                                  }
+                                }} 
                               disabled={selectedFAQIds.length === 0}
                               className="text-xs bg-pop text-primary-foreground px-4 py-2 rounded-lg font-bold flex items-center gap-2 shadow-lg disabled:opacity-50 disabled:grayscale transition-all"
                             >

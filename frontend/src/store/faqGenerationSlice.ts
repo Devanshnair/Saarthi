@@ -70,13 +70,12 @@ export const fetchNextStep = createAsyncThunk(
         return getMockStep(state.currentStep, state.selectedSource, payload?.prompt, state.selectedDocIds);
       }
       
-      const response = await axios.post('/api/dashboard/faq-generator/next', {
+      const response = await axios.post('http://localhost:8000/api/dashboard/faq-generator/next', {
         current_step: state.currentStep,
         selected_source: state.selectedSource,
         selected_document_ids: state.selectedDocIds,
         generated_faqs: state.generatedFAQs,
-        input_prompt: payload?.prompt
-      });
+        input_prompt: payload?.prompt }, { headers: { Authorization: `Bearer ${localStorage.getItem("supportos_token")}` } });
       return response.data;
     } catch (error: any) {
       // Fallback to mock in dev if request fails (backend not running)
@@ -251,7 +250,7 @@ export const saveFAQs = createAsyncThunk(
   'faqGenerator/saveFAQs',
   async (faqs: FAQItem[], { rejectWithValue }) => {
     try {
-      const response = await axios.post('/api/dashboard/faq-generator/save', { faqs });
+      const response = await axios.post('http://localhost:8000/api/dashboard/faq-generator/save', { faqs }, { headers: { Authorization: `Bearer ${localStorage.getItem("supportos_token")}` } });
       return response.data;
     } catch (error: any) {
       return rejectWithValue(error.response?.data?.detail || 'Failed to save FAQs');

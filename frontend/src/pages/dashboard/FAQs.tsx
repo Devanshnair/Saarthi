@@ -1,25 +1,133 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import TopBar from "@/components/layout/TopBar";
-import { mockFAQs, mockFAQCategories } from "@/data/mockData";
-import { Plus, Search, ChevronDown, ChevronUp, Edit2, Trash2, GripVertical, Sparkles, LayoutList, X } from "lucide-react";
-import type { FAQ } from "@/types";
+import { mockFAQCategories } from "@/data/mockData";
+import { Plus, Search, ChevronDown, ChevronUp, Edit2, Trash2, GripVertical, Sparkles, LayoutList, X, Loader2 } from "lucide-react";
 import FAQGenerator from "@/components/dashboard/FAQGenerator";
+import { toast } from "sonner";
+import axios from "axios";
+
+const BACKEND_URL = "http://localhost:8000";
+
+interface FAQ {
+  id: string;
+  question: string;
+  answer: string;
+  category: string;
+  created_at?: string;
+}
 
 export default function FAQsPage() {
   const [activeTab, setActiveTab] = useState<"manage" | "generate">("manage");
-  const [faqs] = useState<FAQ[]>(mockFAQs);
+  const [faqs, setFaqs] = useState<FAQ[]>([]);
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState("All");
   const [expanded, setExpanded] = useState<string | null>(null);
+  
+  // Drawer & Form State
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [isEditing, setIsEditing] = useState<string | null>(null);
+  const [formData, setFormData] = useState({ question: "", answer: "", category: "General" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDrafting, setIsDrafting] = useState(false);
 
-  const categories = ["All", ...mockFAQCategories.map((c) => c.name)];
+  const fetchFaqs = async () => {
+    try {
+      const token = localStorage.getItem("supportos_token");
+      const res = await axios.get(`${BACKEND_URL}/api/dashboard/faqs`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      setFaqs(res.data);
+    } catch (e) {
+      toast.error("Failed to load FAQs");
+    }
+  };
+
+  useEffect(() => {
+    fetchFaqs();
+  }, []);
+
+  const categories = ["All", ...Array.from(new Set(faqs.map(f => f.category)))];
   const filtered = faqs.filter((f) => {
     const matchSearch = f.question.toLowerCase().includes(search.toLowerCase());
     const matchCat = activeCategory === "All" || f.category === activeCategory;
     return matchSearch && matchCat;
   });
+
+  const openDrawer = (faq?: FAQ) => {
+    if (faq) {
+      setIsEditing(faq.id);
+      setFormData({ question: faq.question, answer: faq.answer, category: faq.category });
+    } else {
+      setIsEditing(null);
+      setFormData({ question: "", answer: "", category: "General" });
+    }
+    setDrawerOpen(true);
+  };
+
+  const handleSaveFAQ = async () => {
+    if (!formData.question.trim() || !formData.answer.trim()) {
+      toast.error("Question and answer are required");
+      return;
+    }
+    setIsSubmitting(true);
+    try {
+      const token = localStorage.getItem("supportos_token");
+      if (isEditing) {
+        await axios.put(`${BACKEND_URL}/api/dashboard/faqs/${isEditing}`, formData, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        toast.success("FAQ updated successfully");
+      } else {
+        await axios.post(`${BACKEND_URL}/api/dashboard/faqs`, formData, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        toast.success("FAQ created successfully");
+      }
+      setDrawerOpen(false);
+      fetchFaqs();
+    } catch (e) {
+      toast.error("Failed to save FAQ");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeleteFAQ = async (id: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!confirm("Are you sure you want to delete this FAQ?")) return;
+    try {
+      const token = localStorage.getItem("supportos_token");
+      await axios.delete(`${BACKEND_URL}/api/dashboard/faqs/${id}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      toast.success("FAQ deleted");
+      fetchFaqs();
+    } catch (e) {
+      toast.error("Failed to delete FAQ");
+    }
+  };
+
+  const handleDraftAnswer = async () => {
+    if (!formData.question.trim()) {
+      toast.error("Please enter a question first so AI can draft an answer.");
+      return;
+    }
+    setIsDrafting(true);
+    try {
+      const token = localStorage.getItem("supportos_token");
+      const res = await axios.post(`${BACKEND_URL}/api/dashboard/faqs/draft`, 
+        { question: formData.question }, 
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      setFormData(prev => ({ ...prev, answer: res.data.answer }));
+      toast.success("AI generated a draft based on your knowledge base!");
+    } catch (e) {
+      toast.error("Failed to generate answer");
+    } finally {
+      setIsDrafting(false);
+    }
+  };
 
   return (
     <>
@@ -69,7 +177,7 @@ export default function FAQsPage() {
                     </div>
                   </div>
                   <button
-                    onClick={() => setDrawerOpen(true)}
+                    onClick={() => openDrawer()}
                     className="bg-pop text-primary-foreground px-4 py-2 rounded-sm text-sm font-medium hover:bg-pop-muted transition-all flex items-center gap-2 active:scale-[0.97]"
                   >
                     <Plus size={16} /> Add FAQ
@@ -118,16 +226,14 @@ export default function FAQsPage() {
                             className="overflow-hidden"
                           >
                             <div className="px-4 pb-4 pt-0 border-t border-[#1A1A1A]">
-                              <p className="text-sm text-muted-foreground mt-3 leading-relaxed">{faq.answer}</p>
+                              <p className="text-sm text-muted-foreground mt-3 leading-relaxed whitespace-pre-wrap">{faq.answer}</p>
                               <div className="mt-3 flex items-center gap-2">
-                                {faq.tags.map((tag) => (
-                                  <span key={tag} className="text-xs bg-surface-2 text-muted-foreground px-2 py-0.5 rounded">{tag}</span>
-                                ))}
+                                <span className="text-xs bg-surface-2 text-muted-foreground px-2 py-0.5 rounded">{faq.category}</span>
                                 <div className="ml-auto flex gap-2">
-                                  <button className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Edit">
+                                  <button onClick={(e) => { e.stopPropagation(); openDrawer(faq); }} className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Edit">
                                     <Edit2 size={14} />
                                   </button>
-                                  <button className="text-muted-foreground hover:text-danger transition-colors" aria-label="Delete">
+                                  <button onClick={(e) => handleDeleteFAQ(faq.id, e)} className="text-muted-foreground hover:text-danger transition-colors" aria-label="Delete">
                                     <Trash2 size={14} />
                                   </button>
                                 </div>
@@ -189,32 +295,69 @@ export default function FAQsPage() {
                 className="fixed right-0 top-0 bottom-0 w-full max-w-md bg-[#0D0D0D] border-l border-[#2A2A2A] z-50 p-6 overflow-y-auto"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="font-display font-semibold text-lg text-foreground">Add FAQ</h3>
+                  <h3 className="font-display font-semibold text-lg text-foreground">{isEditing ? "Edit FAQ" : "Add FAQ"}</h3>
                   <button onClick={() => setDrawerOpen(false)} className="text-muted-foreground hover:text-foreground" aria-label="Close">
                     <X size={20} />
                   </button>
                 </div>
                 <div className="space-y-4">
                   <div>
-                    <label className="text-sm font-medium text-foreground block mb-1.5">Question</label>
-                    <input className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-pop transition-all" placeholder="Enter question..." />
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium text-foreground block mb-1.5">Answer</label>
-                    <textarea rows={5} className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-pop transition-all resize-none" placeholder="Enter answer (Markdown supported)..." />
-                  </div>
-                  <div>
                     <label className="text-sm font-medium text-foreground block mb-1.5">Category</label>
-                    <select className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-pop transition-all">
-                      {mockFAQCategories.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
-                    </select>
+                    <div className="flex gap-2 mb-2 flex-wrap">
+                       {categories.filter(c => c !== "All").map(c => (
+                         <span key={c} onClick={() => setFormData(prev => ({...prev, category: c}))} 
+                           className={`cursor-pointer px-2 py-1 text-xs rounded border ${formData.category === c ? "bg-pop/20 text-pop border-pop/50" : "bg-surface-2 border-transparent text-muted-foreground"}`}>
+                           {c}
+                         </span>
+                       ))}
+                    </div>
+                    <input 
+                      value={formData.category} 
+                      onChange={(e) => setFormData(prev => ({...prev, category: e.target.value}))}
+                      className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2 text-sm text-foreground focus:outline-none focus:border-pop transition-all" 
+                      placeholder="e.g. Orders, Setup, Returns..." 
+                    />
                   </div>
                   <div>
-                    <label className="text-sm font-medium text-foreground block mb-1.5">Tags</label>
-                    <input className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2.5 text-sm text-foreground focus:outline-none focus:border-pop transition-all" placeholder="Comma-separated tags..." />
+                    <label className="text-sm font-medium text-foreground block mb-1.5">Question</label>
+                    <input 
+                      value={formData.question} 
+                      onChange={(e) => setFormData(prev => ({...prev, question: e.target.value}))}
+                      className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2 text-sm text-foreground focus:outline-none focus:border-pop transition-all" 
+                      placeholder="e.g. How do I reset my password?" 
+                    />
                   </div>
-                  <button className="w-full bg-pop text-primary-foreground font-medium py-2.5 rounded-sm hover:bg-pop-muted transition-all active:scale-[0.97] text-sm mt-4">
-                    Save FAQ
+                  <div>
+                    <div className="flex justify-between items-center mb-1.5">
+                      <label className="text-sm font-medium text-foreground">Answer</label>
+                      <button 
+                        onClick={handleDraftAnswer} 
+                        disabled={isDrafting}
+                        className="text-xs bg-surface-2 hover:bg-surface text-pop px-2 py-1 rounded border border-[#2A2A2A] flex items-center gap-1 transition-all disabled:opacity-50"
+                      >
+                        {isDrafting ? <Loader2 className="w-3 h-3 animate-spin" /> : <Sparkles className="w-3 h-3" />}
+                        Draft answer using AI
+                      </button>
+                    </div>
+                    <textarea 
+                      value={formData.answer}
+                      onChange={(e) => setFormData(prev => ({...prev, answer: e.target.value}))}
+                      className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2 text-sm text-foreground focus:outline-none focus:border-pop transition-all min-h-[200px]" 
+                      placeholder="Enter the canonical answer..." 
+                    />
+                  </div>
+                </div>
+                <div className="mt-8 flex gap-3">
+                  <button onClick={() => setDrawerOpen(false)} className="flex-1 py-2 px-4 rounded-sm border border-[#2A2A2A] text-foreground font-medium text-sm hover:bg-surface-2 transition-colors">
+                    Cancel
+                  </button>
+                  <button 
+                    onClick={handleSaveFAQ}
+                    disabled={isSubmitting}
+                    className="flex-1 py-2 px-4 bg-pop text-primary-foreground font-medium text-sm rounded-sm hover:bg-pop-muted transition-colors disabled:opacity-50 flex justify-center items-center gap-2"
+                  >
+                    {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
+                    {isEditing ? "Save Changes" : "Create FAQ"}
                   </button>
                 </div>
               </motion.div>

@@ -5,30 +5,28 @@ import { useAuth } from "@/store/authStore";
 import { toast } from "sonner";
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      const success = login(email, password);
-      if (success) {
-        toast.success("Welcome back!");
-        navigate("/dashboard");
-      } else {
-        toast.error("Invalid credentials. Try the demo account!");
-      }
-      setLoading(false);
-    }, 600);
+    const success = await login(username, password);
+    if (success) {
+      toast.success("Welcome back!");
+      navigate("/dashboard");
+    } else {
+      toast.error("Invalid credentials. Please register first or check spelling!");
+    }
+    setLoading(false);
   };
 
-  const fillDemo = () => {
-    setEmail("demo@acme.com");
-    setPassword("demo1234");
+  const fillDemo = (demoUsername: string) => {
+    setUsername(demoUsername);
+    setPassword("12345678");
   };
 
   return (
@@ -53,7 +51,7 @@ export default function LoginPage() {
         initial={{ opacity: 0, scale: 0.96 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.3 }}
-        className="w-full max-w-sm relative z-10"
+        className="w-full max-w-md relative z-10"
       >
         <div className="text-center mb-8">
           <Link to="/" className="font-display font-bold text-2xl text-foreground">
@@ -65,13 +63,13 @@ export default function LoginPage() {
         <div className="bg-surface border border-[#2A2A2A] rounded-lg p-8">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-sm font-medium text-foreground block mb-1.5">Email</label>
+              <label className="text-sm font-medium text-foreground block mb-1.5">Username (Company)</label>
               <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                type="text"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 className="w-full bg-surface-2 border border-[#2A2A2A] rounded-sm px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-pop focus:border-pop-focus transition-all"
-                placeholder="you@company.com"
+                placeholder="e.g. skillstream"
                 required
               />
             </div>
@@ -93,18 +91,44 @@ export default function LoginPage() {
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>
+            
+            <div className="text-center mt-4">
+              <Link to="/register" className="text-xs text-muted-foreground hover:text-pop transition-colors">
+                Don't have an account? <span className="font-semibold underline">Register here.</span>
+              </Link>
+            </div>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-[#2A2A2A]">
-            <button
-              onClick={fillDemo}
-              className="w-full text-center bg-pop-faint border border-pop/20 rounded-sm py-2.5 text-sm text-pop hover:bg-pop/10 transition-all"
-            >
-              Use Demo Account
-            </button>
-            <p className="mt-2 text-xs text-muted-foreground text-center">
-              Explore as Acme Inc. — a sample e-commerce company
+          <div className="mt-6 pt-6 border-t border-[#2A2A2A]">
+            <p className="text-xs text-muted-foreground text-center mb-4">
+              Test Domains (Autofill Credentials)
             </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => fillDemo("skillstream")}
+                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+              >
+                🎓 SkillStream (EdTech)
+              </button>
+              <button
+                onClick={() => fillDemo("vaultpay")}
+                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+              >
+                🏦 VaultPay (Finance)
+              </button>
+              <button
+                onClick={() => fillDemo("threadbox")}
+                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+              >
+                🛍️ ThreadBox (E-commerce)
+              </button>
+              <button
+                onClick={() => fillDemo("cloudsync")}
+                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+              >
+                ☁️ CloudSync (SaaS)
+              </button>
+            </div>
           </div>
         </div>
       </motion.div>

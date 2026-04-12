@@ -1,7 +1,6 @@
 import uuid
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text
 from sqlalchemy.sql import func
-from sqlalchemy.orm import relationship, ForeignKey, DateTime, Text
 from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from datetime import datetime
@@ -19,6 +18,7 @@ class User(Base):
     api_key = Column(String, unique=True, index=True, default=lambda: str(uuid.uuid4()))
 
     documents = relationship("Document", back_populates="owner", cascade="all, delete")
+    faqs = relationship("FAQ", back_populates="user", cascade="all, delete-orphan")
 
 class Document(Base):
     __tablename__ = "documents"
@@ -33,11 +33,6 @@ class Document(Base):
     uploaded_at = Column(DateTime(timezone=True), server_default=func.now())
 
     owner = relationship("User", back_populates="documents")
-
-    
-
-    # Relationships
-    faqs = relationship("FAQ", back_populates="user", cascade="all, delete-orphan")
 
 class FAQ(Base):
     __tablename__ = "faqs"

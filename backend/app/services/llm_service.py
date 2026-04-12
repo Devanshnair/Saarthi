@@ -19,7 +19,7 @@ class LLMService:
         """
         Generates FAQs using extracted document chunks (RAG-lite approach).
         """
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        model = genai.GenerativeModel('gemini-flash-latest')
         
         context_text = "\n---\n".join(chunks)
         
@@ -56,7 +56,7 @@ class LLMService:
         """
         Generates FAQs based on a user-provided topic.
         """
-        model = genai.GenerativeModel('gemini-1.5-flash')
+        model = genai.GenerativeModel('gemini-flash-latest')
         
         instruction = f"""
         As a support agent for {company_name}, generate 5 common FAQs about: {prompt}.

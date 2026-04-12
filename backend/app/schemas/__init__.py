@@ -34,5 +34,12 @@ class DocumentOut(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+class ChatRequest(BaseModel):
+    message: str
+    visitor_id: str
+    
+class ChatResponse(BaseModel):
+    answer: str
+
 
 

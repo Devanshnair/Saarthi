@@ -1,4 +1,22 @@
-venv
+# Environments
+.env
+.venv
+env/
+venv/
+venv.bak/
+.python-version
+
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*$py.class
+
+# App specific
 app/.env
 qdrant_storage
 app/genais.py
+documents_storage/
+
+# IDEs
+.vscode/
+.idea/

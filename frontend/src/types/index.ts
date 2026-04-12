@@ -76,4 +76,5 @@ export interface User {
   role: string;
   org: string;
   plan: string;
+  api_key?: string;
 }
