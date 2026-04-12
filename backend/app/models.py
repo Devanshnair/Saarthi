@@ -1,5 +1,8 @@
 import uuid
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text
+from sqlalchemy.orm import relationship
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
+from datetime import datetime
 from database import Base
 
 class User(Base):
@@ -12,3 +15,20 @@ class User(Base):
     domain = Column(String)
     website_url = Column(String, unique=True)
     api_key = Column(String, unique=True, index=True, default=lambda: str(uuid.uuid4()))
+
+    # Relationships
+    faqs = relationship("FAQ", back_populates="user", cascade="all, delete-orphan")
+
+class FAQ(Base):
+    __tablename__ = "faqs"
+
+    id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    question = Column(Text, nullable=False)
+    answer = Column(Text, nullable=False)
+    category = Column(String, nullable=False, default="General")
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
+    # Relationship back to User
+    user = relationship("User", back_populates="faqs")
