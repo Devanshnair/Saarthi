@@ -1,0 +1,9 @@
+---
+description: LLM prompt construction rules, escalation markers, RAG context injection
+globs: backend/**/chat*.py, backend/**/rag*.py, backend/**/llm*.py, backend/**/ingestion*.py
+alwaysApply: false
+---
+
+# Prompting Rules
+
+_TODO: fill this in._

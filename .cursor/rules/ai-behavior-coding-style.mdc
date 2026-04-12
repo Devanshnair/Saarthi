@@ -1,0 +1,9 @@
+---
+description: General coding style preferences
+globs: backend/**/*.py, frontend/**/*.tsx, frontend/**/*.ts
+alwaysApply: false
+---
+
+# Coding Style
+
+_TODO: fill this in._

@@ -1,0 +1,9 @@
+---
+description: Database schema, models, Qdrant collection, and naming rules
+globs: backend/**/*.py, backend/**/models/*.py, backend/**/schemas/*.py, **/migrations/**
+alwaysApply: false
+---
+
+# Database Schema
+
+_TODO: fill this in._

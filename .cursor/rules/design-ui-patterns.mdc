@@ -1,0 +1,9 @@
+---
+description: Reusable UI patterns and interaction rules
+globs: frontend/**/*.tsx, frontend/**/*.ts
+alwaysApply: false
+---
+
+# UI Patterns
+
+_TODO: fill this in._

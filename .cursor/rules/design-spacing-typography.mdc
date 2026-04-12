@@ -1,0 +1,9 @@
+---
+description: Spacing conventions and type scale
+globs: frontend/**/*.tsx, frontend/**/*.ts, frontend/**/*.css
+alwaysApply: false
+---
+
+# Spacing & Typography
+
+_TODO: fill this in._
