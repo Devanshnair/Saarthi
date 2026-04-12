@@ -183,16 +183,23 @@ async def retrieve_and_answer(message: str, user_id: int, company_name: str) -> 
         print(f"Qdrant Search Error: {e}")
         context_text = ""
 
-    prompt = f"""You are a helpful customer support AI agent for {company_name}.
+    # 4. Construct prompt
+    prompt = f"""You are a question answering system for {company_name}.  
 
-Answer the user's question using ONLY the provided context. If the answer is not contained in the context, politely say that you don't have that information.
+Use ONLY the provided documents to answer the question. 
 
-Context from Knowledge Base:
+Documents:
 {context_text if context_text else 'No relevant documents found.'}
 
-User's Question: {message}
+Question:
+{message}
 
-Answer:"""
+Instructions: 
+- Answer using only the documents, do not directly share the document text, rather create an answer using the documents and share that.
+- If the answer is not present or No relevant documents found then say 'Sorry I cannot help you with that'.
+
+Answer:
+"""
 
     response = model.generate_content(prompt)
     return _safe_gemini_text(response) or "I could not generate a reply."
