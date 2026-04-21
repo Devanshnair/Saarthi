@@ -2,13 +2,26 @@ from fastapi import FastAPI, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
+import logging
 import models, auth, database, schemas
 import cloudinary.uploader
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qdrant_models
-from routers import faq_generator, chat, faqs
+from routers import faq_generator, chat, faqs, voice
+from services.voice_config import voice_stack_configured
 
 app = FastAPI()
+
+# Initial diagnostics on startup
+@app.on_event("startup")
+async def startup_event():
+    print("\n--- APP STARTUP ---")
+    voice_stack_configured()
+    print("-------------------\n")
 
 qdrant_client = QdrantClient(url="http://localhost:6333")
 COLLECTION_NAME = "AIPCSAS"
@@ -27,6 +40,7 @@ models.Base.metadata.create_all(bind=database.engine)
 app.include_router(faq_generator.router)
 app.include_router(chat.router)
 app.include_router(faqs.router)
+app.include_router(voice.router)
 
 @app.post("/register", response_model=schemas.UserOut)
 def register(user_in: schemas.UserCreate, db: Session = Depends(database.get_db)):
@@ -130,4 +144,35 @@ def delete_document(document_id: int, db: Session = Depends(database.get_db), cu
 
 @app.get("/me", response_model=schemas.UserOut)
 def read_users_me(current_user: models.User = Depends(auth.get_current_user)):
+    return current_user
+
+
+@app.patch("/me", response_model=schemas.UserOut)
+def patch_users_me(
+    body: schemas.UserMePatch,
+    db: Session = Depends(database.get_db),
+    current_user: models.User = Depends(auth.get_current_user),
+):
+    if body.voice_twilio_number is not None:
+        v = body.voice_twilio_number.strip() or None
+        if v and not v.startswith("+"):
+            v = "+" + v.lstrip("+")
+        if v:
+            taken = (
+                db.query(models.User)
+                .filter(
+                    models.User.voice_twilio_number == v,
+                    models.User.id != current_user.id,
+                )
+                .first()
+            )
+            if taken:
+                raise HTTPException(
+                    status_code=409,
+                    detail="That Twilio number is already assigned to another organization",
+                )
+        current_user.voice_twilio_number = v
+        db.add(current_user)
+        db.commit()
+        db.refresh(current_user)
     return current_user

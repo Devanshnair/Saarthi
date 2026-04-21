@@ -11,8 +11,13 @@ from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue, M
 
 load_dotenv()
 
+from services.gemini_models import FALLBACK_MODELS
+
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
-model = genai.GenerativeModel("gemini-flash-latest")
+
+# We will instantiate models on-demand to handle fallbacks
+def _get_model(model_name: str) -> genai.GenerativeModel:
+    return genai.GenerativeModel(model_name)
 
 qdrant = QdrantClient(url="http://localhost:6333")
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
@@ -201,8 +206,22 @@ Instructions:
 Answer:
 """
 
-    response = model.generate_content(prompt)
-    return _safe_gemini_text(response) or "I could not generate a reply."
+    # 5. Generate content with fallback
+    last_err = None
+    for mname in FALLBACK_MODELS:
+        try:
+            model = _get_model(mname)
+            response = model.generate_content(prompt)
+            text = _safe_gemini_text(response)
+            if text:
+                return text
+        except Exception as e:
+            last_err = e
+            print(f"Model {mname} failed: {e}")
+            continue
+
+    print(f"All Gemini models failed. Last error: {last_err}")
+    return "I could not generate a reply due to service limits."
 
 
 def _scroll_chunks_for_documents(document_ids: List[int], user_id: int) -> List[str]:
@@ -327,15 +346,29 @@ Return a JSON array of objects. Each object must use exactly these keys: "questi
 Context:
 {joined}
 """
-        gcfg = _faq_generation_config()
-        if gcfg is not None:
+        # Try fallback models
+        raw = ""
+        last_err = None
+        for mname in FALLBACK_MODELS:
             try:
-                response = model.generate_content(prompt, generation_config=gcfg)
-            except Exception:
-                response = model.generate_content(prompt)
-        else:
-            response = model.generate_content(prompt)
-        raw = _safe_gemini_text(response)
+                model = _get_model(mname)
+                gcfg = _faq_generation_config()
+                if gcfg is not None:
+                    response = model.generate_content(prompt, generation_config=gcfg)
+                else:
+                    response = model.generate_content(prompt)
+                raw = _safe_gemini_text(response)
+                if raw:
+                    break
+            except Exception as e:
+                last_err = e
+                print(f"Model {mname} failed (FAQ doc-gen): {e}")
+                continue
+        
+        if not raw:
+            print(f"All models failed for FAQ doc-gen. Last err: {last_err}")
+            return []
+
         parsed = _parse_json_faq_list(raw)
         if parsed:
             return parsed
@@ -403,15 +436,29 @@ Return a JSON array of objects. Each object must use exactly these keys: "questi
 Context from knowledge base:
 {context_text if not empty_ctx else "(no matching chunks.)"}
 """
-        gcfg = _faq_generation_config()
-        if gcfg is not None:
+        # Try fallback models
+        raw = ""
+        last_err = None
+        for mname in FALLBACK_MODELS:
             try:
-                response = model.generate_content(prompt, generation_config=gcfg)
-            except Exception:
-                response = model.generate_content(prompt)
-        else:
-            response = model.generate_content(prompt)
-        raw = _safe_gemini_text(response)
+                model = _get_model(mname)
+                gcfg = _faq_generation_config()
+                if gcfg is not None:
+                    response = model.generate_content(prompt, generation_config=gcfg)
+                else:
+                    response = model.generate_content(prompt)
+                raw = _safe_gemini_text(response)
+                if raw:
+                    break
+            except Exception as e:
+                last_err = e
+                print(f"Model {mname} failed (FAQ topic-gen): {e}")
+                continue
+
+        if not raw:
+            print(f"All models failed for FAQ topic-gen. Last err: {last_err}")
+            return []
+
         parsed = _parse_json_faq_list(raw)
         if parsed:
             return parsed

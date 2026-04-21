@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { MessageSquare, X, Send } from "lucide-react";
+import { MessageSquare, X, Send, Phone } from "lucide-react";
+import { toast } from "sonner";
 import { useAuth } from "@/store/authStore";
 
 interface Message {
@@ -56,6 +57,27 @@ export default function TestChatbot() {
     }
   };
 
+  const handleTriggerCall = async () => {
+    try {
+      const token = localStorage.getItem("supportos_token");
+      const res = await fetch(`http://localhost:8000/api/public/voice/twilio/trigger-test-call`, {
+        method: 'POST',
+        headers: { 
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      
+      if (res.ok) {
+        toast.success("Test call triggered! Check your phone.");
+      } else {
+        const err = await res.json();
+        toast.error(`Call failed: ${err.detail || "Unknown error"}`);
+      }
+    } catch (e) {
+      toast.error("Network error triggering call.");
+    }
+  };
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
       {isOpen && (
@@ -66,9 +88,18 @@ export default function TestChatbot() {
               <h3 className="text-foreground font-semibold text-sm">Test Chatbot</h3>
               <p className="text-xs text-muted-foreground">{user?.org} Preview</p>
             </div>
-            <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground">
-              <X size={18} />
-            </button>
+            <div className="flex items-center gap-2">
+              <button 
+                onClick={handleTriggerCall}
+                title="Trigger Test Call"
+                className="text-muted-foreground hover:text-pop transition-colors"
+              >
+                <Phone size={18} />
+              </button>
+              <button onClick={() => setIsOpen(false)} className="text-muted-foreground hover:text-foreground">
+                <X size={18} />
+              </button>
+            </div>
           </div>
           
           {/* Chat History */}

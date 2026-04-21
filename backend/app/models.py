@@ -16,6 +16,8 @@ class User(Base):
     domain = Column(String)
     website_url = Column(String, unique=True)
     api_key = Column(String, unique=True, index=True, default=lambda: str(uuid.uuid4()))
+    # E.164 from Twilio "Called" (e.g. +15551234567) — maps inbound voice to this org
+    voice_twilio_number = Column(String, unique=True, nullable=True, index=True)
 
     documents = relationship("Document", back_populates="owner", cascade="all, delete")
     faqs = relationship("FAQ", back_populates="user", cascade="all, delete-orphan")

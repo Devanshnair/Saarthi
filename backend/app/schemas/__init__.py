@@ -15,8 +15,15 @@ class UserOut(UserBase):
     id: int
     api_key: str
     company_name: str
+    voice_twilio_number: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class UserMePatch(BaseModel):
+    """Dashboard: set the Twilio number that routes voice to this org (E.164)."""
+
+    voice_twilio_number: Optional[str] = None
 
 class Token(BaseModel):
     access_token: str
