@@ -8,10 +8,12 @@ from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from qdrant_client import QdrantClient
 from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue, MinShould
+from sqlalchemy.orm import Session
 
 load_dotenv()
 
-from services.gemini_models import FALLBACK_MODELS
+from app.services.gemini_models import FALLBACK_MODELS
+from app.services.ticket_service import create_escalation_ticket
 
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
@@ -161,7 +163,27 @@ def _faq_generation_config() -> Any:
         return None
 
 
-async def retrieve_and_answer(message: str, user_id: int, company_name: str) -> str:
+async def retrieve_and_answer(message: str, user_id: int, company_name: str, db: Session) -> str:
+    msg_lower = message.lower()
+    
+    email_pattern = r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
+    found_email = re.search(email_pattern, message)
+
+    if found_email:
+        email = found_email.group()
+        ticket = create_escalation_ticket(
+            db=db, 
+            user_id=user_id, 
+            query=message, 
+            email=email,
+            priority="high" if any(word in msg_lower for word in ["urgent", "angry", "broken"]) else "medium"
+        )
+        return f"Thank you. I have created ticket #{ticket.id} for you. Our team will contact you at {email}."
+
+    escalation_triggers = ["human", "agent", "representative", "help", "support"]
+    if any(word in msg_lower for word in escalation_triggers):
+        return "I can certainly help you with that. Please reply with your **email address** so a human agent can reach out to you."
+
     query_vector = embeddings.embed_query(message)
 
     try:
@@ -201,6 +223,8 @@ Question:
 
 Instructions: 
 - Answer using only the documents, do not directly share the document text, rather create an answer using the documents and share that.
+- Do not make the answer too long, stick to the main points only and answer within 100-150 words with a hard upper limit of 200 words.
+- Do not highlight important terms with double astericks "** point **", instead follow a point based format (use numbers 1, 2 etc) if necessary to highlight certain points. 
 - If the answer is not present or No relevant documents found then say 'Sorry I cannot help you with that'.
 
 Answer:

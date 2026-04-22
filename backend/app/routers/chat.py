@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
-import database, models, schemas
-from services.retrieval_service import retrieve_and_answer
+from app import database, models, schemas
+from app.services.retrieval_service import retrieve_and_answer
 
 router = APIRouter(prefix="/api/public/chat", tags=["Public Chat"])
 
@@ -22,7 +22,8 @@ async def public_chat(api_key: str, request: schemas.ChatRequest, db: Session = 
         answer = await retrieve_and_answer(
             message=request.message,
             user_id=user.id,
-            company_name=user.company_name
+            company_name=user.company_name,
+            db=db
         )
         return schemas.ChatResponse(answer=answer)
     except Exception as e:

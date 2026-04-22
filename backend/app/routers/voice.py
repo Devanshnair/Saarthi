@@ -8,13 +8,13 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
-import database
-import models
-from services import voice_config
-from services.retrieval_service import retrieve_and_answer
+from app import database
+from app import models
+from app.services import voice_config
+from app.services.retrieval_service import retrieve_and_answer
 
 from twilio.rest import Client
-import auth
+from app import auth
 
 router = APIRouter(prefix="/api/public/voice", tags=["Voice"])
 logger = logging.getLogger(__name__)
@@ -119,7 +119,7 @@ async def process_rag(request: Request, db: Session = Depends(database.get_db)) 
     import time
     start_time = time.perf_counter()
     try:
-        answer = await retrieve_and_answer(speech_result, org.id, org.company_name)
+        answer = await retrieve_and_answer(speech_result, org.id, org.company_name, db=db)
     except Exception as e:
         logger.error(f"[Twilio RAG] Error: {e}")
         answer = "I'm sorry, I'm having trouble retrieving information right now."

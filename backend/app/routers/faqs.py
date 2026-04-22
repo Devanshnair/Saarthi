@@ -2,9 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
 from uuid import UUID
-import models, database, auth
-from schemas.faq import FAQOut, FAQCreate, FAQUpdate, FAQDraftRequest, FAQDraftResponse
-from services.retrieval_service import retrieve_and_answer
+from app import models, database, auth
+from app.schemas.faq import FAQOut, FAQCreate, FAQUpdate, FAQDraftRequest, FAQDraftResponse
+from app.services.retrieval_service import retrieve_and_answer
 
 router = APIRouter(
     prefix="/api/dashboard/faqs",
@@ -75,9 +75,9 @@ async def delete_faq(
 @router.post("/draft", response_model=FAQDraftResponse)
 async def draft_faq_answer(
     req: FAQDraftRequest,
-    current_user: models.User = Depends(auth.get_current_user)
+    current_user: models.User = Depends(auth.get_current_user), db: Session = Depends(database.get_db)
 ):
     # Overwrite company_name/instruction slightly to fit an FAQ format if desired,
     # but the normal retrival logic works just fine
-    answer = await retrieve_and_answer(req.question, current_user.id, current_user.company_name)
+    answer = await retrieve_and_answer(req.question, current_user.id, current_user.company_name, db=db)
     return FAQDraftResponse(answer=answer)

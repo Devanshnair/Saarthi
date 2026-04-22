@@ -8,8 +8,8 @@ from typing import List, Tuple
 
 from sqlalchemy.orm import Session
 
-import models
-from schemas.faq_generator import (
+from app import models
+from app.schemas.faq_generator import (
     AIComponentResponse,
     AIComponent,
     FAQGenerationState,
@@ -24,7 +24,7 @@ from schemas.faq_generator import (
     CategoryOption,
     CategorySelectorPayload,
 )
-from services.retrieval_service import generate_faqs_from_docs, generate_faqs_from_topic
+from app.services.retrieval_service import generate_faqs_from_docs, generate_faqs_from_topic
 
 SLUG_TO_LABEL = {
     "all": "All categories",

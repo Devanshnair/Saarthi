@@ -1,10 +1,10 @@
 import uuid
-from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text
+from sqlalchemy import Column, Integer, String, ForeignKey, DateTime, Text, JSON
 from sqlalchemy.sql import func
 from sqlalchemy.orm import relationship
 from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from datetime import datetime
-from database import Base
+from app.database import Base
 
 class User(Base):
     __tablename__ = "users"
@@ -49,3 +49,19 @@ class FAQ(Base):
 
     # Relationship back to User
     user = relationship("User", back_populates="faqs")
+
+class Ticket(Base):
+    __tablename__ = "tickets"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False)
+    
+    source = Column(String, default="chat")
+    customer_query = Column(Text, nullable=False)
+    customer_email = Column(String, nullable=True)
+    status = Column(String, default="open") # open, resolved
+    priority = Column(String, default="medium") # low, medium, high
+    ticket_metadata = Column(JSON, nullable=True)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+    user = relationship("User")

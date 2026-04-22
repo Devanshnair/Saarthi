@@ -1,11 +1,9 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-import auth
-import database
-import models
-from schemas.faq_generator import FAQBatchSaveRequest, FAQGenerationState
-from services.faq_generation_service import compute_faq_wizard_response
+from app import auth, database, models
+from app.schemas.faq_generator import FAQBatchSaveRequest, FAQGenerationState
+from app.services.faq_generation_service import compute_faq_wizard_response
 
 router = APIRouter()
 

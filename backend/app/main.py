@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
 from fastapi.middleware.cors import CORSMiddleware
 import logging
-import models, auth, database, schemas
+from app import models, auth, database, schemas
 import cloudinary.uploader
 
 logging.basicConfig(level=logging.INFO)
@@ -11,8 +11,8 @@ logger = logging.getLogger(__name__)
 
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qdrant_models
-from routers import faq_generator, chat, faqs, voice
-from services.voice_config import voice_stack_configured
+from app.routers import faq_generator, chat, faqs, voice, tickets
+from app.services.voice_config import voice_stack_configured
 
 app = FastAPI()
 
@@ -41,6 +41,7 @@ app.include_router(faq_generator.router)
 app.include_router(chat.router)
 app.include_router(faqs.router)
 app.include_router(voice.router)
+app.include_router(tickets.router)
 
 @app.post("/register", response_model=schemas.UserOut)
 def register(user_in: schemas.UserCreate, db: Session = Depends(database.get_db)):
