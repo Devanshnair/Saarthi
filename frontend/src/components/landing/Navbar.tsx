@@ -1,17 +1,32 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, LogOut } from "lucide-react";
+import { useAuth } from "@/store/authStore";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navLinks = [
   { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
-  { label: "Pricing", href: "#pricing" },
+  { label: "Testimonials", href: "#testimonials" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    logout();
+    setMobileOpen(false);
+    navigate("/");
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -44,18 +59,47 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            to="/login"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2"
-          >
-            Sign In
-          </Link>
-          <Link
-            to="/login"
-            className="text-sm font-medium bg-pop text-primary-foreground px-5 py-2 rounded-md hover:bg-pop-muted transition-all duration-200 hover:scale-[1.02] active:scale-[0.97]"
-          >
-            Get Started
-          </Link>
+          {user ? (
+            <>
+              <Link
+                to="/dashboard"
+                className="text-sm font-medium border border-[#2A2A2A] text-foreground px-5 py-2 rounded-md hover:bg-secondary transition-all duration-200"
+              >
+                Dashboard
+              </Link>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button className="w-8 h-8 rounded-full bg-surface-2 flex items-center justify-center text-xs font-medium text-foreground hover:bg-surface-3 transition-colors outline-none focus:ring-1 focus:ring-pop">
+                    {user?.name?.split(" ").map((n: string) => n[0]).join("")}
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48 bg-surface border-[#2A2A2A]">
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    className="text-danger focus:text-danger focus:bg-danger/10 cursor-pointer gap-2"
+                  >
+                    <LogOut size={16} />
+                    <span>Logout</span>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="text-sm text-muted-foreground hover:text-foreground transition-colors px-4 py-2"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/login"
+                className="text-sm font-medium bg-pop text-primary-foreground px-5 py-2 rounded-md hover:bg-pop-muted transition-all duration-200 hover:scale-[1.02] active:scale-[0.97]"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -82,9 +126,28 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <Link to="/login" className="text-sm font-medium bg-pop text-primary-foreground px-5 py-2 rounded-md text-center" onClick={() => setMobileOpen(false)}>
-                Get Started
-              </Link>
+              {user ? (
+                <>
+                  <Link 
+                    to="/dashboard" 
+                    className="text-sm font-medium border border-[#2A2A2A] text-foreground px-5 py-2 rounded-md text-center"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    Dashboard
+                  </Link>
+                  <button 
+                    onClick={handleLogout}
+                    className="text-sm font-medium text-danger bg-danger/10 px-5 py-2 rounded-md text-center flex items-center justify-center gap-2"
+                  >
+                    <LogOut size={16} />
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <Link to="/login" className="text-sm font-medium bg-pop text-primary-foreground px-5 py-2 rounded-md text-center" onClick={() => setMobileOpen(false)}>
+                  Get Started
+                </Link>
+              )}
             </div>
           </motion.div>
         )}

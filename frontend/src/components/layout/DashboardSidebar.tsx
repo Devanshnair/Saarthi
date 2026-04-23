@@ -1,6 +1,5 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/store/authStore";
-import { useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   BarChart3,
@@ -9,7 +8,6 @@ import {
   HelpCircle,
   Puzzle,
   Settings,
-  LogOut,
 } from "lucide-react";
 
 const navGroups = [
@@ -38,21 +36,17 @@ const navGroups = [
 ];
 
 export default function DashboardSidebar() {
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    logout();
-    navigate("/login");
-  };
+  const { user } = useAuth();
 
   return (
     <aside className="w-60 min-h-screen bg-[#0D0D0D] border-r border-[#2A2A2A] flex flex-col shrink-0">
       {/* Logo */}
       <div className="p-6 pb-4">
-        <span className="font-display font-bold text-lg text-foreground">
-          Support<span className="text-pop">OS</span>
-        </span>
+        <Link to="/" className="inline-block transition-opacity">
+          <span className="font-display font-bold text-lg text-foreground">
+            Support<span className="text-pop">OS</span>
+          </span>
+        </Link>
         <div className="mt-3 flex items-center gap-2">
           <span className="text-sm text-foreground font-medium">{user?.org}</span>
           <span className="text-xs bg-pop text-primary-foreground px-2 py-0.5 rounded-full font-medium">
@@ -90,19 +84,6 @@ export default function DashboardSidebar() {
           </div>
         ))}
       </nav>
-
-      {/* User */}
-      <div className="p-4 border-t border-[#2A2A2A] flex items-center gap-3">
-        <div className="w-8 h-8 rounded-full bg-surface-2 flex items-center justify-center text-xs font-medium text-foreground">
-          {user?.name?.split(" ").map((n) => n[0]).join("")}
-        </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-foreground truncate">{user?.name}</p>
-        </div>
-        <button onClick={handleLogout} className="text-muted-foreground hover:text-foreground transition-colors" aria-label="Logout">
-          <LogOut size={16} />
-        </button>
-      </div>
     </aside>
   );
 }

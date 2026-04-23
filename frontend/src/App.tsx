@@ -15,6 +15,8 @@ import Analytics from "./pages/dashboard/Analytics";
 import Tickets from "./pages/dashboard/Tickets";
 import Settings from "./pages/dashboard/Settings";
 import NotFound from "./pages/NotFound.tsx";
+// Public embed routes — no auth required, no layout wrapper
+import ChatEmbed from "./pages/embed/ChatEmbed";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +45,8 @@ const App = () => (
             <Route path="tickets" element={<Tickets />} />
             <Route path="settings" element={<Settings />} />
           </Route>
+          {/* Public embed routes — accessible without auth, no dashboard chrome */}
+          <Route path="/embed/chat/:apiKey" element={<ChatEmbed />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

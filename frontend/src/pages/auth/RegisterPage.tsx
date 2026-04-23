@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "@/store/authStore";
 import { toast } from "sonner";
+import { GraduationCap, Landmark, ShoppingBag, Cloud } from "lucide-react";
 
 export default function RegisterPage() {
   const [username, setUsername] = useState("");
@@ -119,17 +120,17 @@ export default function RegisterPage() {
               Quick Setup Test Data
             </p>
             <div className="grid grid-cols-2 gap-2">
-              <button onClick={() => fillDemo("skillstream", "SkillStream (EdTech)", "skillstream.edu")} className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
-                🎓 SkillStream
+              <button onClick={() => fillDemo("skillstream", "SkillStream (EdTech)", "skillstream.edu")} className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
+                <GraduationCap size={14} /> SkillStream
               </button>
-              <button onClick={() => fillDemo("vaultpay", "VaultPay (Finance)", "vaultpay.com")} className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
-                🏦 VaultPay
+              <button onClick={() => fillDemo("vaultpay", "VaultPay (Finance)", "vaultpay.com")} className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
+                <Landmark size={14} /> VaultPay
               </button>
-              <button onClick={() => fillDemo("threadbox", "ThreadBox (E-com)", "threadbox.com")} className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
-                🛍️ ThreadBox
+              <button onClick={() => fillDemo("threadbox", "ThreadBox (E-com)", "threadbox.com")} className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
+                <ShoppingBag size={14} /> ThreadBox
               </button>
-              <button onClick={() => fillDemo("cloudsync", "CloudSync (SaaS)", "cloudsync.io")} className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
-                ☁️ CloudSync
+              <button onClick={() => fillDemo("cloudsync", "CloudSync (SaaS)", "cloudsync.io")} className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold">
+                <Cloud size={14} /> CloudSync
               </button>
             </div>
           </div>

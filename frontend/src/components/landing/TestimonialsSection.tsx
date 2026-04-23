@@ -8,7 +8,7 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-32">
+    <section id="testimonials" className="py-20 md:py-32">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}

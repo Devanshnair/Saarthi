@@ -3,6 +3,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { useAuth } from "@/store/authStore";
 import { toast } from "sonner";
+import { GraduationCap, Landmark, ShoppingBag, Cloud } from "lucide-react";
 
 export default function LoginPage() {
   const [username, setUsername] = useState("");
@@ -106,27 +107,27 @@ export default function LoginPage() {
             <div className="grid grid-cols-2 gap-2">
               <button
                 onClick={() => fillDemo("skillstream")}
-                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+                className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
               >
-                🎓 SkillStream (EdTech)
+                <GraduationCap size={14} /> SkillStream
               </button>
               <button
                 onClick={() => fillDemo("vaultpay")}
-                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+                className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
               >
-                🏦 VaultPay (Finance)
+                <Landmark size={14} /> VaultPay
               </button>
               <button
                 onClick={() => fillDemo("threadbox")}
-                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+                className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
               >
-                🛍️ ThreadBox (E-commerce)
+                <ShoppingBag size={14} /> ThreadBox
               </button>
               <button
                 onClick={() => fillDemo("cloudsync")}
-                className="bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
+                className="flex items-center justify-center gap-2 bg-pop-faint border border-pop/20 rounded-sm py-2 text-xs text-pop hover:bg-pop/10 transition-all font-semibold"
               >
-                ☁️ CloudSync (SaaS)
+                <Cloud size={14} /> CloudSync
               </button>
             </div>
           </div>

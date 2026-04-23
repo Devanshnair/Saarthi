@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qdrant_models
-from app.routers import faq_generator, chat, faqs, voice, tickets
+from app.routers import faq_generator, chat, faqs, voice, tickets, public_widget, widget_config, public_faq
 from app.services.voice_config import voice_stack_configured
 
 app = FastAPI()
@@ -42,6 +42,9 @@ app.include_router(chat.router)
 app.include_router(faqs.router)
 app.include_router(voice.router)
 app.include_router(tickets.router)
+app.include_router(public_widget.router)
+app.include_router(widget_config.router)
+app.include_router(public_faq.router)
 
 @app.post("/register", response_model=schemas.UserOut)
 def register(user_in: schemas.UserCreate, db: Session = Depends(database.get_db)):
