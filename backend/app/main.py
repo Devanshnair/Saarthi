@@ -12,6 +12,7 @@ logger = logging.getLogger(__name__)
 from qdrant_client import QdrantClient
 from qdrant_client.http import models as qdrant_models
 from app.routers import faq_generator, chat, faqs, voice, tickets, public_widget, widget_config, public_faq
+from app.tasks import process_document_task
 from app.services.voice_config import voice_stack_configured
 
 app = FastAPI()
@@ -109,6 +110,8 @@ async def upload_document(file: UploadFile = File(...), db: Session = Depends(da
         db.add(new_doc)
         db.commit()
         db.refresh(new_doc)
+        # Fire Celery task — worker will embed & index asynchronously
+        process_document_task.delay(new_doc.id)
         return new_doc
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Upload failed: {str(e)}")

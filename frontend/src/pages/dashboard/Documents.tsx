@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import TopBar from "@/components/layout/TopBar";
 import { Upload, Eye, Trash2, File, Loader2 } from "lucide-react";
@@ -24,31 +25,34 @@ interface BackendDoc {
   uploaded_at: string;
 }
 
+const fetchDocs = async (): Promise<BackendDoc[]> => {
+  const token = localStorage.getItem("supportos_token");
+  const res = await fetch(`${BACKEND_URL}/documents`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error("Failed to load documents");
+  return res.json();
+};
+
 export default function DocumentsPage() {
-  const [docs, setDocs] = useState<BackendDoc[]>([]);
+  const queryClient = useQueryClient();
   const [dragOver, setDragOver] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
   const [stagedFiles, setStagedFiles] = useState<File[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const fetchDocs = async () => {
-    try {
-      const token = localStorage.getItem("supportos_token");
-      const res = await fetch(`${BACKEND_URL}/documents`, {
-        headers: { "Authorization": `Bearer ${token}` }
-      });
-      if (res.ok) {
-        const data = await res.json();
-        setDocs(data);
-      }
-    } catch (e) {
-      console.error(e);
-      toast.error("Failed to load documents");
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  // Poll every 4 s while any document is still pending/processing, stop when all are active
+  const { data: docs = [], isLoading } = useQuery<BackendDoc[]>({
+    queryKey: ["documents"],
+    queryFn: fetchDocs,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      const hasPending = data?.some((d) =>
+        ["pending", "processing"].includes(d.status)
+      );
+      return hasPending ? 4000 : false;
+    },
+  });
 
   const handleDelete = async (docId: number) => {
     if (!confirm("Are you sure you want to delete this document? This will also remove it from the AI's knowledge base.")) return;
@@ -62,7 +66,7 @@ export default function DocumentsPage() {
       
       if (res.ok) {
         toast.success("Document deleted successfully");
-        fetchDocs(); // Refresh list
+        queryClient.invalidateQueries({ queryKey: ["documents"] });
       } else {
         const err = await res.json();
         toast.error(`Delete failed: ${err.detail || "Unknown error"}`);
@@ -72,10 +76,6 @@ export default function DocumentsPage() {
       toast.error("Network error during delete");
     }
   };
-
-  useEffect(() => {
-    fetchDocs();
-  }, []);
 
   const handleFilesSelected = (files: FileList | File[]) => {
     const validFiles: File[] = [];
@@ -122,7 +122,7 @@ export default function DocumentsPage() {
       if (successCount > 0) {
         toast.success(`Successfully queued ${successCount} document(s) for AI indexing.`);
         setStagedFiles([]);
-        fetchDocs(); // Refresh
+        queryClient.invalidateQueries({ queryKey: ["documents"] });
       }
     } catch (e) {
       console.error(e);
