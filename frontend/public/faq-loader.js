@@ -134,9 +134,16 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
-  } else {
+  // Expose a refresh method so people can toggle themes dynamically
+  cfg.refresh = function() {
+    var root = document.querySelector(cfg.container || '#skill-faq-root');
+    if (root) root.innerHTML = '';
     init();
+  };
+
+  if (document.readyState === 'complete') {
+    init();
+  } else {
+    window.addEventListener('load', init);
   }
 })();
