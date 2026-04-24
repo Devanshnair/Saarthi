@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 import xml.sax.saxutils as xml_esc
 import urllib.parse
+import time
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response
@@ -16,8 +17,22 @@ from app.services.retrieval_service import retrieve_and_answer
 from twilio.rest import Client
 from app import auth
 
+from app.services.websocket_manager import manager
+from fastapi import WebSocket, WebSocketDisconnect
+
 router = APIRouter(prefix="/api/public/voice", tags=["Voice"])
 logger = logging.getLogger(__name__)
+
+# Dashboard WebSocket for live call transcriptions
+@router.websocket("/ws/live-calls/{org_id}")
+async def websocket_endpoint(websocket: WebSocket, org_id: int):
+    await manager.connect(websocket, org_id)
+    try:
+        while True:
+            # Keep connection alive
+            await websocket.receive_text()
+    except WebSocketDisconnect:
+        manager.disconnect(websocket, org_id)
 
 # PREFERRED PREMIUM VOICE
 VOICE = "Google.en-US-Neural2-J"
@@ -66,13 +81,38 @@ async def incoming(request: Request, db: Session = Depends(database.get_db)) -> 
 
     base = voice_config.voice_public_base_url() or ""
     action_url = f"{base}/api/public/voice/twilio/process?api_key={org.api_key}"
+    partial_url = f"{base}/api/public/voice/twilio/partial?api_key={org.api_key}"
     safe_action = xml_esc.escape(action_url)
+    safe_partial = xml_esc.escape(partial_url)
 
     greeting = f"Hi, you have reached {org.company_name} support. How can I help you today?"
-    twiml = f'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Gather input="speech" action="{safe_action}" speechTimeout="auto">\n    <Say voice="{VOICE}">{xml_esc.escape(greeting)}</Say>\n  </Gather>\n</Response>'
+    twiml = f'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Gather input="speech" action="{safe_action}" partialResultCallback="{safe_partial}" speechTimeout="auto">\n    <Say voice="{VOICE}">{xml_esc.escape(greeting)}</Say>\n  </Gather>\n</Response>'
     
     logger.info(f"[Twilio Incoming] Response TwiML: {twiml}")
     return Response(content=twiml, media_type="application/xml; charset=utf-8")
+
+@router.api_route("/twilio/partial", methods=["GET", "POST"])
+async def partial(request: Request, db: Session = Depends(database.get_db)) -> Response:
+    """Handles partial transcription results for the live dashboard."""
+    form = await request.form()
+    all_params = {**{k: str(v) for k, v in form.items()}, **request.query_params}
+    
+    api_key = all_params.get("api_key")
+    call_sid = all_params.get("CallSid")
+    unstable_result = all_params.get("UnstableSpeechResult", "").strip()
+    
+    if unstable_result:
+        org = db.query(models.User).filter(models.User.api_key == api_key).first()
+        if org:
+            await manager.broadcast_to_org({
+                "type": "transcript",
+                "call_sid": call_sid,
+                "role": "user",
+                "content": unstable_result,
+                "is_partial": True
+            }, org.id)
+            
+    return Response(content="")
 
 @router.api_route("/twilio/process", methods=["GET", "POST"])
 async def process(request: Request, db: Session = Depends(database.get_db)) -> Response:
@@ -90,7 +130,8 @@ async def process(request: Request, db: Session = Depends(database.get_db)) -> R
     
     if not speech_result:
         action_url = f"{base}/api/public/voice/twilio/process?api_key={org.api_key}"
-        twiml = f'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Gather input="speech" action="{xml_esc.escape(action_url)}" speechTimeout="auto">\n    <Say voice="{VOICE}">I\'m sorry, I didn\'t catch that. Could you repeat?</Say>\n  </Gather>\n</Response>'
+        partial_url = f"{base}/api/public/voice/twilio/partial?api_key={org.api_key}"
+        twiml = f'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n  <Gather input="speech" action="{xml_esc.escape(action_url)}" partialResultCallback="{xml_esc.escape(partial_url)}" speechTimeout="auto">\n    <Say voice="{VOICE}">I\'m sorry, I didn\'t catch that. Could you repeat?</Say>\n  </Gather>\n</Response>'
         return Response(content=twiml, media_type="application/xml; charset=utf-8")
 
     logger.info(f"[Twilio Process] SpeechResult received. Redirecting to RAG.")
@@ -120,9 +161,35 @@ async def process_rag(request: Request, db: Session = Depends(database.get_db)) 
     if not org:
         return Response(content='<Response><Hangup/></Response>', media_type="application/xml")
 
+    # 1. Ensure a session exists for this call
+    call_sid = all_params.get("CallSid")
+    session = db.query(models.ChatSession).filter(models.ChatSession.call_sid == call_sid).first()
+    if not session:
+        session = models.ChatSession(
+            user_id=org.id,
+            visitor_id=all_params.get("From", "anonymous"),
+            call_sid=call_sid,
+            channel="voice"
+        )
+        db.add(session)
+        db.flush() # Get ID
+
+    # 2. Save User Message
+    user_msg = models.ChatMessage(session_id=session.id, role="user", content=speech_result)
+    db.add(user_msg)
+    
+    # Broadcast final user message to live dashboard (replace any partials)
+    await manager.broadcast_to_org({
+        "type": "transcript",
+        "call_sid": call_sid,
+        "role": "user",
+        "content": speech_result,
+        "is_partial": False,
+        "timestamp": user_msg.sent_at.isoformat() if user_msg.sent_at else None
+    }, org.id)
+
     logger.info(f"[Twilio RAG] Starting retrieval for: \"{speech_result}\"")
     
-    import time
     start_time = time.perf_counter()
     try:
         answer = await retrieve_and_answer(speech_result, org.id, org.company_name, db=db, is_voice=True)
@@ -130,15 +197,31 @@ async def process_rag(request: Request, db: Session = Depends(database.get_db)) 
         logger.error(f"[Twilio RAG] Error: {e}")
         answer = "I'm sorry, I'm having trouble retrieving information right now."
 
+    # 3. Save AI Message
+    ai_msg = models.ChatMessage(session_id=session.id, role="assistant", content=answer)
+    db.add(ai_msg)
+    db.commit()
+
+    # Broadcast AI response to live dashboard
+    await manager.broadcast_to_org({
+        "type": "transcript",
+        "call_sid": call_sid,
+        "role": "assistant",
+        "content": answer,
+        "is_partial": False,
+        "timestamp": ai_msg.sent_at.isoformat() if ai_msg.sent_at else None
+    }, org.id)
+
     duration = time.perf_counter() - start_time
     logger.info(f"[Twilio RAG] took {duration:.2f}s")
 
     base = voice_config.voice_public_base_url() or ""
     action_url = f"{base}/api/public/voice/twilio/process?api_key={org.api_key}"
+    partial_url = f"{base}/api/public/voice/twilio/partial?api_key={org.api_key}"
 
     twiml = (
         f'<?xml version="1.0" encoding="UTF-8"?>\n<Response>\n'
-        f'  <Gather input="speech" action="{xml_esc.escape(action_url)}" speechTimeout="auto">\n'
+        f'  <Gather input="speech" action="{xml_esc.escape(action_url)}" partialResultCallback="{xml_esc.escape(partial_url)}" speechTimeout="auto">\n'
         f'    <Say voice="{VOICE}">{xml_esc.escape(answer)}</Say>\n'
         f'  </Gather>\n</Response>'
     )

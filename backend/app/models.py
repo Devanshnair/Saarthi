@@ -119,6 +119,7 @@ class ChatSession(Base):
     id = Column(PG_UUID(as_uuid=True), primary_key=True, default=uuid.uuid4, index=True)
     user_id = Column(Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     visitor_id = Column(String, nullable=False, index=True)
+    call_sid = Column(String, nullable=True, index=True) # Twilio Call SID
     channel = Column(String, default="chat")            # "chat" | "voice"
     started_at = Column(DateTime(timezone=True), server_default=func.now())
     ended_at = Column(DateTime(timezone=True), nullable=True)

@@ -12,18 +12,18 @@ import {
 
 const navGroups = [
   {
-    label: "Main",
+    label: "Support",
     items: [
-      { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard", end: true },
-      { to: "/dashboard/analytics", icon: BarChart3, label: "Analytics" },
+      { to: "/dashboard/documents", icon: FileText, label: "Documents" },
+      { to: "/dashboard/faqs", icon: HelpCircle, label: "FAQs" },
+      { to: "/dashboard/tickets", icon: Ticket, label: "Tickets" },
+      { to: "/dashboard/live-calls", icon: BarChart3, label: "Live Calls" },
     ],
   },
   {
-    label: "Support",
+    label: "Analysis",
     items: [
-      { to: "/dashboard/tickets", icon: Ticket, label: "Tickets" },
-      { to: "/dashboard/documents", icon: FileText, label: "Documents" },
-      { to: "/dashboard/faqs", icon: HelpCircle, label: "FAQs" },
+      { to: "/dashboard/analytics", icon: BarChart3, label: "Analytics" },
     ],
   },
   {

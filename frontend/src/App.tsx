@@ -7,9 +7,9 @@ import LoginPage from "./pages/auth/LoginPage";
 import RegisterPage from "./pages/auth/RegisterPage";
 import DashboardLayout from "./components/layout/DashboardLayout";
 import ProtectedRoute from "./components/layout/ProtectedRoute";
-import Overview from "./pages/dashboard/Overview";
 import Documents from "./pages/dashboard/Documents";
 import FAQs from "./pages/dashboard/FAQs";
+import LiveCalls from "./pages/dashboard/LiveCalls";
 import Integrations from "./pages/dashboard/Integrations";
 import Analytics from "./pages/dashboard/Analytics";
 import Tickets from "./pages/dashboard/Tickets";
@@ -37,12 +37,13 @@ const App = () => (
               </ProtectedRoute>
             }
           >
-            <Route index element={<Overview />} />
+            <Route index element={<Documents />} />
             <Route path="documents" element={<Documents />} />
             <Route path="faqs" element={<FAQs />} />
-            <Route path="integrations" element={<Integrations />} />
-            <Route path="analytics" element={<Analytics />} />
             <Route path="tickets" element={<Tickets />} />
+            <Route path="live-calls" element={<LiveCalls />} />
+            <Route path="analytics" element={<Analytics />} />
+            <Route path="integrations" element={<Integrations />} />
             <Route path="settings" element={<Settings />} />
           </Route>
           {/* Public embed routes — accessible without auth, no dashboard chrome */}

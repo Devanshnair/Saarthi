@@ -177,9 +177,24 @@ async def retrieve_and_answer(message: str, user_id: int, company_name: str, db:
 
     email_pattern = r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
     found_email = re.search(email_pattern, processed_message)
+    email = found_email.group() if found_email else None
 
-    if found_email:
-        email = found_email.group()
+    # Fallback for voice: if regex fails but "email" or "@" mentioned, try Gemini extraction
+    if not email and is_voice and any(x in msg_lower for x in ["email", "@", " at ", " dot "]):
+        try:
+            extract_prompt = f"""Extract ONLY the email address from the following voice transcription. 
+            If no email is present, return exactly "NONE".
+            Transcript: "{message}"
+            Email:"""
+            model = _get_model("gemini-1.5-flash") # Use fast model
+            res = model.generate_content(extract_prompt)
+            extracted = _safe_gemini_text(res).strip()
+            if "@" in extracted and "." in extracted and " " not in extracted:
+                email = extracted
+        except Exception as e:
+            print(f"Gemini Email Extraction Error: {e}")
+
+    if email:
         ticket = create_escalation_ticket(
             db=db, 
             user_id=user_id, 
