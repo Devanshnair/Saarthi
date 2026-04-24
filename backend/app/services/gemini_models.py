@@ -2,11 +2,10 @@
 # Reordered based on actual success in logs (Pro and Lite are currently more available).
 
 FALLBACK_MODELS = [
-    "gemini-2.0-flash",           # New primary
-    "gemini-1.5-flash",           # Best for speed
-    "models/gemini-2.0-flash",    # Prefixed variants for older SDKs
-    "models/gemini-1.5-flash",
-    "gemini-1.5-pro",
-    "models/gemini-1.5-pro",
-    "gemini-1.0-pro",
+    "gemini-2.5-flash",           # Current Stable Flash
+    "gemini-2.0-flash",           # Deprecated (June 2026 shutdown)
+    "gemini-2.5-flash-lite",      # High-speed / Low-cost
+    "gemini-flash-latest",        # Stable Alias
+    "gemini-pro-latest",          # Stable Alias
+    "gemini-3.0-flash-preview",   # Newest Preview
 ]
