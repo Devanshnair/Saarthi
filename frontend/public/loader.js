@@ -51,7 +51,6 @@
   // -------------------------------------------------------------------------
   var bubble = document.createElement('div');
   bubble.id = 'ss-bubble';
-  bubble.style.display = 'none'; // Hide until we have config
   
   var container = document.createElement('div');
   container.id = 'ss-widget-container';
@@ -71,6 +70,10 @@
   // Main Init — Fetch config and then show the bubble
   // -------------------------------------------------------------------------
   async function init() {
+    // Show with defaults first to avoid flicker
+    applyStyles();
+    setupIframe();
+
     try {
       const res = await fetch(backendUrl + '/api/public/widget-config/' + apiKey);
       if (res.ok) {
@@ -78,14 +81,12 @@
         color = remote.primary_color || color;
         position = remote.position || position;
         bubbleIconId = remote.bubble_icon || bubbleIconId;
+        // Re-apply with remote config
+        applyStyles();
       }
     } catch (e) {
       console.warn('[SkillSupport] Failed to fetch remote config, using defaults.');
     }
-
-    applyStyles();
-    setupIframe();
-    bubble.style.display = 'flex';
   }
 
   function applyStyles() {
@@ -104,10 +105,11 @@
       'display: flex',
       'align-items: center',
       'justify-content: center',
-      'transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, opacity 0.2s ease',
+      'transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s ease, opacity 0.4s ease, background 0.4s ease',
       'border: none',
       'outline: none',
       'user-select: none',
+      'opacity: 1',
     ].join(';');
     bubble.setAttribute('style', bubbleStyle);
     bubble.innerHTML = getIconSvg(bubbleIconId);

@@ -85,11 +85,11 @@ const BUBBLE_ICONS: { id: string; label: string; svg: string }[] = [
 // ---------------------------------------------------------------------------
 // Snippet generators
 // ---------------------------------------------------------------------------
-function buildHtmlSnippet(apiKey: string): string {
   return `<script>
   window.SkillSupport = {
     org: '${apiKey}',
-    backendUrl: '${BACKEND_URL}'
+    backendUrl: '${BACKEND_URL}',
+    theme: 'dark'
   }
 </script>
 <script async src="${FRONTEND_URL}/loader.js"></script>`;
