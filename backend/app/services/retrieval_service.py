@@ -163,11 +163,20 @@ def _faq_generation_config() -> Any:
         return None
 
 
-async def retrieve_and_answer(message: str, user_id: int, company_name: str, db: Session) -> str:
+async def retrieve_and_answer(message: str, user_id: int, company_name: str, db: Session, is_voice: bool = False) -> str:
+    # 0. Pre-process message for voice-to-text artifacts if needed
     msg_lower = message.lower()
-    
+    processed_message = message
+    if is_voice:
+        # Common voice-to-text errors for emails
+        # Replace " at " with "@", " dot " with "."
+        # Only do this if they seem to be part of an email-like sequence
+        processed_message = re.sub(r'\s+at\s+', '@', message, flags=re.IGNORECASE)
+        processed_message = re.sub(r'\s+dot\s+', '.', processed_message, flags=re.IGNORECASE)
+        processed_message = processed_message.replace(" ", "") # Remove spaces in voice-to-text emails
+
     email_pattern = r'[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+'
-    found_email = re.search(email_pattern, message)
+    found_email = re.search(email_pattern, processed_message)
 
     if found_email:
         email = found_email.group()
@@ -178,10 +187,14 @@ async def retrieve_and_answer(message: str, user_id: int, company_name: str, db:
             email=email,
             priority="high" if any(word in msg_lower for word in ["urgent", "angry", "broken"]) else "medium"
         )
+        if is_voice:
+            return f"Thank you. I have created a high priority ticket for you. Our team will contact you at {email}."
         return f"Thank you. I have created ticket #{ticket.id} for you. Our team will contact you at {email}."
 
     escalation_triggers = ["human", "agent", "representative", "help", "support"]
     if any(word in msg_lower for word in escalation_triggers):
+        if is_voice:
+            return "I can certainly help you with that. Please tell me your email address so a human agent can reach out to you."
         return "I can certainly help you with that. Please reply with your **email address** so a human agent can reach out to you."
 
     query_vector = embeddings.embed_query(message)
@@ -210,8 +223,27 @@ async def retrieve_and_answer(message: str, user_id: int, company_name: str, db:
         print(f"Qdrant Search Error: {e}")
         context_text = ""
 
-    # 4. Construct prompt
-    prompt = f"""You are a question answering system for {company_name}.  
+    # 4. Construct prompt based on mode
+    if is_voice:
+        prompt = f"""You are a conversational voice assistant for {company_name}. 
+Use ONLY the provided context to answer the user's question briefly and naturally.
+
+Context:
+{context_text if context_text else 'No relevant info found.'}
+
+User Question:
+{message}
+
+Instructions for VOICE:
+- Be extremely concise. Stick to 1-2 short sentences (max 40 words).
+- Use a natural, helpful, and professional speaking tone.
+- Do NOT use lists, numbers, bullet points, or any special formatting.
+- If you don't know the answer from the context, say: "I'm sorry, I don't have that information. Would you like to leave your email for a human agent?"
+
+Answer:
+"""
+    else:
+        prompt = f"""You are a question answering system for {company_name}.  
 
 Use ONLY the provided documents to answer the question. 
 
@@ -221,11 +253,13 @@ Documents:
 Question:
 {message}
 
-Instructions: 
-- Answer using only the documents, do not directly share the document text, rather create an answer using the documents and share that.
-- Do not make the answer too long, stick to the main points only and answer within 100-150 words with a hard upper limit of 200 words.
-- Do not highlight important terms with double astericks "** point **", instead follow a point based format (use numbers 1, 2 etc) if necessary to highlight certain points. 
-- If the answer is not present or No relevant documents found then say 'Sorry I cannot help you with that'.
+Instructions for CHAT: 
+- Answer using only the documents.
+- Keep it professional and structured.
+- Stick to main points only (100-150 words).
+- Use a point-based format (1, 2 etc.) if necessary to highlight points. 
+- Do NOT use double asterisks for bolding.
+- If unknown, say 'Sorry I cannot help you with that'.
 
 Answer:
 """

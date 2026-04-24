@@ -125,7 +125,7 @@ async def process_rag(request: Request, db: Session = Depends(database.get_db)) 
     import time
     start_time = time.perf_counter()
     try:
-        answer = await retrieve_and_answer(speech_result, org.id, org.company_name, db=db)
+        answer = await retrieve_and_answer(speech_result, org.id, org.company_name, db=db, is_voice=True)
     except Exception as e:
         logger.error(f"[Twilio RAG] Error: {e}")
         answer = "I'm sorry, I'm having trouble retrieving information right now."

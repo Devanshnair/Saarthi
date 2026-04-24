@@ -75,6 +75,7 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
   // We keep this state only to reflect the correct icon/label in the header.
   const [isModalFullscreen, setIsModalFullscreen] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     setMessages([{ id: "welcome", role: "assistant", content: config.welcome_message }]);
@@ -85,6 +86,13 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
   }, []);
 
   useEffect(() => { scrollToBottom(); }, [messages, scrollToBottom]);
+  
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+      textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
+    }
+  }, [input]);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -133,6 +141,7 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
 
     setMessages((prev) => [...prev, { id: Date.now().toString(), role: "user", content: text }]);
     setInput("");
+    if (textareaRef.current) textareaRef.current.style.height = "auto";
     setLoading(true);
 
     try {
@@ -283,13 +292,38 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
         <div style={{ padding: isModalFullscreen ? "20px 10%" : "10px 12px", borderTop: `1px solid ${headerBorder}`, background: inputAreaBg, flexShrink: 0, transition: "padding 0.3s, background 0.3s" }}>
           <div style={{ display: "flex", gap: 8, alignItems: "flex-end", background: inputBg, border: `1px solid ${inputBorder}`, borderRadius: 16, padding: "10px 10px 10px 16px", boxShadow: "0 4px 12px rgba(0,0,0,0.05)" }}>
             <textarea
+              ref={textareaRef}
+              className="ss-scrollbar-hide"
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => {
+                setInput(e.target.value);
+                if (textareaRef.current) {
+                  textareaRef.current.style.height = "auto";
+                  textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 120)}px`;
+                }
+              }}
               onKeyDown={handleKeyDown}
               placeholder={escalated ? "Conversation ended" : "Type a message…"}
               disabled={loading || escalated}
               rows={1}
-              style={{ flex: 1, background: "transparent", border: "none", outline: "none", resize: "none", color: textColor, fontSize: isModalFullscreen ? 15 : 13, lineHeight: 1.55, maxHeight: 100, fontFamily: "inherit", paddingTop: 3 }}
+              style={{ 
+                flex: 1,
+                background: "transparent",
+                border: "none",
+                outline: "none",
+                resize: "none",
+                color: textColor,
+                fontSize: isModalFullscreen ? 15 : 13,
+                lineHeight: 1.55,
+                maxHeight: 120,
+                fontFamily: "inherit",
+                paddingTop: 3,
+
+                // 🔥 IMPORTANT FIXES
+                overflow: "hidden",          // instead of overflowY
+                appearance: "none",          // removes native UI
+                WebkitAppearance: "none",    // safari/chrome
+              }}
             />
             <button
               onClick={sendMessage}
