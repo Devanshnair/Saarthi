@@ -27,10 +27,10 @@ export default function LiveCalls() {
   useEffect(() => {
     if (!user?.id) return;
 
-    // Use current origin but swap http for ws
-    const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const host = window.location.host.includes("localhost") ? "localhost:8000" : window.location.host;
-    const wsUrl = `${protocol}//${host}/api/public/voice/ws/live-calls/${user.id}`;
+    // Construct WebSocket URL from the VITE_BACKEND_URL environment variable
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+    const wsBase = backendUrl.replace(/^http/, "ws"); // Correctly handles http -> ws and https -> wss
+    const wsUrl = `${wsBase}/api/public/voice/ws/live-calls/${user.id}`;
 
     console.log("Connecting to WebSocket:", wsUrl);
     const socket = new WebSocket(wsUrl);

@@ -2,9 +2,11 @@
 # Reordered based on actual success in logs (Pro and Lite are currently more available).
 
 FALLBACK_MODELS = [
-    "models/gemini-2.0-flash",
+    "gemini-2.0-flash",           # New primary
+    "gemini-1.5-flash",           # Best for speed
+    "models/gemini-2.0-flash",    # Prefixed variants for older SDKs
     "models/gemini-1.5-flash",
-    "models/gemini-flash-lite-latest",
-    "models/gemini-pro-latest",
-    "models/gemini-flash-latest",
+    "gemini-1.5-pro",
+    "models/gemini-1.5-pro",
+    "gemini-1.0-pro",
 ]
