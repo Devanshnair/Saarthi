@@ -5,7 +5,7 @@ import TopBar from "@/components/layout/TopBar";
 import { Upload, Eye, Trash2, File, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
-const BACKEND_URL = "http://localhost:8000";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
 
 const typeIcons: Record<string, string> = { pdf: "📄", docx: "📝", txt: "📃", csv: "📊", md: "📋" };
 

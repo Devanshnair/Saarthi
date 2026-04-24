@@ -12,8 +12,8 @@ const ICON_PATHS: Record<string, string> = {
   heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
 };
 
-const BACKEND_URL = "http://localhost:8000";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+const FRONTEND_URL = import.meta.env.VITE_FRONTEND_URL || "http://localhost:8080";
 function destroyWidget() {
   document.getElementById("ss-loader-script")?.remove();
   document.getElementById("ss-widget-container")?.remove();
@@ -58,7 +58,7 @@ export default function DashboardLayout() {
     };
 
     const script = document.createElement("script");
-    script.src = "http://localhost:8080/loader.js";
+    script.src = `${FRONTEND_URL}/loader.js`;
     script.async = true;
     script.id = "ss-loader-script";
     document.body.appendChild(script);

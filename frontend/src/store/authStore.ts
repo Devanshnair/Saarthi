@@ -4,7 +4,7 @@ import { demoUser } from "@/data/mockData";
 
 const AUTH_KEY = "supportos_auth";
 const TOKEN_KEY = "supportos_token";
-const BACKEND_URL = "http://localhost:8000";
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
 
 function getStoredAuth(): User | null {
   try {

@@ -44,8 +44,8 @@ const DEFAULT_CONFIG: WidgetConfig = {
   logo_url: null,
 };
 
-const BACKEND_URL = "http://localhost:8000";
-
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+const FRONTEND_URL = import.meta.env.VITE_FRONTEND_URL || "http://localhost:8080";
 // ---------------------------------------------------------------------------
 // Bubble icon options — curated set for the chat bubble
 // ---------------------------------------------------------------------------
@@ -92,7 +92,7 @@ function buildHtmlSnippet(apiKey: string): string {
     position: 'bottom-right'
   }
 </script>
-<script async src="http://localhost:8080/loader.js"></script>`;
+<script async src="${FRONTEND_URL}/loader.js"></script>`;
 }
 
 function buildReactSnippet(apiKey: string): string {
@@ -102,7 +102,7 @@ export default function Layout({ children }) {
   useEffect(() => {
     window.SkillSupport = { org: '${apiKey}' };
     const s = document.createElement('script');
-    s.src = 'http://localhost:8080/loader.js';
+    s.src = '${FRONTEND_URL}/loader.js';
     s.async = true;
     document.body.appendChild(s);
     return () => document.body.removeChild(s);
@@ -122,7 +122,7 @@ export default function Layout({ children }) {
         {\`window.SkillSupport = { org: '${apiKey}' }\`}
       </Script>
       <Script
-        src="http://localhost:8080/loader.js"
+        src="${FRONTEND_URL}/loader.js"
         strategy="lazyOnload"
       />
     </>
