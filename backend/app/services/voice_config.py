@@ -18,10 +18,6 @@ def twilio_auth_token() -> Optional[str]:
     return os.getenv("TWILIO_AUTH_TOKEN")
 
 
-@lru_cache
-def deepgram_api_key() -> Optional[str]:
-    return os.getenv("DEEPGRAM_API_KEY")
-
 
 @lru_cache
 def voice_public_base_url() -> Optional[str]:
@@ -29,16 +25,6 @@ def voice_public_base_url() -> Optional[str]:
     u = (os.getenv("VOICE_PUBLIC_BASE_URL") or "").strip().rstrip("/")
     return u or None
 
-
-def voice_media_wss_url(endpoint="/api/public/voice/twilio/media-deepgram") -> Optional[str]:
-    base = voice_public_base_url()
-    if not base:
-        return None
-    if base.startswith("https://"):
-        return "wss://" + base[len("https://") :] + endpoint
-    if base.startswith("http://"):
-        return "ws://" + base[len("http://") :] + endpoint
-    return None
 
 
 @lru_cache

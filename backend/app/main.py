@@ -24,7 +24,8 @@ async def startup_event():
     voice_stack_configured()
     print("-------------------\n")
 
-qdrant_client = QdrantClient(url="http://localhost:6333")
+import os
+qdrant_client = QdrantClient(url=os.getenv("QDRANT_URL", "http://localhost:6333"), api_key=os.getenv("QDRANT_API_KEY", None))
 COLLECTION_NAME = "AIPCSAS"
 
 app.add_middleware(

@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = QdrantClient(url="http://localhost:6333") 
+client = QdrantClient(url=os.getenv("QDRANT_URL", "http://localhost:6333"), api_key=os.getenv("QDRANT_API_KEY", None)) 
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 COLLECTION_NAME = "AIPCSAS"
 
@@ -35,7 +35,8 @@ def process_pending_files():
         QdrantVectorStore.from_documents(
             chunks,
             embeddings,
-            url="http://localhost:6333",
+            url=os.getenv("QDRANT_URL", "http://localhost:6333"),
+            api_key=os.getenv("QDRANT_API_KEY", None),
             collection_name=COLLECTION_NAME,
             force_recreate=False
         )
