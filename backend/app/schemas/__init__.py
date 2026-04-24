@@ -66,6 +66,9 @@ class TicketSchema(BaseModel):
     class Config:
         from_attributes = True
 
+class TicketUpdate(BaseModel):
+    status: str
+
 
 # ---------------------------------------------------------------------------
 # Widget config schemas

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import TopBar from "@/components/layout/TopBar";
 import { Search, Plus, X, MessageSquare, Phone, Mail, Send, Sparkles, Loader2 } from "lucide-react";
@@ -53,10 +53,10 @@ const fetchTickets = async (): Promise<Ticket[]> => {
     id: String(t.id),
     customer: t.customer_email || "Anonymous",
     customerEmail: t.customer_email || "",
-    subject: t.customer_query.substring(0, 50) + (t.customer_query.length > 50 ? "..." : ""),
+    subject: "Miscellaneous",
     channel: t.source as "chat" | "voice" | "email",
     priority: t.priority as "high" | "medium" | "low",
-    status: t.status as "open" | "pending" | "resolved" | "escalated",
+    status: t.status.toLowerCase() as "open" | "pending" | "resolved" | "escalated",
     assignee: "—",
     created: t.created_at,
     updated: t.created_at,
@@ -91,9 +91,33 @@ export default function TicketsPage() {
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const [replyText, setReplyText] = useState("");
 
+  const queryClient = useQueryClient();
+
   const { data: tickets = [], isLoading } = useQuery<Ticket[]>({
     queryKey: ["tickets"],
     queryFn: fetchTickets,
+  });
+
+  const updateStatusMutation = useMutation({
+    mutationFn: async ({ id, status }: { id: string, status: string }) => {
+      const token = localStorage.getItem("supportos_token");
+      const res = await fetch(`${BACKEND_URL}/api/dashboard/tickets/${id}`, {
+        method: "PATCH",
+        headers: { 
+          "Authorization": `Bearer ${token}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ status })
+      });
+      if (!res.ok) throw new Error("Failed to update status");
+      return res.json();
+    },
+    onSuccess: (updatedTicket) => {
+      queryClient.invalidateQueries({ queryKey: ["tickets"] });
+      if (selectedTicket && String(selectedTicket.id) === String(updatedTicket.id)) {
+        setSelectedTicket({ ...selectedTicket, status: updatedTicket.status.toLowerCase() });
+      }
+    }
   });
 
   const filtered = tickets.filter((t) => {
@@ -285,8 +309,34 @@ export default function TicketsPage() {
                     </button>
                   </div>
                   <div className="mt-3 flex gap-2">
-                    <button className="bg-success/20 text-success px-3 py-1.5 rounded-sm text-xs font-medium hover:bg-success/30 transition-all">Resolve</button>
-                    <button className="bg-warning/20 text-warning px-3 py-1.5 rounded-sm text-xs font-medium hover:bg-warning/30 transition-all">Escalate</button>
+                    <button 
+                      onClick={() => updateStatusMutation.mutate({ id: selectedTicket.id, status: "resolved" })}
+                      disabled={updateStatusMutation.isPending}
+                      className="bg-success/20 text-success px-3 py-1.5 rounded-sm text-xs font-medium hover:bg-success/30 transition-all disabled:opacity-50">
+                      Resolve
+                    </button>
+                    <button 
+                      onClick={() => updateStatusMutation.mutate({ id: selectedTicket.id, status: "escalated" })}
+                      disabled={updateStatusMutation.isPending}
+                      className="bg-warning/20 text-warning px-3 py-1.5 rounded-sm text-xs font-medium hover:bg-warning/30 transition-all disabled:opacity-50">
+                      Escalate
+                    </button>
+                    {selectedTicket.status !== "open" && (
+                      <button 
+                        onClick={() => updateStatusMutation.mutate({ id: selectedTicket.id, status: "open" })}
+                        disabled={updateStatusMutation.isPending}
+                        className="bg-info/20 text-info px-3 py-1.5 rounded-sm text-xs font-medium hover:bg-info/30 transition-all disabled:opacity-50">
+                        Reopen
+                      </button>
+                    )}
+                    {selectedTicket.customerEmail && (
+                      <a 
+                        href={`mailto:${selectedTicket.customerEmail}?subject=Re: ${encodeURIComponent(selectedTicket.subject)}`}
+                        className="ml-auto bg-surface border border-[#2A2A2A] text-foreground px-3 py-1.5 rounded-sm text-xs font-medium hover:bg-surface-2 transition-all flex items-center gap-2">
+                        <Mail size={14} />
+                        Email Customer
+                      </a>
+                    )}
                   </div>
                 </div>
               </motion.div>
