@@ -157,7 +157,7 @@
   }
 
   function setupIframe() {
-    var isDashboard = window.location.pathname.includes('/dashboard/integrations');
+    var isDashboard = window.location.pathname.includes('/dashboard');
     var theme = cfg.theme || 'dark';
     iframe.src = frontendUrl + '/embed/chat/' + encodeURIComponent(apiKey) + 
       '?theme=' + encodeURIComponent(theme) + 
