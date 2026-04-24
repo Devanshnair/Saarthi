@@ -1,9 +1,68 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { motion, AnimatePresence } from "framer-motion";
 import TopBar from "@/components/layout/TopBar";
-import { mockTickets } from "@/data/mockData";
-import { Search, Plus, X, MessageSquare, Phone, Mail, Send, Sparkles } from "lucide-react";
-import type { Ticket } from "@/types";
+import { Search, Plus, X, MessageSquare, Phone, Mail, Send, Sparkles, Loader2 } from "lucide-react";
+
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || "http://localhost:8000";
+
+// Backend ticket type (matches TicketSchema from backend)
+interface BackendTicket {
+  id: number;
+  customer_query: string;
+  customer_email: string | null;
+  source: string;
+  status: string;
+  priority: string;
+  created_at: string;
+}
+
+// Frontend ticket type for display
+interface Ticket {
+  id: string;
+  customer: string;
+  customerEmail: string;
+  subject: string;
+  channel: "chat" | "voice" | "email";
+  priority: "high" | "medium" | "low";
+  status: "open" | "pending" | "resolved" | "escalated";
+  assignee: string;
+  created: string;
+  updated: string;
+  messages: TicketMessage[];
+}
+
+interface TicketMessage {
+  id: string;
+  sender: "user" | "bot" | "agent";
+  senderName: string;
+  content: string;
+  timestamp: string;
+}
+
+const fetchTickets = async (): Promise<Ticket[]> => {
+  const token = localStorage.getItem("supportos_token");
+  const res = await fetch(`${BACKEND_URL}/api/dashboard/tickets`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error("Failed to load tickets");
+  const data: BackendTicket[] = await res.json();
+  
+  // Transform backend data to frontend format
+  return data.map((t) => ({
+    id: String(t.id),
+    customer: t.customer_email || "Anonymous",
+    customerEmail: t.customer_email || "",
+    subject: t.customer_query.substring(0, 50) + (t.customer_query.length > 50 ? "..." : ""),
+    channel: t.source as "chat" | "voice" | "email",
+    priority: t.priority as "high" | "medium" | "low",
+    status: t.status as "open" | "pending" | "resolved" | "escalated",
+    assignee: "—",
+    created: t.created_at,
+    updated: t.created_at,
+    messages: [],
+  }));
+};
 
 const statusTabs = ["All", "Open", "Pending", "Resolved", "Escalated"];
 
@@ -32,7 +91,12 @@ export default function TicketsPage() {
   const [selectedTicket, setSelectedTicket] = useState<Ticket | null>(null);
   const [replyText, setReplyText] = useState("");
 
-  const filtered = mockTickets.filter((t) => {
+  const { data: tickets = [], isLoading } = useQuery<Ticket[]>({
+    queryKey: ["tickets"],
+    queryFn: fetchTickets,
+  });
+
+  const filtered = tickets.filter((t) => {
     const matchTab = activeTab === "All" || t.status === activeTab.toLowerCase();
     const matchSearch = t.subject.toLowerCase().includes(search.toLowerCase()) || t.customer.toLowerCase().includes(search.toLowerCase());
     return matchTab && matchSearch;
@@ -86,26 +150,41 @@ export default function TicketsPage() {
                   </tr>
                 </thead>
                 <tbody>
-                  {filtered.map((t) => (
-                    <tr
-                      key={t.id}
-                      onClick={() => setSelectedTicket(t)}
-                      className="border-b border-[#1A1A1A] hover:bg-surface-2 transition-colors cursor-pointer"
-                    >
-                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{t.id}</td>
-                      <td className="px-4 py-3 text-foreground whitespace-nowrap">{t.customer}</td>
-                      <td className="px-4 py-3 text-muted-foreground truncate max-w-[200px]">{t.subject}</td>
-                      <td className="px-4 py-3 text-muted-foreground">{channelIcons[t.channel]}</td>
-                      <td className="px-4 py-3">
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${priorityColors[t.priority]}`}>{t.priority}</span>
+                  {isLoading ? (
+                    <tr>
+                      <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                        <Loader2 size={24} className="animate-spin mx-auto mb-2" />
+                        Loading tickets...
                       </td>
-                      <td className="px-4 py-3">
-                        <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[t.status]}`}>{t.status}</span>
-                      </td>
-                      <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{t.assignee}</td>
-                      <td className="px-4 py-3 text-muted-foreground text-xs whitespace-nowrap">{new Date(t.updated).toLocaleDateString()}</td>
                     </tr>
-                  ))}
+                  ) : filtered.length === 0 ? (
+                    <tr>
+                      <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
+                        No tickets found
+                      </td>
+                    </tr>
+                  ) : (
+                    filtered.map((t) => (
+                      <tr
+                        key={t.id}
+                        onClick={() => setSelectedTicket(t)}
+                        className="border-b border-[#1A1A1A] hover:bg-surface-2 transition-colors cursor-pointer"
+                      >
+                        <td className="px-4 py-3 font-mono text-xs text-muted-foreground">{t.id}</td>
+                        <td className="px-4 py-3 text-foreground whitespace-nowrap">{t.customer}</td>
+                        <td className="px-4 py-3 text-muted-foreground truncate max-w-[200px]">{t.subject}</td>
+                        <td className="px-4 py-3 text-muted-foreground">{channelIcons[t.channel]}</td>
+                        <td className="px-4 py-3">
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${priorityColors[t.priority]}`}>{t.priority}</span>
+                        </td>
+                        <td className="px-4 py-3">
+                          <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${statusColors[t.status]}`}>{t.status}</span>
+                        </td>
+                        <td className="px-4 py-3 text-muted-foreground whitespace-nowrap">{t.assignee}</td>
+                        <td className="px-4 py-3 text-muted-foreground text-xs whitespace-nowrap">{new Date(t.updated).toLocaleDateString()}</td>
+                      </tr>
+                    ))
+                  )}
                 </tbody>
               </table>
             </div>
