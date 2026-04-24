@@ -264,20 +264,11 @@ def _scroll_chunks_for_documents(document_ids: List[int], user_id: int) -> List[
                 key="metadata.user_id",
                 match=MatchValue(value=user_id),
             ),
-        ],
-        min_should=MinShould(
-            conditions=[
-                FieldCondition(
-                    key="metadata.document_id",
-                    match=MatchAny(any=unique_int_ids),
-                ),
-                FieldCondition(
-                    key="metadata.document_id",
-                    match=MatchAny(any=unique_str_ids),
-                ),
-            ],
-            min_count=1,
-        ),
+            FieldCondition(
+                key="metadata.document_id",
+                match=MatchAny(any=unique_int_ids),
+            ),
+        ]
     )
 
     texts: List[str] = []
