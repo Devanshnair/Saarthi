@@ -89,7 +89,7 @@ function buildHtmlSnippet(apiKey: string): string {
   return `<script>
   window.SkillSupport = {
     org: '${apiKey}',
-    position: 'bottom-right'
+    backendUrl: '${BACKEND_URL}'
   }
 </script>
 <script async src="${FRONTEND_URL}/loader.js"></script>`;
@@ -100,7 +100,7 @@ function buildReactSnippet(apiKey: string): string {
 
 export default function Layout({ children }) {
   useEffect(() => {
-    window.SkillSupport = { org: '${apiKey}' };
+    window.SkillSupport = { org: '${apiKey}', backendUrl: '${BACKEND_URL}' };
     const s = document.createElement('script');
     s.src = '${FRONTEND_URL}/loader.js';
     s.async = true;
@@ -119,7 +119,7 @@ export default function Layout({ children }) {
     <>
       {children}
       <Script id="ss-config" strategy="beforeInteractive">
-        {\`window.SkillSupport = { org: '${apiKey}' }\`}
+        {\`window.SkillSupport = { org: '${apiKey}', backendUrl: '${BACKEND_URL}' }\`}
       </Script>
       <Script
         src="${FRONTEND_URL}/loader.js"

@@ -135,9 +135,9 @@ export default function FAQIntegrationTab({ token, apiKey }: FAQIntegrationTabPr
 
   const handleCopy = () => {
     const snippet = 
-      activeSnippetTab === "html" ? `<div id="skill-faq-root"></div>\n<script>\n  window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root' };\n</script>\n<script async src="${FRONTEND_URL}/faq-loader.js"></script>` :
-      activeSnippetTab === "react" ? `import { useEffect } from 'react';\n\nexport default function FAQSection() {\n  useEffect(() => {\n    window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root' };\n    const s = document.createElement('script');\n    s.src = '${FRONTEND_URL}/faq-loader.js';\n    s.async = true;\n    document.body.appendChild(s);\n    return () => document.body.removeChild(s);\n  }, []);\n  return <div id="skill-faq-root" />;\n}` :
-      `import Script from 'next/script';\n\nexport default function FAQSection() {\n  return (\n    <>\n      <div id="skill-faq-root" />\n      <Script id="faq-config">{\`window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root' }\`}</Script>\n      <Script src="${FRONTEND_URL}/faq-loader.js" strategy="lazyOnload" />\n    </>\n  );\n}`;
+      activeSnippetTab === "html" ? `<div id="skill-faq-root"></div>\n<script>\n  window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root', backendUrl: '${BACKEND_URL}' };\n</script>\n<script async src="${FRONTEND_URL}/faq-loader.js"></script>` :
+      activeSnippetTab === "react" ? `import { useEffect } from 'react';\n\nexport default function FAQSection() {\n  useEffect(() => {\n    window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root', backendUrl: '${BACKEND_URL}' };\n    const s = document.createElement('script');\n    s.src = '${FRONTEND_URL}/faq-loader.js';\n    s.async = true;\n    document.body.appendChild(s);\n    return () => document.body.removeChild(s);\n  }, []);\n  return <div id="skill-faq-root" />;\n}` :
+      `import Script from 'next/script';\n\nexport default function FAQSection() {\n  return (\n    <>\n      <div id="skill-faq-root" />\n      <Script id="faq-config">{\`window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root', backendUrl: '${BACKEND_URL}' }\`}</Script>\n      <Script src="${FRONTEND_URL}/faq-loader.js" strategy="lazyOnload" />\n    </>\n  );\n}`;
     
     navigator.clipboard.writeText(snippet);
     setCopied(true);
@@ -212,9 +212,9 @@ export default function FAQIntegrationTab({ token, apiKey }: FAQIntegrationTabPr
               ))}
             </div>
             <pre className="bg-[#0A0A0A] p-4 rounded-xl border border-[#2A2A2A] overflow-x-auto text-xs text-gray-400 font-mono leading-relaxed whitespace-pre-wrap">
-              {activeSnippetTab === "html" && `<div id="skill-faq-root"></div>\n<script>\n  window.SkillFAQ = {\n    org: '${apiKey}',\n    container: '#skill-faq-root'\n  }\n</script>\n<script async src="${FRONTEND_URL}/faq-loader.js"></script>`}
-              {activeSnippetTab === "react" && `import { useEffect } from 'react';\n\nexport default function FAQSection() {\n  useEffect(() => {\n    window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root' };\n    const s = document.createElement('script');\n    s.src = '${FRONTEND_URL}/faq-loader.js';\n    s.async = true;\n    document.body.appendChild(s);\n    return () => document.body.removeChild(s);\n  }, []);\n  return <div id="skill-faq-root" />;\n}`}
-              {activeSnippetTab === "next" && `import Script from 'next/script';\n\nexport default function FAQSection() {\n  return (\n    <>\n      <div id="skill-faq-root" />\n      <Script id="faq-config">{\`window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root' }\`}</Script>\n      <Script src="${FRONTEND_URL}/faq-loader.js" strategy="lazyOnload" />\n    </>\n  );\n}`}
+              {activeSnippetTab === "html" && `<div id="skill-faq-root"></div>\n<script>\n  window.SkillFAQ = {\n    org: '${apiKey}',\n    container: '#skill-faq-root',\n    backendUrl: '${BACKEND_URL}'\n  }\n</script>\n<script async src="${FRONTEND_URL}/faq-loader.js"></script>`}
+              {activeSnippetTab === "react" && `import { useEffect } from 'react';\n\nexport default function FAQSection() {\n  useEffect(() => {\n    window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root', backendUrl: '${BACKEND_URL}' };\n    const s = document.createElement('script');\n    s.src = '${FRONTEND_URL}/faq-loader.js';\n    s.async = true;\n    document.body.appendChild(s);\n    return () => document.body.removeChild(s);\n  }, []);\n  return <div id="skill-faq-root" />;\n}`}
+              {activeSnippetTab === "next" && `import Script from 'next/script';\n\nexport default function FAQSection() {\n  return (\n    <>\n      <div id="skill-faq-root" />\n      <Script id="faq-config">{\`window.SkillFAQ = { org: '${apiKey}', container: '#skill-faq-root', backendUrl: '${BACKEND_URL}' }\`}</Script>\n      <Script src="${FRONTEND_URL}/faq-loader.js" strategy="lazyOnload" />\n    </>\n  );\n}`}
             </pre>
           </div>
         </section>
