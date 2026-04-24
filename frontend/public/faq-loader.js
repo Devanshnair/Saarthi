@@ -37,9 +37,9 @@
   }
 
   function render(root, data) {
-    const { faqs, config } = data;
-    const accentColor = config.faq_accent_color || '#C8FF00';
-    const companyName = config.company_name || 'Us';
+    const faqs = data.faqs || [];
+    const accentColor = data.accent_color || '#C8FF00';
+    const companyName = data.company_name || 'Us';
 
     // Inject Styles
     const styleId = 'ss-faq-styles';
