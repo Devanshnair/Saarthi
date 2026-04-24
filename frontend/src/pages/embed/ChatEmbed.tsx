@@ -93,6 +93,13 @@ export default function ChatEmbed() {
     init();
   }, [apiKey]);
 
+  const theme = searchParams.get("theme") || "dark";
+  const isDark = theme === "dark";
+  const bgColor = isDark ? "#0A0A0A" : "#FFFFFF";
+  const textColor = isDark ? "#F5F5F5" : "#1A1A1A";
+  const subTextColor = isDark ? "#888888" : "#666666";
+  const borderColor = isDark ? "#2A2A2A" : "#E5E5E5";
+
   // -------------------------------------------------------------------------
   // Loading state — shown while fetching config + creating session
   // -------------------------------------------------------------------------
@@ -101,13 +108,14 @@ export default function ChatEmbed() {
       <div
         style={{
           height: "100vh",
-          background: "#0A0A0A",
+          background: bgColor,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           gap: 14,
           fontFamily: "'DM Sans', 'Inter', sans-serif",
+          transition: "background 0.3s ease",
         }}
       >
         <div
@@ -115,12 +123,12 @@ export default function ChatEmbed() {
             width: 40,
             height: 40,
             borderRadius: "50%",
-            border: "2px solid #2A2A2A",
-            borderTop: "2px solid #C8FF00",
+            border: `2px solid ${borderColor}`,
+            borderTop: `2px solid ${config?.primary_color || "#C8FF00"}`,
             animation: "ss-spin 0.8s linear infinite",
           }}
         />
-        <span style={{ fontSize: 13, color: "#888888" }}>Connecting…</span>
+        <span style={{ fontSize: 13, color: subTextColor }}>Connecting…</span>
         <style>{`@keyframes ss-spin { to { transform: rotate(360deg); } }`}</style>
       </div>
     );
@@ -134,7 +142,7 @@ export default function ChatEmbed() {
       <div
         style={{
           height: "100vh",
-          background: "#0A0A0A",
+          background: bgColor,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -143,13 +151,14 @@ export default function ChatEmbed() {
           fontFamily: "'DM Sans', 'Inter', sans-serif",
           padding: 24,
           textAlign: "center",
+          transition: "background 0.3s ease",
         }}
       >
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
         </svg>
-        <div style={{ fontSize: 14, color: "#F5F5F5", fontWeight: 600 }}>Unable to load chat</div>
-        <div style={{ fontSize: 12, color: "#888888" }}>
+        <div style={{ fontSize: 14, color: textColor, fontWeight: 600 }}>Unable to load chat</div>
+        <div style={{ fontSize: 12, color: subTextColor }}>
           The widget configuration could not be loaded. Please check your embed snippet.
         </div>
       </div>

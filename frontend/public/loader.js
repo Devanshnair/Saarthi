@@ -158,7 +158,10 @@
 
   function setupIframe() {
     var isDashboard = window.location.pathname.includes('/dashboard/integrations');
-    iframe.src = frontendUrl + '/embed/chat/' + encodeURIComponent(apiKey) + (isDashboard ? '?preview=true' : '');
+    var theme = cfg.theme || 'dark';
+    iframe.src = frontendUrl + '/embed/chat/' + encodeURIComponent(apiKey) + 
+      '?theme=' + encodeURIComponent(theme) + 
+      (isDashboard ? '&preview=true' : '');
     container.appendChild(iframe);
   }
 

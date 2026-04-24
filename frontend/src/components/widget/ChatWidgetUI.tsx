@@ -140,9 +140,25 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
     if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(); }
   };
 
+    const [searchParams] = useSearchParams();
+    const theme = searchParams.get("theme") || "dark";
+    const isDark = theme === "dark";
+
+    const bgColor = isDark ? "#0A0A0A" : "#FFFFFF";
+    const textColor = isDark ? "#F5F5F5" : "#1A1A1A";
+    const subTextColor = isDark ? "#555" : "#999";
+    const headerBg = isDark ? "#111" : "#F9F9F9";
+    const headerBorder = isDark ? "#1C1C1C" : "#E5E5E5";
+    const bubbleBg = isDark ? "#1A1A1A" : "#F3F4F6";
+    const bubbleText = isDark ? "#F5F5F5" : "#1F2937";
+    const bubbleBorder = isDark ? "#242424" : "#E5E7EB";
+    const inputAreaBg = isDark ? "#111" : "#F9F9F9";
+    const inputBg = isDark ? "#1A1A1A" : "#FFFFFF";
+    const inputBorder = isDark ? "#242424" : "#E5E7EB";
+
   const accent = config.primary_color;
   const btnBase: React.CSSProperties = {
-    background: "transparent", border: "none", cursor: "pointer", color: "#666",
+    background: "transparent", border: "none", cursor: "pointer", color: isDark ? "#666" : "#888",
     display: "flex", alignItems: "center", justifyContent: "center",
     padding: 6, borderRadius: 6, transition: "background 0.15s, color 0.15s", flexShrink: 0,
   };
@@ -156,32 +172,33 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
         width: "100%",
         position: "relative",
         zIndex: 1,
-        background: "#0A0A0A", 
+        background: bgColor, 
         fontFamily: "'DM Sans', 'Inter', sans-serif", 
-        color: "#F5F5F5", 
+        color: textColor, 
         overflow: "hidden",
         borderRadius: "0",
         boxShadow: "none",
         border: "none",
+        transition: "background 0.3s ease",
       }}>
 
         {/* Developer Preview Banner */}
         {isPreview && isModalFullscreen && (
-          <div style={{ background: "rgba(200,255,0,0.07)", borderBottom: "1px solid rgba(200,255,0,0.15)", padding: "10px 16px", fontSize: 11, color: accent, display: "flex", alignItems: "center", gap: 8 }}>
+          <div style={{ background: isDark ? "rgba(200,255,0,0.07)" : "rgba(200,255,0,0.04)", borderBottom: `1px solid ${isDark ? "rgba(200,255,0,0.15)" : "rgba(200,255,0,0.1)"}`, padding: "10px 16px", fontSize: 11, color: accent, display: "flex", alignItems: "center", gap: 8 }}>
             <ShieldCheck size={12} />
             <span><strong>Developer Preview</strong> — Real sessions &amp; tickets. Banner hidden when embedded.</span>
           </div>
         )}
 
         {/* Header */}
-        <div style={{ padding: isModalFullscreen ? "20px 24px" : "11px 14px", borderBottom: "1px solid #1C1C1C", background: "#111", display: "flex", alignItems: "center", gap: 10, flexShrink: 0, transition: "padding 0.3s" }}>
+        <div style={{ padding: isModalFullscreen ? "20px 24px" : "11px 14px", borderBottom: `1px solid ${headerBorder}`, background: headerBg, display: "flex", alignItems: "center", gap: 10, flexShrink: 0, transition: "padding 0.3s, background 0.3s" }}>
           <OrgAvatar config={config} orgName={orgName} size={isModalFullscreen ? 40 : 32} />
 
           <div style={{ flex: 1, minWidth: 0 }}>
-            <div style={{ fontWeight: 600, fontSize: isModalFullscreen ? 16 : 13, color: "#F5F5F5", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+            <div style={{ fontWeight: 600, fontSize: isModalFullscreen ? 16 : 13, color: textColor, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
               {config.bot_name}
             </div>
-            <div style={{ fontSize: 11, color: "#555" }}>{orgName}</div>
+            <div style={{ fontSize: 11, color: subTextColor }}>{orgName}</div>
           </div>
 
           {/* Action icons */}
@@ -191,8 +208,8 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
                 onClick={handleTriggerCall}
                 title="Trigger test call"
                 style={btnBase}
-                onMouseOver={(e) => { e.currentTarget.style.background = "#1A1A1A"; e.currentTarget.style.color = accent; }}
-                onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#666"; }}
+                onMouseOver={(e) => { e.currentTarget.style.background = isDark ? "#1A1A1A" : "#EEE"; e.currentTarget.style.color = accent; }}
+                onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = isDark ? "#666" : "#888"; }}
               >
                 <Phone size={15} />
               </button>
@@ -201,8 +218,8 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
               onClick={toggleFullscreen}
               title={isModalFullscreen ? "Minimize" : "Maximize"}
               style={btnBase}
-              onMouseOver={(e) => { e.currentTarget.style.background = "#1A1A1A"; e.currentTarget.style.color = "#F5F5F5"; }}
-              onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#666"; }}
+              onMouseOver={(e) => { e.currentTarget.style.background = isDark ? "#1A1A1A" : "#EEE"; e.currentTarget.style.color = textColor; }}
+              onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = isDark ? "#666" : "#888"; }}
             >
               {isModalFullscreen ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
             </button>
@@ -217,11 +234,11 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
               <div style={{
                 maxWidth: "85%", padding: "10px 14px",
                 borderRadius: msg.role === "user" ? "18px 18px 4px 18px" : "4px 18px 18px 18px",
-                background: msg.role === "user" ? accent : "#1A1A1A",
-                color: msg.role === "user" ? "#000" : "#F5F5F5",
+                background: msg.role === "user" ? accent : bubbleBg,
+                color: msg.role === "user" ? "#000" : bubbleText,
                 fontSize: isModalFullscreen ? 15 : 13, lineHeight: 1.6, wordBreak: "break-word",
-                border: msg.role === "assistant" ? "1px solid #242424" : "none",
-                boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
+                border: msg.role === "assistant" ? `1px solid ${bubbleBorder}` : "none",
+                boxShadow: "0 2px 4px rgba(0,0,0,0.05)"
               }}>
                 {msg.content}
               </div>
@@ -232,9 +249,9 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
           {loading && (
             <div style={{ display: "flex", alignItems: "flex-end", gap: 8 }}>
               <OrgAvatar config={config} size={24} />
-              <div style={{ padding: "10px 14px", background: "#1A1A1A", borderRadius: "4px 18px 18px 18px", border: "1px solid #242424", display: "flex", gap: 5, alignItems: "center" }}>
+              <div style={{ padding: "10px 14px", background: bubbleBg, borderRadius: "4px 18px 18px 18px", border: `1px solid ${bubbleBorder}`, display: "flex", gap: 5, alignItems: "center" }}>
                 {[0, 1, 2].map((i) => (
-                  <div key={i} style={{ width: 5, height: 5, borderRadius: "50%", background: "#555", animation: "ss-bounce 1.2s infinite", animationDelay: `${i * 0.2}s` }} />
+                  <div key={i} style={{ width: 5, height: 5, borderRadius: "50%", background: isDark ? "#555" : "#CCC", animation: "ss-bounce 1.2s infinite", animationDelay: `${i * 0.2}s` }} />
                 ))}
               </div>
             </div>
@@ -249,8 +266,8 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
         </div>
 
         {/* Input */}
-        <div style={{ padding: isModalFullscreen ? "20px 10%" : "10px 12px", borderTop: "1px solid #1C1C1C", background: "#111", flexShrink: 0, transition: "padding 0.3s" }}>
-          <div style={{ display: "flex", gap: 8, alignItems: "flex-end", background: "#1A1A1A", border: "1px solid #242424", borderRadius: 16, padding: "10px 10px 10px 16px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)" }}>
+        <div style={{ padding: isModalFullscreen ? "20px 10%" : "10px 12px", borderTop: `1px solid ${headerBorder}`, background: inputAreaBg, flexShrink: 0, transition: "padding 0.3s, background 0.3s" }}>
+          <div style={{ display: "flex", gap: 8, alignItems: "flex-end", background: inputBg, border: `1px solid ${inputBorder}`, borderRadius: 16, padding: "10px 10px 10px 16px", boxShadow: "0 4px 12px rgba(0,0,0,0.05)" }}>
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -258,17 +275,17 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
               placeholder={escalated ? "Conversation ended" : "Type a message…"}
               disabled={loading || escalated}
               rows={1}
-              style={{ flex: 1, background: "transparent", border: "none", outline: "none", resize: "none", color: "#F5F5F5", fontSize: isModalFullscreen ? 15 : 13, lineHeight: 1.55, maxHeight: 100, fontFamily: "inherit", paddingTop: 3 }}
+              style={{ flex: 1, background: "transparent", border: "none", outline: "none", resize: "none", color: textColor, fontSize: isModalFullscreen ? 15 : 13, lineHeight: 1.55, maxHeight: 100, fontFamily: "inherit", paddingTop: 3 }}
             />
             <button
               onClick={sendMessage}
               disabled={!input.trim() || loading || escalated}
-              style={{ width: 36, height: 36, borderRadius: 10, background: (!input.trim() || loading || escalated) ? "#252525" : accent, border: "none", cursor: (!input.trim() || loading || escalated) ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transition: "all 0.2s" }}
+              style={{ width: 36, height: 36, borderRadius: 10, background: (!input.trim() || loading || escalated) ? (isDark ? "#252525" : "#EEE") : accent, border: "none", cursor: (!input.trim() || loading || escalated) ? "default" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, transition: "all 0.2s" }}
             >
-              <Send size={16} color={(!input.trim() || loading || escalated) ? "#444" : "#000"} />
+              <Send size={16} color={(!input.trim() || loading || escalated) ? (isDark ? "#444" : "#BBB") : "#000"} />
             </button>
           </div>
-          <div style={{ textAlign: "center", marginTop: 8, fontSize: 10, color: "#2A2A2A", letterSpacing: "0.05em" }}>Powered by SupportOS</div>
+          <div style={{ textAlign: "center", marginTop: 8, fontSize: 10, color: isDark ? "#2A2A2A" : "#BBB", letterSpacing: "0.05em" }}>Powered by SupportOS</div>
         </div>
 
         <style>{`
