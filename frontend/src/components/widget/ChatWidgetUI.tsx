@@ -15,6 +15,8 @@ interface WidgetConfig {
   position: string;
   bubble_icon: string;
   logo_url?: string | null;
+  voice_enabled?: boolean;
+  voice_number?: string | null;
 }
 
 interface ChatWidgetUIProps {
@@ -204,17 +206,15 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
 
           {/* Action icons */}
           <div style={{ display: "flex", gap: 2, flexShrink: 0 }}>
-            {isPreview && (
-              <button
-                onClick={handleTriggerCall}
-                title="Trigger test call"
-                style={btnBase}
-                onMouseOver={(e) => { e.currentTarget.style.background = isDark ? "#1A1A1A" : "#EEE"; e.currentTarget.style.color = accent; }}
-                onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = isDark ? "#666" : "#888"; }}
-              >
-                <Phone size={15} />
-              </button>
-            )}
+            <button
+              onClick={handleTriggerCall}
+              title="Call Support"
+              style={btnBase}
+              onMouseOver={(e) => { e.currentTarget.style.background = isDark ? "#1A1A1A" : "#EEE"; e.currentTarget.style.color = accent; }}
+              onMouseOut={(e) => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = isDark ? "#666" : "#888"; }}
+            >
+              <Phone size={15} />
+            </button>
             <button
               onClick={toggleFullscreen}
               title={isModalFullscreen ? "Minimize" : "Maximize"}
