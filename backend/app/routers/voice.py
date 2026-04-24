@@ -34,6 +34,12 @@ def _called_e164_variants(called: str | None) -> list[str]:
     return list(variants)
 
 async def _resolve_org(db: Session, all_params: dict) -> models.User | None:
+    # 1. Check for explicit api_key first (most reliable)
+    api_key = all_params.get("api_key")
+    if api_key:
+        return db.query(models.User).filter(models.User.api_key == api_key).first()
+
+    # 2. Fallback to Called number variants
     called = all_params.get("Called")
     variants = _called_e164_variants(called)
     org = None
@@ -186,7 +192,9 @@ async def _execute_trigger_call(from_number: str | None, api_key: str):
     if not base:
         raise HTTPException(status_code=500, detail="VOICE_PUBLIC_BASE_URL not configured.")
         
-    webhook_url = f"{base}/api/public/voice/twilio/incoming?Called={caller_id}"
+    import urllib.parse
+    safe_caller_id = urllib.parse.quote(caller_id)
+    webhook_url = f"{base}/api/public/voice/twilio/incoming?api_key={api_key}&Called={safe_caller_id}"
     
     try:
         client = Client(account_sid, auth_token)
