@@ -1,3 +1,4 @@
+# SupportOS API - v1.0.1 (Stable)
 from fastapi import FastAPI, Depends, HTTPException, status, UploadFile, File
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordRequestForm
