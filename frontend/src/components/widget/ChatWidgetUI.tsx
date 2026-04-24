@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useCallback } from "react";
+import { useSearchParams } from "react-router-dom";
 import { Maximize2, Minimize2, Send, ShieldCheck, Phone } from "lucide-react";
 
 interface Message {
