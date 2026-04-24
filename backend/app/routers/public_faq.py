@@ -9,7 +9,7 @@ Prefix: /api/public
 
 from fastapi import APIRouter, HTTPException
 from sqlalchemy.orm import Session
-from fastapi import Depends
+from fastapi import Depends, Response
 
 from app import database, models, schemas
 
@@ -19,8 +19,10 @@ router = APIRouter(prefix="/api/public", tags=["Public - FAQ Widget"])
 @router.get("/faqs/{api_key}", response_model=schemas.PublicFAQResponse)
 def get_public_faqs(
     api_key: str,
+    response: Response,
     db: Session = Depends(database.get_db),
 ):
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     """
     Return the org's selected FAQs in configured order, along with widget styling.
     Called by the embedded FAQ widget on external websites.

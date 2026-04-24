@@ -17,7 +17,7 @@ TODO: Add streaming SSE response support for POST /api/public/chat/message.
 
 import uuid as uuid_lib
 from datetime import datetime
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Response
 from sqlalchemy.orm import Session
 
 from app import database, models, schemas
@@ -39,9 +39,12 @@ ESCALATION_SIGNAL = "[ESCALATE]"
 @router.get("/widget-config/{api_key}", response_model=schemas.PublicWidgetConfigResponse)
 def get_widget_config(
     api_key: str,
+    response: Response,
     db: Session = Depends(database.get_db),
     org: models.User = Depends(verify_widget_token_and_origin),
 ):
+    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
+    
     widget_cfg = (
         db.query(models.WidgetConfig)
         .filter(models.WidgetConfig.user_id == org.id)
