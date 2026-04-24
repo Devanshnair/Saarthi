@@ -19,6 +19,7 @@ from langchain_qdrant import QdrantVectorStore
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY", None)
 COLLECTION_NAME = "AIPCSAS"
 
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
@@ -61,6 +62,7 @@ def process_document_task(self, doc_id: int):
             chunks,
             embeddings,
             url=QDRANT_URL,
+            api_key=QDRANT_API_KEY,
             collection_name=COLLECTION_NAME,
             force_recreate=False,
         )
