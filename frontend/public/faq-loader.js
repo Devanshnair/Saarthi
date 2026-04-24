@@ -60,10 +60,10 @@
         .ss-faq-badge { display: inline-flex; align-items: center; gap: 8px; background: ${accentColor}18; border: 1px solid ${accentColor}40; border-radius: 100px; padding: 6px 16px; font-size: 12px; font-weight: 600; color: ${accentColor}; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 16px; }
         .ss-faq-title { font-size: clamp(24px, 4vw, 36px); font-weight: 800; color: ${textColor}; margin: 0 0 12px; line-height: 1.2; }
         .ss-faq-subtitle { font-size: 15px; color: ${subTextColor}; max-width: 440px; margin: 0 auto; }
-        .ss-faq-list { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
-        .ss-faq-item { background: transparent; border-bottom: 1px solid ${itemBorder}; border-radius: 0; overflow: hidden; transition: all 0.25s ease; }
-        .ss-faq-item:last-child { border-bottom: none; }
-        .ss-faq-item.open { background: ${isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)'}; border-radius: 12px; border-bottom-color: transparent; }
+        .ss-faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+        .ss-faq-item { background: transparent; border: 1px solid transparent; border-bottom: 1px solid ${itemBorder}; border-radius: 12px; overflow: hidden; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .ss-faq-item:last-child { border-bottom: 1px solid ${itemBorder}; }
+        .ss-faq-item.open { background: ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)'}; border: 1px solid ${accentColor}; border-bottom-color: ${accentColor}; box-shadow: 0 8px 30px rgba(0,0,0,${isDark ? '0.4' : '0.06'}); transform: translateY(-2px); }
         .ss-faq-trigger { width: 100%; padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; background: transparent; border: none; cursor: pointer; text-align: left; color: ${textColor}; }
         .ss-faq-q-wrapper { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
         .ss-faq-number { min-width: 24px; height: 24px; border-radius: 50%; background: ${isDark ? 'rgba(255,255,255,0.05)' : '#EEE'}; color: ${isDark ? '#555' : '#999'}; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; flex-shrink: 0; transition: all 0.25s; }
