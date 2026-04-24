@@ -107,11 +107,24 @@ export default function ChatWidgetUI({ apiKey, sessionId, visitorId, config, isP
   const handleTriggerCall = async () => {
     try {
       const token = localStorage.getItem("supportos_token");
-      await fetch(`${BACKEND_URL}/api/public/voice/twilio/trigger-test-call`, {
-        method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
-      });
-    } catch { /* silent */ }
+      
+      // If we have a token, we are likely an org staff member in the dashboard
+      if (token) {
+        await fetch(`${BACKEND_URL}/api/public/voice/twilio/trigger-test-call`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${token}` },
+        });
+      } else {
+        // Public callback for customers or unauthenticated previews
+        await fetch(`${BACKEND_URL}/api/public/voice/twilio/trigger-callback`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ api_key: apiKey }),
+        });
+      }
+    } catch (err) {
+      console.error("[ChatWidget] Voice trigger failed:", err);
+    }
   };
 
   const sendMessage = useCallback(async () => {

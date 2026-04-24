@@ -144,12 +144,40 @@ async def trigger_test_call(
     db: Session = Depends(database.get_db)
 ):
     """Triggers an outbound test call to the user's configured number or a default."""
+    return await _execute_trigger_call(current_user.voice_twilio_number, current_user.api_key)
+
+@router.post("/twilio/trigger-callback")
+async def trigger_callback(
+    request: Request,
+    db: Session = Depends(database.get_db)
+):
+    """Public version of trigger-test-call for embed widget, requires api_key."""
+    try:
+        body = await request.json()
+        api_key = body.get("api_key")
+    except:
+        api_key = request.query_params.get("api_key")
+
+    if not api_key:
+        raise HTTPException(status_code=400, detail="api_key required")
+        
+    org = db.query(models.User).filter(models.User.api_key == api_key).first()
+    if not org:
+        raise HTTPException(status_code=404, detail="Org not found")
+        
+    return await _execute_trigger_call(org.voice_twilio_number, org.api_key)
+
+async def _execute_trigger_call(from_number: str | None, api_key: str):
     import os
     account_sid = voice_config.twilio_account_sid()
     auth_token = voice_config.twilio_auth_token()
     
+    # We always call the "test recipient" or the org's callback number
+    # For now, following original logic of calling a fixed test number
     to_number = os.getenv("VOICE_TEST_RECIPIENT_NUMBER") or "+919867705221"
-    from_number = current_user.voice_twilio_number or "+16624904215"
+    
+    # Use org's number as 'from' if they have one, else system default
+    caller_id = from_number or "+16624904215"
     
     if not account_sid or not auth_token:
         raise HTTPException(status_code=500, detail="Twilio credentials not configured.")
@@ -158,13 +186,13 @@ async def trigger_test_call(
     if not base:
         raise HTTPException(status_code=500, detail="VOICE_PUBLIC_BASE_URL not configured.")
         
-    webhook_url = f"{base}/api/public/voice/twilio/incoming"
+    webhook_url = f"{base}/api/public/voice/twilio/incoming?Called={caller_id}"
     
     try:
         client = Client(account_sid, auth_token)
         call = client.calls.create(
             to=to_number,
-            from_=from_number,
+            from_=caller_id,
             url=webhook_url
         )
         return {"message": "Call triggered", "call_sid": call.sid, "to": to_number}

@@ -51,25 +51,16 @@ def get_widget_config(
         .first()
     )
 
-    if not widget_cfg:
-        return schemas.PublicWidgetConfigResponse(
-            company_name=org.company_name,
-            primary_color="#C8FF00",
-            welcome_message="Hi! How can I help you today?",
-            bot_name="Support Assistant",
-            position="bottom-right",
-            bubble_icon="sparkle",
-            logo_url=None,
-        )
-
     return schemas.PublicWidgetConfigResponse(
         company_name=org.company_name,
-        primary_color=widget_cfg.primary_color,
-        welcome_message=widget_cfg.welcome_message,
-        bot_name=widget_cfg.bot_name,
-        position=widget_cfg.position,
-        bubble_icon=getattr(widget_cfg, "bubble_icon", "sparkle"),
-        logo_url=getattr(widget_cfg, "logo_url", None),
+        primary_color=widget_cfg.primary_color if widget_cfg else "#C8FF00",
+        welcome_message=widget_cfg.welcome_message if widget_cfg else "Hi! How can I help you today?",
+        bot_name=widget_cfg.bot_name if widget_cfg else "Support Assistant",
+        position=widget_cfg.position if widget_cfg else "bottom-right",
+        bubble_icon=getattr(widget_cfg, "bubble_icon", "sparkle") if widget_cfg else "sparkle",
+        logo_url=getattr(widget_cfg, "logo_url", None) if widget_cfg else None,
+        voice_enabled=bool(org.voice_twilio_number),
+        voice_number=org.voice_twilio_number,
     )
 
 

@@ -24,6 +24,8 @@ interface WidgetConfig {
   position: string;
   bubble_icon: string;
   logo_url?: string | null;
+  voice_enabled?: boolean;
+  voice_number?: string | null;
 }
 
 type EmbedState = "loading" | "error" | "ready";

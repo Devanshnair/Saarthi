@@ -95,6 +95,8 @@ class PublicWidgetConfigResponse(BaseModel):
     position: str
     bubble_icon: str = "sparkle"
     logo_url: Optional[str] = None
+    voice_enabled: bool = False
+    voice_number: Optional[str] = None
 
     model_config = ConfigDict(from_attributes=True)
 
