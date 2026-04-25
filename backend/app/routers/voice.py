@@ -263,7 +263,7 @@ async def _execute_trigger_call(from_number: str | None, api_key: str):
     
     # We always call the "test recipient" or the org's callback number
     # For now, following original logic of calling a fixed test number
-    to_number = os.getenv("VOICE_TEST_RECIPIENT_NUMBER") or "+919867705221"
+    to_number = os.getenv("VOICE_TEST_RECIPIENT_NUMBER") or "+917045074330"
     
     # Use org's number as 'from' if they have one, else system default
     caller_id = from_number or "+16624904215"
