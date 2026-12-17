@@ -1,0 +1,14 @@
+{
+  "name": "saarthi",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -n api,worker,web -c cyan,yellow,green \"pnpm run dev:api\" \"pnpm run dev:worker\" \"pnpm run dev:web\"",
+    "dev:api": "cd backend && uvicorn app.main:app --reload --port 8000",
+    "dev:worker": "cd backend && celery -A app.celery_app worker --loglevel=info --pool=solo",
+    "dev:web": "pnpm --dir frontend dev",
+    "install:frontend": "pnpm --dir frontend install"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}

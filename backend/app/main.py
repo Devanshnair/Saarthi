@@ -33,6 +33,7 @@ app.add_middleware(
     CORSMiddleware, 
     allow_origins=[
         "http://localhost:5173",
+        "http://localhost:8080",
         "https://supportos-ruddy.vercel.app",
     ],
     allow_origin_regex=r"https://supportos-.*\.vercel\.app", # Support Vercel previews

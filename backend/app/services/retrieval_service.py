@@ -7,19 +7,31 @@ import google.generativeai as genai
 from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 from qdrant_client import QdrantClient
-from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue, MinShould
+from qdrant_client.models import FieldCondition, Filter, MatchAny, MatchValue
 from sqlalchemy.orm import Session
 
 load_dotenv()
 
 from app.services.gemini_models import FALLBACK_MODELS
+from app.services.rag.config import RagConfig
+from app.services.rag.llm import get_model as _get_model
+from app.services.rag.llm import safe_gemini_text as _safe_gemini_text
+from app.services.rag.payload import chunk_text_from_payload as _chunk_text_from_payload
+from app.services.rag.payload import document_id_from_payload
+from app.services.rag.pipeline import run_rag_pipeline
 from app.services.ticket_service import create_escalation_ticket
 
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
-# We will instantiate models on-demand to handle fallbacks
-def _get_model(model_name: str) -> genai.GenerativeModel:
-    return genai.GenerativeModel(model_name)
+
+def _document_id_from_payload(payload: Any) -> Optional[int]:
+    raw = document_id_from_payload(payload)
+    if raw is None:
+        return None
+    try:
+        return int(raw)
+    except (TypeError, ValueError):
+        return None
 
 qdrant = QdrantClient(url=os.getenv("QDRANT_URL", "http://localhost:6333"), api_key=os.getenv("QDRANT_API_KEY", None))
 embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
@@ -60,47 +72,6 @@ def _category_instruction(company_name: str, faq_category: Optional[str]) -> Tup
         "with no other keys or text.",
         label,
     )
-
-
-def _chunk_text_from_payload(payload: Any) -> str:
-    if not isinstance(payload, dict):
-        return ""
-    text = payload.get("page_content") or payload.get("text") or payload.get("content")
-    if isinstance(text, str) and text.strip():
-        return text
-    meta = payload.get("metadata")
-    if isinstance(meta, dict):
-        inner = meta.get("page_content") or meta.get("text")
-        if isinstance(inner, str) and inner.strip():
-            return inner
-    return ""
-
-
-def _document_id_from_payload(payload: Any) -> Optional[int]:
-    if not isinstance(payload, dict):
-        return None
-    meta = payload.get("metadata")
-    if not isinstance(meta, dict):
-        return None
-    did = meta.get("document_id")
-    if did is None:
-        return None
-    try:
-        return int(did)
-    except (TypeError, ValueError):
-        return None
-
-
-def _safe_gemini_text(response: Any) -> str:
-    """Avoid exceptions on blocked / empty candidates; return raw model text."""
-    try:
-        if getattr(response, "candidates", None) is not None and len(response.candidates) == 0:
-            return ""
-        t = getattr(response, "text", None)
-        return (t or "").strip()
-    except Exception as e:
-        print(f"Gemini response.text unavailable: {e}")
-        return ""
 
 
 def _coerce_faq_dict(obj: Any) -> Optional[dict]:
@@ -158,7 +129,7 @@ def _parse_json_faq_list(raw: str) -> List[dict]:
 def _faq_generation_config() -> Any:
     """Prefer strict JSON array output when the SDK supports it."""
     try:
-        return genai.GenerationConfig(response_mime_type="application/json")
+        return genai.GenerationConfig(response_mime_type="application/json", temperature=0.2)
     except Exception:
         return None
 
@@ -213,88 +184,18 @@ async def retrieve_and_answer(message: str, user_id: int, company_name: str, db:
         return "I can certainly help you with that. Please reply with your **email address** so a human agent can reach out to you."
 
     query_vector = embeddings.embed_query(message)
-
-    try:
-        search_result = qdrant.query_points(
-            collection_name=COLLECTION_NAME,
-            query=query_vector,
-            query_filter=Filter(
-                must=[
-                    FieldCondition(
-                        key="metadata.user_id",
-                        match=MatchValue(value=user_id),
-                    )
-                ]
-            ),
-            limit=3,
-        )
-
-        context_chunks = [
-            _chunk_text_from_payload(hit.payload) for hit in search_result.points
-        ]
-        context_text = "\n\n---\n\n".join(t for t in context_chunks if t)
-
-    except Exception as e:
-        print(f"Qdrant Search Error: {e}")
-        context_text = ""
-
-    # 4. Construct prompt based on mode
-    if is_voice:
-        prompt = f"""You are a conversational voice assistant for {company_name}. 
-Use ONLY the provided context to answer the user's question briefly and naturally.
-
-Context:
-{context_text if context_text else 'No relevant info found.'}
-
-User Question:
-{message}
-
-Instructions for VOICE:
-- Be extremely concise. Stick to 1-2 short sentences (max 40 words).
-- Use a natural, helpful, and professional speaking tone.
-- Do NOT use lists, numbers, bullet points, or any special formatting.
-- If you don't know the answer from the context, say: "I'm sorry, I don't have that information. Would you like to leave your email for a human agent?"
-
-Answer:
-"""
-    else:
-        prompt = f"""You are a question answering system for {company_name}.  
-
-Use ONLY the provided documents to answer the question. 
-
-Documents:
-{context_text if context_text else 'No relevant documents found.'}
-
-Question:
-{message}
-
-Instructions for CHAT: 
-- Answer using only the documents.
-- Keep it professional and structured.
-- Stick to main points only (100-150 words).
-- Use a point-based format (1, 2 etc.) if necessary to highlight points. 
-- Do NOT use double asterisks for bolding.
-- If unknown, say 'Sorry I cannot help you with that'.
-
-Answer:
-"""
-
-    # 5. Generate content with fallback
-    last_err = None
-    for mname in FALLBACK_MODELS:
-        try:
-            model = _get_model(mname)
-            response = model.generate_content(prompt)
-            text = _safe_gemini_text(response)
-            if text:
-                return text
-        except Exception as e:
-            last_err = e
-            print(f"Model {mname} failed: {e}")
-            continue
-
-    print(f"All Gemini models failed. Last error: {last_err}")
-    return "I could not generate a reply due to service limits."
+    result = run_rag_pipeline(
+        message=message,
+        user_id=user_id,
+        company_name=company_name,
+        query_vector=query_vector,
+        client=qdrant,
+        collection_name=COLLECTION_NAME,
+        config=RagConfig.from_env(),
+        is_voice=is_voice,
+        append_escalate_signal=False,
+    )
+    return result.answer
 
 
 def _scroll_chunks_for_documents(document_ids: List[int], user_id: int) -> List[str]:

@@ -1,16 +1,22 @@
+import os
 from jose import jwt
 from passlib.context import CryptContext
 from datetime import datetime, timedelta, timezone
+from dotenv import load_dotenv
 from app import models, database
 from fastapi import HTTPException, Depends
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.orm import Session
 
+load_dotenv()
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="login")
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
-SECRET_KEY="DevanshNairOilyFans"
-ALGORITHM="HS256"
+SECRET_KEY = os.getenv("SECRET_KEY")
+if not SECRET_KEY:
+    raise RuntimeError("SECRET_KEY environment variable is not set")
+ALGORITHM = "HS256"
 
 def hash_password(password: str):
     return pwd_context.hash(password)

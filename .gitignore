@@ -1,0 +1,20 @@
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Local-only reference, walkthrough & interview preparation files
+/interview_prep.md
+/future_scope.md
+/Walkthrough.md
+/database_schema.jpg
+/system_architecture.jpg
+
+# Evaluation source PDFs — large binary files, not for version control
+backend/evaluation_data/source_documents/*.pdf
+*.pdf

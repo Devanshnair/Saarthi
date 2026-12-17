@@ -1,0 +1,4034 @@
+{
+  "dataset_version": "1.0",
+  "total_items": 400,
+  "verification_passes_per_item": 2,
+  "documents": [
+    {
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf",
+      "source_path": "backend/evaluation_data/source_documents/CloudSync Service Level Agreement (SLA) & API Limits.pdf",
+      "item_count": 100
+    },
+    {
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf",
+      "source_path": "backend/evaluation_data/source_documents/SkillStream Course Policies & Technical Requirements 2024.pdf",
+      "item_count": 100
+    },
+    {
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf",
+      "source_path": "backend/evaluation_data/source_documents/ThreadBox Shipping and Returns Guide.pdf",
+      "item_count": 100
+    },
+    {
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf",
+      "source_path": "backend/evaluation_data/source_documents/VaultPay Dispute Resolution & Fee Schedule.pdf",
+      "item_count": 100
+    }
+  ],
+  "items": [
+    {
+      "id": "cloudsync-001",
+      "question": "What is the title, version, and effective date of the CloudSync policy document?",
+      "ground_truth": "It is the CloudSync Service Level Agreement (SLA), API Usage Policy & Data Retention Terms, version 6.1, effective February 1, 2024.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-002",
+      "question": "Which agreement controls if the CloudSync SLA conflicts with the Master Subscription Agreement?",
+      "ground_truth": "The CloudSync Master Subscription Agreement (MSA) controls if there is a conflict with the SLA.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-003",
+      "question": "How does CloudSync define Availability?",
+      "ground_truth": "Availability is the percentage of time in a calendar month that the CloudSync Production Environment is operational and reachable by authorized users, excluding Scheduled Maintenance Windows and Excluded Downtime.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-004",
+      "question": "What formula does CloudSync use to calculate monthly uptime percentage?",
+      "ground_truth": "Monthly Uptime % = ((Total Minutes in Month - Downtime Minutes) / Total Minutes in Month) x 100.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-005",
+      "question": "What are the Free Tier uptime commitment, approximate allowed downtime, maximum consecutive downtime, and credit eligibility?",
+      "ground_truth": "The Free Tier commitment is 99.0%, with approximately 7 hours 18 minutes of allowed downtime per month and a 4-hour maximum consecutive downtime. It is not eligible for SLA credits.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-006",
+      "question": "What uptime commitment and downtime limits apply to the Starter plan?",
+      "ground_truth": "Starter has a 99.5% monthly uptime commitment, approximately 3 hours 39 minutes of allowed downtime per month, and a 2-hour maximum consecutive downtime. It is eligible for SLA credits.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-007",
+      "question": "What uptime commitment and downtime limits apply to the Professional plan?",
+      "ground_truth": "Professional has a 99.9% monthly uptime commitment, approximately 43.8 minutes of allowed downtime per month, and a 30-minute maximum consecutive downtime. It is eligible for SLA credits.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-008",
+      "question": "What uptime commitment and downtime limits apply to the Business plan?",
+      "ground_truth": "Business has a 99.95% monthly uptime commitment, approximately 21.9 minutes of allowed downtime per month, and a 15-minute maximum consecutive downtime. It is eligible for SLA credits.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-009",
+      "question": "What uptime commitment and downtime limits apply to the standard Enterprise plan?",
+      "ground_truth": "Enterprise has a 99.99% monthly uptime commitment, approximately 4.38 minutes of allowed downtime per month, and a 5-minute maximum consecutive downtime. It is eligible for enhanced credits.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-010",
+      "question": "What uptime commitment and downtime limits apply to Enterprise Plus?",
+      "ground_truth": "Enterprise Plus has a 99.995% monthly uptime commitment, approximately 2.19 minutes of allowed downtime per month, and a 2-minute maximum consecutive downtime. It is eligible for enhanced credits and a cash option.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-011",
+      "question": "Which systems measure CloudSync availability?",
+      "ground_truth": "Availability is measured using CloudSync infrastructure monitoring systems: Datadog and custom synthetic checks.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-012",
+      "question": "What does the overall CloudSync availability commitment cover?",
+      "ground_truth": "It covers the listed CloudSync components, including the Core API, Authentication Service, File Sync Engine, Webhook Delivery, Dashboard & Web UI, and Status Page, with component-specific targets and impacts.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-013",
+      "question": "What are the Professional and Business availability targets for the Core API?",
+      "ground_truth": "The Core API target is 99.9% for Professional and 99.95% for Business.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-014",
+      "question": "How is Authentication Service availability measured and what happens if it is degraded?",
+      "ground_truth": "It is measured with continuous synthetic login tests, has a 99.99% target, and degradation has full SLA credit eligibility.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-015",
+      "question": "What are the File Sync Engine target and measurement method for Professional and Business?",
+      "ground_truth": "The File Sync Engine target is 99.9% for Professional and 99.95% for Business, measured with upload/download probes every 60 seconds.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-016",
+      "question": "What Webhook Delivery target and credit rule apply to all plans?",
+      "ground_truth": "Webhook Delivery targets 99.5% for all plans, measured by delivery confirmation rate over a 30-minute rolling window. If message loss exceeds 0.5%, the stated partial credit is 10%.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-017",
+      "question": "Does Dashboard and Web UI degradation qualify for an SLA credit?",
+      "ground_truth": "No. Dashboard and Web UI have a 99.5% target on all plans, but the UI is best-effort and has no SLA credit.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-018",
+      "question": "What is the purpose and target of the CloudSync Status Page component?",
+      "ground_truth": "The Status Page at status.cloudsync.io has a 99.9% target measured by an external uptime monitor, and its availability is informational only.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-019",
+      "question": "What is the sole and exclusive remedy for failing to meet an uptime commitment?",
+      "ground_truth": "SLA credits are the sole and exclusive remedy for failure to meet the uptime commitments.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-020",
+      "question": "How are SLA credits applied and are they normally redeemable for cash?",
+      "ground_truth": "Credits are applied to future invoices and are not redeemable for cash. Enterprise Plus may negotiate cash equivalents in its MSA.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-021",
+      "question": "What revenue measure is used to calculate CloudSync SLA credits?",
+      "ground_truth": "Credits are calculated using the Monthly Recurring Revenue (MRR) of the affected subscription.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-022",
+      "question": "What credit percentage does Starter receive when monthly uptime is below its commitment but at least 99.0%?",
+      "ground_truth": "Starter receives a credit equal to 10% of MRR.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-023",
+      "question": "What credit percentage does Professional receive when monthly uptime is below its commitment but at least 99.0%?",
+      "ground_truth": "Professional receives a credit equal to 15% of MRR.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-024",
+      "question": "What credit does Business receive when uptime is below 95.0%?",
+      "ground_truth": "Business receives a credit equal to 100% of MRR.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-025",
+      "question": "What remedy does Enterprise receive when uptime is below 95.0%?",
+      "ground_truth": "Enterprise receives 100% of MRR plus exit rights.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-026",
+      "question": "Within what period must an SLA credit claim be submitted?",
+      "ground_truth": "It must be submitted to sla-claims@cloudsync.io within 30 days after the end of the calendar month in which the downtime occurred. Late claims are not eligible.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-027",
+      "question": "Which details must be included in an SLA credit claim?",
+      "ground_truth": "The claim must include the Account ID, dates and approximate times of impact, a description of the service degradation, and any observed error messages or status codes.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-028",
+      "question": "How long does CloudSync take to verify an SLA claim, and what record is authoritative?",
+      "ground_truth": "CloudSync verifies the claim against internal monitoring data within 10 business days. CloudSync monitoring data is the authoritative record.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-029",
+      "question": "When is a validated SLA credit applied?",
+      "ground_truth": "A validated credit is applied to the next billing cycle, with written confirmation of the credit amount.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-030",
+      "question": "What cap applies to SLA credits, and do unused credits carry over?",
+      "ground_truth": "Credits are capped at 100% of the monthly fee for the affected service and do not carry over to subsequent months if unused.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-031",
+      "question": "When is CloudSync's standard scheduled maintenance window?",
+      "ground_truth": "The standard window is Tuesdays and Thursdays from 02:00 to 04:00 UTC.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-032",
+      "question": "What notice is required for emergency patching?",
+      "ground_truth": "Emergency patching may occur at any time, but CloudSync gives at least one hour of notice through the status page and email to the Technical Contact.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-033",
+      "question": "When are major releases scheduled and how much advance notice is given?",
+      "ground_truth": "Major releases occur on the first Sunday of each quarter from 01:00 to 06:00 UTC and are announced 14 days in advance.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-034",
+      "question": "Name three categories of downtime excluded from the CloudSync SLA.",
+      "ground_truth": "Examples include force majeure events, DDoS or other malicious attacks on CloudSync infrastructure, customer-caused outages, third-party service failures outside CloudSync's control, Free Tier interruptions, and beta or experimental features.",
+      "source_pages": [
+        3,
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-035",
+      "question": "Are Free Tier service interruptions included in SLA downtime calculations?",
+      "ground_truth": "No. Free Tier service interruptions are excluded because the Free Tier receives no SLA guarantee.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-036",
+      "question": "What response does the API return when an account exceeds a rate limit?",
+      "ground_truth": "The API returns HTTP 429 Too Many Requests with a Retry-After header stating the seconds until the limit resets.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-037",
+      "question": "Are CloudSync rate limits enforced per API key or per account?",
+      "ground_truth": "They are enforced at the account level, not per API key.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-038",
+      "question": "What kind of window is used for CloudSync request rate limits?",
+      "ground_truth": "Limits reset on a rolling-window basis unless the policy states otherwise.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-039",
+      "question": "What does the X-RateLimit-Remaining header report?",
+      "ground_truth": "It reports the requests remaining in the current rate-limit window.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-040",
+      "question": "What does the X-RateLimit-Reset header report?",
+      "ground_truth": "It reports the Unix timestamp at which the current rate-limit window resets.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-041",
+      "question": "What are the Free Tier hourly limits for Authentication and File Metadata endpoints?",
+      "ground_truth": "The Free Tier allows 20 Authentication requests per hour and 100 File Metadata requests per hour.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-042",
+      "question": "What is the Starter hourly request limit for File Metadata?",
+      "ground_truth": "Starter allows 500 File Metadata requests per hour on a rolling window.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-043",
+      "question": "What is the Professional hourly request limit for File Upload?",
+      "ground_truth": "Professional allows 500 File Upload requests per hour.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-044",
+      "question": "What is the Business hourly request limit for File Download?",
+      "ground_truth": "Business allows 10,000 File Download requests per hour.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-045",
+      "question": "What is the Enterprise hourly limit for Authentication requests?",
+      "ground_truth": "Enterprise Authentication limits are configurable, with a minimum of 500 requests per hour.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-046",
+      "question": "What are the combined hourly API request limits for Free Tier, Starter, Professional, and Business?",
+      "ground_truth": "The combined limits are 200 requests per hour for Free Tier, 1,500 for Starter, 8,000 for Professional, and 40,000 for Business.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-047",
+      "question": "What are the Free Tier daily and monthly total API-call quotas?",
+      "ground_truth": "The Free Tier allows 1,000 total API calls per day and 10,000 per month.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-048",
+      "question": "What are the Professional daily and monthly total API-call quotas?",
+      "ground_truth": "Professional allows 100,000 total API calls per day and 2,000,000 per month.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-049",
+      "question": "What storage and single-upload size limits apply to the Starter plan?",
+      "ground_truth": "Starter includes 50 GB of total file storage and a 100 MB maximum size per upload.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-050",
+      "question": "What is the Business plan's total file-storage limit and maximum file size per upload?",
+      "ground_truth": "Business includes 5 TB of total file storage and allows files up to 5 GB per upload.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-051",
+      "question": "What are the Professional limits for concurrent API connections, webhook endpoints, and API keys?",
+      "ground_truth": "Professional allows 100 concurrent API connections, 50 webhook endpoints, and 20 API keys per account.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-052",
+      "question": "How many team members or seats are included on the Business plan?",
+      "ground_truth": "Business has unlimited team members or seats.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-053",
+      "question": "What does the fair-use note mean for Business and Enterprise plans marked Unlimited?",
+      "ground_truth": "Unlimited usage remains subject to fair use. Accounts using more than five times the 99th percentile for their tier may be rate-limited or contacted about upgrading.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-054",
+      "question": "What burst multiplier and maximum duration does the Free Tier receive?",
+      "ground_truth": "Free Tier has a 1.5x burst multiplier for up to 60 seconds, followed by a 5-minute cooldown, with no burst notification.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-055",
+      "question": "What burst policy applies to the Starter plan?",
+      "ground_truth": "Starter has a 2x burst multiplier for up to 2 minutes, a 10-minute cooldown, and no burst notification.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-056",
+      "question": "What burst policy and notification apply to Professional?",
+      "ground_truth": "Professional has a 3x burst multiplier for up to 5 minutes, a 15-minute cooldown, and an email notification if there are three or more bursts per hour.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-057",
+      "question": "What burst policy and notification apply to Business?",
+      "ground_truth": "Business has a 5x burst multiplier for up to 10 minutes, a 20-minute cooldown, and a dashboard alert.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-058",
+      "question": "What is the default Enterprise burst policy?",
+      "ground_truth": "Enterprise is configurable, with a default 10x multiplier and a maximum 30-minute burst. The cooldown is configurable and notification is a real-time webhook alert.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-059",
+      "question": "Can CloudSync throttle sustained burst usage?",
+      "ground_truth": "Yes. Sustained burst usage that affects other tenants may result in temporary throttling without prior notice; customers needing sustained bursts should discuss an upgrade or custom limit.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-060",
+      "question": "Where is CloudSync customer data stored and how is it protected in transit and at rest?",
+      "ground_truth": "Data is stored in AWS S3 with us-east-1 as primary and us-west-2 as backup, protected by AES-256 encryption at rest and TLS 1.2 or newer in transit.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-061",
+      "question": "What happens to data after a voluntary downgrade to the Free Tier?",
+      "ground_truth": "Data is held indefinitely on the Free Tier subject to its limits. Export is available at any time, and deletion occurs after manual deletion or account closure; backups are purged 30 days after manual deletion.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-062",
+      "question": "What retention and export window applies after voluntary full account closure?",
+      "ground_truth": "There is a 30-day grace period with read-only access and export available during those 30 days. Deletion is automatic at the end of the grace period, with backups purged 90 days after initial deletion.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-063",
+      "question": "What happens after payment failure or involuntary suspension?",
+      "ground_truth": "Data is held for 90 days while suspended with no access. The customer can reactivate to export during that period, after which deletion is automatic and backups are purged 90 days after the initial suspension.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-064",
+      "question": "What is the default data-retention rule after an Enterprise contract expires without renewal?",
+      "ground_truth": "The default is 60 days under the MSA terms, with dedicated export assistance available. Deletion follows the MSA or default 60-day rule, and backups are purged 120 days after the MSA end date.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-065",
+      "question": "What timeline applies to a GDPR or CCPA erasure request?",
+      "ground_truth": "Deletion is initiated within 30 days, with export provided before deletion, and occurs on completion of the erasure process. Backups are retained for 90 days, subject to legal-hold exceptions.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-066",
+      "question": "How long are deleted files retained in Trash on Free or Starter plans?",
+      "ground_truth": "Deleted files remain recoverable in Trash for 30 days on Free and Starter plans.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-067",
+      "question": "How long are deleted files retained in Trash on Professional, Business, and Enterprise plans?",
+      "ground_truth": "Trash retention is 60 days for Professional and 180 days for Business and Enterprise.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-068",
+      "question": "What happens after a file is permanently deleted from Trash?",
+      "ground_truth": "It is scheduled for hard deletion within 24 hours, and backup copies are purged within 30 days.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-069",
+      "question": "How long is version history retained on Free, Starter, and Professional?",
+      "ground_truth": "Version history is retained for 7 days on Free, 30 days on Starter, and 180 days on Professional.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-070",
+      "question": "How long is version history retained on Business and Enterprise with the Extended History add-on?",
+      "ground_truth": "Business retains versions for 365 days. Enterprise retains them without a stated limit when the Extended History add-on is used.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-071",
+      "question": "How long are API access logs retained on Professional and Business plans?",
+      "ground_truth": "Professional logs are retained for 90 days, while Business logs are retained for one year.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-072",
+      "question": "What is the maximum stated audit-log retention for Enterprise compliance customers?",
+      "ground_truth": "Enterprise retention is configurable up to seven years for compliance customers such as SOC 2 or HIPAA BAA customers.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-073",
+      "question": "What qualifies as a SEV-1 incident?",
+      "ground_truth": "SEV-1 means the Core API, authentication, or file sync is fully unavailable for more than five minutes for at least 10% of customers.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-074",
+      "question": "What are the response and update standards for a SEV-1 incident?",
+      "ground_truth": "Initial response is within 15 minutes, updates occur every 30 minutes until resolution, and communication uses the realtime status page, email to all customers, and an in-app banner.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-075",
+      "question": "What conditions define a SEV-2 incident and how quickly is it handled?",
+      "ground_truth": "SEV-2 is significant degradation, more than a 30% error rate on key endpoints, or a partial outage. Initial response is within 30 minutes, with updates every 60 minutes and status-page plus affected-customer email communication.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-076",
+      "question": "What are the handling standards for a SEV-3 incident?",
+      "ground_truth": "SEV-3 covers a non-critical feature outage, less than 10% error rate, or performance degradation. Initial response is within 2 hours, updates every 4 hours, and communication is through a status-page incident update.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-077",
+      "question": "What are the handling standards for a SEV-4 incident?",
+      "ground_truth": "SEV-4 covers a minor bug or cosmetic issue with no functional impact. Initial response is within 8 business hours, updates are daily if ongoing, and a status-page update is optional.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-078",
+      "question": "When are post-incident reports published and what do they contain?",
+      "ground_truth": "PIRs are published at status.cloudsync.io within five business days after SEV-1 and SEV-2 resolution. They include root-cause analysis, a timeline, and remediation steps.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-079",
+      "question": "What are the Professional recovery time and recovery point objectives?",
+      "ground_truth": "Professional has an RTO of 4 hours and an RPO of 1 hour, meaning up to one hour of data loss.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-080",
+      "question": "What are the Business recovery time and recovery point objectives?",
+      "ground_truth": "Business has an RTO of 1 hour and an RPO of 15 minutes.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-081",
+      "question": "What are the Enterprise recovery time and recovery point objectives?",
+      "ground_truth": "Enterprise has an RTO of 15 minutes and an RPO of 5 minutes.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-082",
+      "question": "How often are backups made on the Professional plan?",
+      "ground_truth": "Professional uses a daily full backup plus a 6-hour incremental backup schedule.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-083",
+      "question": "What backup frequency and retention does Business have?",
+      "ground_truth": "Business uses hourly incremental backups and retains backups for 30 days.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-084",
+      "question": "What backup and failover model does Enterprise use?",
+      "ground_truth": "Enterprise uses continuous replication, fully automated failover through Route 53 health checks, and 90 days of configurable backup retention.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-085",
+      "question": "What geographic redundancy is provided for Professional, Business, and Enterprise?",
+      "ground_truth": "Professional is single-region in us-east-1 with cross-AZ redundancy. Business is multi-region across us-east-1 and us-west-2. Enterprise is multi-region with a custom customer-specified region option.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-086",
+      "question": "How frequently are disaster-recovery tests performed for Professional, Business, and Enterprise?",
+      "ground_truth": "Professional tests quarterly, Business tests monthly, and Enterprise tests monthly plus an annual full-scale exercise.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-087",
+      "question": "What is the scope and status of CloudSync's SOC 2 Type II certification?",
+      "ground_truth": "SOC 2 Type II covers Security, Availability, and Confidentiality. It is current, issued in October 2023, audited annually, and available to Business-and-above customers under NDA.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-088",
+      "question": "What are the ISO 27001:2022 report and audit details?",
+      "ground_truth": "ISO 27001:2022 covers the Information Security Management System, was current as of July 2023, has annual surveillance with triennial recertification, and is available on request to all paid plans.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-089",
+      "question": "What privacy compliance support does CloudSync provide for GDPR?",
+      "ground_truth": "CloudSync is compliant for EU personal-data processing and provides a Data Processing Agreement (DPA) to all EU customers, with continuous and annual review.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-090",
+      "question": "What does CloudSync state about CCPA compliance?",
+      "ground_truth": "CloudSync states that it is CCPA compliant; the policy points customers to the public privacy policy and lists annual review.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-091",
+      "question": "For which customers is a HIPAA BAA available?",
+      "ground_truth": "A HIPAA Business Associate Agreement is available for Enterprise customers only, under the terms of the individual BAA.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-092",
+      "question": "How does CloudSync handle payment-card data under PCI DSS?",
+      "ground_truth": "CloudSync says it does not store card data. Stripe handles payment processing, so the PCI DSS status is listed as not applicable to CloudSync.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-093",
+      "question": "What is the status of CloudSync's CSA STAR Level 1 assessment?",
+      "ground_truth": "CSA STAR Level 1 is a published cloud-security self-assessment on the CSA registry, updated annually and publicly available there.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-094",
+      "question": "Which AWS regions serve as CloudSync's primary and secondary disaster-recovery regions?",
+      "ground_truth": "The primary region is us-east-1 in Northern Virginia, and the secondary/disaster-recovery region is us-west-2 in Oregon.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-095",
+      "question": "Which CDN and DNS services does CloudSync use?",
+      "ground_truth": "CloudSync uses CloudFront as its CDN and Route 53 for DNS.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-096",
+      "question": "Does CloudSync operate its own data centers?",
+      "ground_truth": "No. The document says CloudSync infrastructure is hosted on AWS and that CloudSync does not operate its own data centers.",
+      "source_pages": [
+        10
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-097",
+      "question": "A Professional customer has 98.5% monthly uptime. What SLA credit percentage does the table specify?",
+      "ground_truth": "98.5% falls in the 98.0%-99.0% band, so Professional receives 25% of MRR as a credit.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-098",
+      "question": "A Business account has monthly uptime below 95%. What credit is specified?",
+      "ground_truth": "The Business plan receives a credit equal to 100% of MRR when monthly uptime is below 95.0%.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-099",
+      "question": "If a customer permanently deletes a file from Trash, can support guarantee recovery after the backup purge?",
+      "ground_truth": "No. Hard deletion is scheduled within 24 hours and backups are purged within 30 days; the policy warns that recovery cannot be guaranteed after the deletion trigger date.",
+      "source_pages": [
+        7,
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "cloudsync-100",
+      "question": "Which CloudSync service has the shortest Enterprise disaster-recovery RTO and what is it?",
+      "ground_truth": "Enterprise has the shortest listed RTO: 15 minutes.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "CloudSync Service Level Agreement (SLA) & API Limits.pdf"
+    },
+    {
+      "id": "skillstream-001",
+      "question": "What is the version and effective date of the SkillStream Course Policies & Technical Requirements document?",
+      "ground_truth": "The document is version 4.2 and is effective January 15, 2024.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-002",
+      "question": "Who does the SkillStream policy document govern?",
+      "ground_truth": "It governs all learners, instructors, and enterprise clients enrolled on or accessing the SkillStream platform.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-003",
+      "question": "Which course formats are covered by the SkillStream policies?",
+      "ground_truth": "The policies apply to self-paced, instructor-led, and cohort-based courses unless a section explicitly says otherwise.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-004",
+      "question": "How much notice does SkillStream give before amending these policies?",
+      "ground_truth": "SkillStream reserves the right to amend the policies with 30 days' written notice to affected parties.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-005",
+      "question": "Where must a learner submit a formal refund request?",
+      "ground_truth": "The learner must use the Learner Portal at my.skillstream.io, select Billing, and then select Request Refund.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-006",
+      "question": "Are refund requests sent by email or chat accepted as formal submissions?",
+      "ground_truth": "No. Email and chat requests are not accepted as formal refund submissions.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-007",
+      "question": "How long do refund payments generally take for cards and bank transfers?",
+      "ground_truth": "Credit or debit card refunds take 5-10 business days, while bank transfers can take up to 15 business days.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-008",
+      "question": "Are cryptocurrency course payments refundable?",
+      "ground_truth": "No. Cryptocurrency payments are non-refundable under all circumstances.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-009",
+      "question": "What are the full and partial refund rules for a self-paced course?",
+      "ground_truth": "A full refund is available within 14 days of purchase if no modules are completed. A 50% partial refund is available on days 15-21 if less than 20% is complete; there is no refund on day 22 or later or after more than 20% is complete.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-010",
+      "question": "What is the refund deadline for an instructor-led course shorter than four weeks?",
+      "ground_truth": "A full refund is available up to 48 hours before the first live session. There is no partial-refund window, and there is no refund once the first live session starts.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-011",
+      "question": "What are the refund rules for an instructor-led course lasting 4-12 weeks?",
+      "ground_truth": "A full refund is available up to 7 days before the cohort starts. A 50% refund is available within 7 days of the cohort start if no sessions were attended; after any live session is attended there is no refund.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-012",
+      "question": "What refund window applies to a bootcamp or intensive course longer than 12 weeks?",
+      "ground_truth": "A full refund is available within 3 business days of enrollment. A 50% refund is available on days 4-10 if no sessions were attended; there is no refund on day 11 or after the first session is attended.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-013",
+      "question": "What refund terms apply to an enterprise seat license?",
+      "ground_truth": "The terms are governed by the MSA, with a default of 30 days from license activation. Unused seats may receive a prorated refund, subject to a 10-seat minimum threshold; there is no refund after the contract term ends.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-014",
+      "question": "Can a learner obtain a mid-cycle refund on a monthly subscription?",
+      "ground_truth": "No. Monthly subscriptions have no refund window; the learner must cancel to stop renewal, and there is no mid-cycle refund after the renewal date.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-015",
+      "question": "What refund policy applies to an annual prepaid subscription?",
+      "ground_truth": "A full refund is available within 7 days of the renewal charge. After that window, unused months may be refunded on a prorated basis; there is no refund from month 2 onward.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-016",
+      "question": "Which third-party charges are explicitly non-refundable?",
+      "ground_truth": "Third-party proctoring fees, such as ProctorU or Examity fees, are non-refundable.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-017",
+      "question": "Are certificate issuance and re-issuance fees refundable?",
+      "ground_truth": "No. Certificate issuance and re-issuance fees are excluded from refunds; the listed fee is $25 per certificate.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-018",
+      "question": "What happens to a scheduled add-on coaching session if a learner requests a refund?",
+      "ground_truth": "An add-on coaching session is non-refundable once it has been scheduled.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-019",
+      "question": "Are course materials refundable after they have been downloaded or accessed in print-ready format?",
+      "ground_truth": "No. Course materials downloaded or accessed in print-ready format are explicitly non-refundable.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-020",
+      "question": "How do promotional-code discounts affect refund eligibility?",
+      "ground_truth": "Courses purchased with promotional codes offering more than a 30% discount are excluded from refund eligibility.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-021",
+      "question": "What happens if a learner initiates a chargeback before contacting SkillStream Support?",
+      "ground_truth": "The account is immediately suspended pending investigation.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-022",
+      "question": "Can a learner who received a refund in the preceding 12 months automatically receive another refund on a different course?",
+      "ground_truth": "No. A second refund on a different course requires prior approval from the Billing Review Committee.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-023",
+      "question": "How long does a learner have to report a billing error?",
+      "ground_truth": "The learner must contact billing@skillstream.io within 60 days of the charge; claims submitted later cannot be honored.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-024",
+      "question": "What is the transcript difference between a Drop and a Withdrawal?",
+      "ground_truth": "A Drop removes the course from the transcript with no academic record. A Withdrawal records a W grade but does not affect completion-rate calculations for certificate programs.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-025",
+      "question": "What must an employer-sponsored learner do before initiating a drop or withdrawal?",
+      "ground_truth": "The learner must notify their HR administrator before initiating the drop or withdrawal.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-026",
+      "question": "What is the deadline and transcript effect for dropping a self-paced course?",
+      "ground_truth": "A self-paced course may be dropped within 14 days of purchase. It leaves no transcript record, and refund eligibility follows the refund table in section 1.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-027",
+      "question": "What is the deadline for dropping an instructor-led course?",
+      "ground_truth": "An instructor-led course must be dropped at least 72 hours before the first session. It leaves no transcript record and refund eligibility follows section 1.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-028",
+      "question": "When may a learner withdraw from a self-paced course, and what refund is available?",
+      "ground_truth": "Withdrawal is allowed before the final assessment unlocks, records a W grade, and provides no refund.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-029",
+      "question": "When may a learner withdraw from an instructor-led course?",
+      "ground_truth": "Withdrawal is allowed before Week 3 begins, or before 25% of the course duration for a short course. A W is recorded and no refund is available.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-030",
+      "question": "What is the transcript and balance effect of an administrative drop for non-payment?",
+      "ground_truth": "SkillStream initiates the drop; it leaves no academic record, but the outstanding balance is still owed.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-031",
+      "question": "What are the rules for a Medical Withdrawal?",
+      "ground_truth": "A Medical Withdrawal can be requested any time with documentation, records MW on the transcript, and may receive a case-by-case refund of up to 80%.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-032",
+      "question": "Where should documentation for a Medical Withdrawal be sent?",
+      "ground_truth": "Documentation from a licensed healthcare provider should be submitted to accommodations@skillstream.io.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-033",
+      "question": "How far after a withdrawal deadline will SkillStream accept a retroactive withdrawal request?",
+      "ground_truth": "SkillStream does not accept retroactive withdrawal requests dated more than 30 days after the withdrawal deadline.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-034",
+      "question": "How are live instructor-led sessions delivered?",
+      "ground_truth": "They are delivered through Zoom Webinars or Zoom Meetings, depending on cohort size.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-035",
+      "question": "Does SkillStream provide hardware subsidies for live classes?",
+      "ground_truth": "No. SkillStream does not provide hardware subsidies, although enterprise clients may request a hardware assistance stipend through their Customer Success Manager.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-036",
+      "question": "What processor is the minimum and what processor is recommended for live classes?",
+      "ground_truth": "The minimum is a sixth-generation Intel Core i3 or AMD Ryzen 3. The recommendation is a 10th-generation-or-newer Intel Core i5/i7 or AMD Ryzen 5/7.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-037",
+      "question": "Are M1 and M2 Macs supported?",
+      "ground_truth": "Yes. M1 and M2 Macs are fully supported.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-038",
+      "question": "What are the minimum and recommended RAM requirements?",
+      "ground_truth": "The minimum is 4 GB RAM and the general recommendation is 8 GB or more. Data and machine-learning courses recommend 16 GB.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-039",
+      "question": "What are the minimum and recommended storage requirements?",
+      "ground_truth": "The minimum is 10 GB of free disk space; 20 GB is recommended, and an SSD is strongly recommended.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-040",
+      "question": "What display resolution is required and what resolution is recommended?",
+      "ground_truth": "The minimum display is 1280 x 720 HD, while 1920 x 1080 Full HD is recommended. An external monitor is optional.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-041",
+      "question": "What camera specifications apply to live classes and proctored exams?",
+      "ground_truth": "A 720p webcam is the minimum and a 1080p webcam is recommended. A camera is required for proctored exams.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-042",
+      "question": "What microphone setup does SkillStream require and recommend?",
+      "ground_truth": "A built-in laptop microphone is the minimum; a USB headset with noise cancellation is recommended. Audio must be echo-free.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-043",
+      "question": "What are the minimum and recommended internet speeds?",
+      "ground_truth": "The minimum is 5 Mbps download and 2 Mbps upload on a stable wired or WiFi 5 connection. The recommendation is 25 Mbps download and 10 Mbps upload using WiFi 6 or Ethernet.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-044",
+      "question": "Who bears the risk when a learner uses a hotspot?",
+      "ground_truth": "Hotspot use is at the learner's own risk.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-045",
+      "question": "Which operating systems are listed as minimum supported systems?",
+      "ground_truth": "The minimum systems are Windows 10 version 21H2 or newer, macOS 11 Big Sur or newer, and Ubuntu 20.04 LTS or newer.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-046",
+      "question": "What is the status of ChromeOS support?",
+      "ground_truth": "ChromeOS has limited support, as detailed in Appendix A.",
+      "source_pages": [
+        4,
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-047",
+      "question": "What Zoom Desktop Client version is required?",
+      "ground_truth": "Zoom Desktop Client version 5.14.0 or later is required.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-048",
+      "question": "Is browser-based Zoom fully supported for breakout rooms and labs?",
+      "ground_truth": "No. Browser-based Zoom is not supported for breakout rooms or labs.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-049",
+      "question": "Which browsers and minimum versions are supported for the SkillStream LMS?",
+      "ground_truth": "Chrome 115 or newer and Firefox 116 or newer are supported. Safari 16 or newer is supported with limitations.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-050",
+      "question": "Which network ports must be open for live sessions?",
+      "ground_truth": "TCP/UDP ports 8801-8802 and port 443 must be open. Corporate firewalls blocking them prevent session participation.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-051",
+      "question": "What is SkillStream's VPN policy for live sessions?",
+      "ground_truth": "VPN use is strongly discouraged because of latency, and SkillStream is not liable for disconnections caused by VPN routing.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-052",
+      "question": "What can happen if a learner joins a live session more than 15 minutes late?",
+      "ground_truth": "The instructor may mark the learner absent at their discretion.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-053",
+      "question": "How many absences in a cohort course may lead to forced withdrawal?",
+      "ground_truth": "Three or more absences may result in forced withdrawal.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-054",
+      "question": "When are live-session recordings available and when do they expire?",
+      "ground_truth": "Recordings are available in the portal within four hours after the session ends and expire 90 days after the course completion date.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-055",
+      "question": "What is the consequence of recording or re-sharing SkillStream session content outside the portal?",
+      "ground_truth": "It violates the Terms of Service and may result in account termination without a refund.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-056",
+      "question": "What constraint applies to the weights in SkillStream grading rubrics?",
+      "ground_truth": "All rubric weights must sum to 100%.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-057",
+      "question": "Can an instructor reduce a core rubric dimension below the policy minimum?",
+      "ground_truth": "No. Supplementary criteria are allowed, but an instructor may not reduce any core dimension below the specified minimum.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-058",
+      "question": "What letter grade and completion credit correspond to 90-100%?",
+      "ground_truth": "A score of 90-100% earns an A, has a 4.0 GPA equivalent, and receives completion credit.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-059",
+      "question": "What letter grade and completion credit correspond to 80-89%?",
+      "ground_truth": "A score of 80-89% earns a B, has a 3.0 GPA equivalent, and receives completion credit.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-060",
+      "question": "Does a score in the 70-79% range provide certificate-track completion credit?",
+      "ground_truth": "It earns a C and provides completion credit only on non-certificate tracks; it does not provide completion credit for certificate tracks.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-061",
+      "question": "What happens for a score of 60-69%?",
+      "ground_truth": "It earns a D with a 1.0 GPA equivalent, provides no completion credit, and requires retaking the assessment.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-062",
+      "question": "What happens for a score below 60%?",
+      "ground_truth": "It earns an F with a 0.0 GPA equivalent and provides no completion credit; the course is failed.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-063",
+      "question": "What does an Incomplete grade mean under the universal grading scale?",
+      "ground_truth": "An Incomplete (I) has no letter-grade range or GPA equivalent; it grants an extension under section 4.4.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-064",
+      "question": "What does a Withdrawal grade mean under the universal grading scale?",
+      "ground_truth": "A Withdrawal (W) has no GPA equivalent and provides no completion credit.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-065",
+      "question": "How much of the capstone rubric is weighted to Technical Accuracy?",
+      "ground_truth": "Technical Accuracy is weighted at 35%.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-066",
+      "question": "How much of the capstone rubric is weighted to Code or Work Quality?",
+      "ground_truth": "Code or Work Quality is weighted at 25%.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-067",
+      "question": "How much of the capstone rubric is weighted to Problem Solving?",
+      "ground_truth": "Problem Solving is weighted at 20%.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-068",
+      "question": "What are the capstone rubric weights for Communication and Deadline/Submission?",
+      "ground_truth": "Communication/Presentation is weighted at 15%, and Deadline & Submission is weighted at 5%.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-069",
+      "question": "What is the exemplary-level standard for Technical Accuracy?",
+      "ground_truth": "All requirements must be met with no errors, and edge cases must be handled.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-070",
+      "question": "How late can a project be at the proficient level for Deadline & Submission?",
+      "ground_truth": "At the proficient level, a project may be up to 24 hours late or have a minor format issue.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-071",
+      "question": "How many attempts do quizzes allow?",
+      "ground_truth": "Quizzes allow a maximum of two attempts, and the higher score is recorded.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-072",
+      "question": "How many attempts does a final assessment allow?",
+      "ground_truth": "A final assessment allows one attempt unless the instructor approves a retake.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-073",
+      "question": "Can a learner pause the timer after starting an assessment?",
+      "ground_truth": "No. Time limits are shown before the assessment begins and the timer cannot be paused once started.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-074",
+      "question": "When are auto-graded and human-graded results available?",
+      "ground_truth": "Auto-graded results are available immediately; human-graded projects take 5-7 business days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-075",
+      "question": "What minimum coursework completion is required to request an Incomplete grade?",
+      "ground_truth": "The learner must have completed at least 70% of the coursework and encountered a documented emergency.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-076",
+      "question": "What types of emergencies can support an Incomplete grade?",
+      "ground_truth": "Documented medical, family, or natural-disaster emergencies can qualify.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-077",
+      "question": "When must an Incomplete request be submitted?",
+      "ground_truth": "It must be submitted no later than 48 hours before the original course end date.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-078",
+      "question": "How long can the extension for an Incomplete last?",
+      "ground_truth": "The extension can last up to 30 days.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-079",
+      "question": "What happens if the learner does not finish during the Incomplete extension?",
+      "ground_truth": "The Incomplete converts to the grade earned on completed work or an F, whichever is higher.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-080",
+      "question": "Which tools does SkillStream use for written and coding similarity analysis?",
+      "ground_truth": "SkillStream uses Turnitin for written submissions and CodeBERT-based similarity analysis for coding submissions.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-081",
+      "question": "What similarity score triggers manual review by the Academic Integrity Committee?",
+      "ground_truth": "A similarity score above 25% triggers manual review.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-082",
+      "question": "What is the consequence of a first academic-integrity offence?",
+      "ground_truth": "The learner receives a zero on the submission and a formal warning.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-083",
+      "question": "What is the consequence of a second academic-integrity offence?",
+      "ground_truth": "The course is failed automatically and a 12-month probationary flag is placed on the learner account.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-084",
+      "question": "What is the consequence of a third academic-integrity offence?",
+      "ground_truth": "The learner account is permanently terminated without a refund of fees paid.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-085",
+      "question": "When may a learner use generative AI tools for a graded assessment?",
+      "ground_truth": "Use of tools such as ChatGPT, Claude, or Copilot is prohibited unless the course explicitly carries an AI-Assisted label.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-086",
+      "question": "What disclosure is required when AI-tool use is permitted?",
+      "ground_truth": "Learners must disclose AI-tool usage in their submission notes where permitted.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-087",
+      "question": "What accessibility standard does SkillStream commit to?",
+      "ground_truth": "SkillStream commits to WCAG 2.1 AA compliance across all platform surfaces.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-088",
+      "question": "How early should an accommodation request be submitted?",
+      "ground_truth": "An Accommodation Request Form should be submitted at least 10 business days before the course start date.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-089",
+      "question": "Are retroactive accommodation requests guaranteed?",
+      "ground_truth": "No. They are evaluated case by case and may not be granted for completed assessments.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-090",
+      "question": "What extended-time accommodations are supported for timed quizzes?",
+      "ground_truth": "Supported extensions are 1.5x or 2x the normal time.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-091",
+      "question": "What captioning accommodation is available for recorded lectures?",
+      "ground_truth": "Recorded lectures have auto-generated and human-reviewed captions.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-092",
+      "question": "What alternative-format materials can SkillStream provide?",
+      "ground_truth": "Alternative formats include large-print and plain-text course materials.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-093",
+      "question": "How many free 1:1 tutoring sessions may an accommodated learner receive per course?",
+      "ground_truth": "Up to two scheduled 1:1 tutoring sessions are available at no additional cost per course.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-094",
+      "question": "What consent is given by joining a SkillStream live session?",
+      "ground_truth": "By joining, learners consent to audio and video recording.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-095",
+      "question": "Where are live-session recordings stored and who can access them?",
+      "ground_truth": "Recordings are stored on SkillStream servers in AWS us-east-1 and are accessible only to enrolled learners and the course instructor during the access window.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-096",
+      "question": "Does SkillStream sell session recordings to third parties?",
+      "ground_truth": "No. SkillStream does not sell session recordings to third parties.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-097",
+      "question": "How can a learner request deletion of their likeness from a recording, and what may happen?",
+      "ground_truth": "The learner can contact privacy@skillstream.io. Processing can take up to 30 days and may result in the recording being replaced with an audio-only version.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-098",
+      "question": "What compatibility does Chrome 115 or newer have across the Appendix A platforms?",
+      "ground_truth": "Chrome 115 or newer is listed as Full support on Windows 10/11, macOS 12-14, Ubuntu 20/22, ChromeOS, iOS 16+, and Android 12+.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-099",
+      "question": "Where is Firefox 116 or newer only partially supported in the compatibility matrix?",
+      "ground_truth": "Firefox 116 or newer is Full on Windows, macOS, and Ubuntu, but Partial on ChromeOS, iOS 16+, and Android 12+.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "skillstream-100",
+      "question": "What support does Zoom Browser have on desktop and mobile platforms?",
+      "ground_truth": "Zoom Browser is Partial on Windows 10/11, macOS 12-14, Ubuntu 20/22, and ChromeOS, and is Not supported on iOS 16+ and Android 12+.",
+      "source_pages": [
+        9
+      ],
+      "verified_passes": 2,
+      "source_document": "SkillStream Course Policies & Technical Requirements 2024.pdf"
+    },
+    {
+      "id": "threadbox-001",
+      "question": "What orders are covered by the ThreadBox Shipping, Returns & Claims Guide?",
+      "ground_truth": "It applies to orders placed on threadbox.com and through the ThreadBox mobile app. Marketplace orders follow the marketplace's own return policy.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-002",
+      "question": "Which third-party marketplace orders are specifically excluded from ThreadBox's return policy?",
+      "ground_truth": "Orders placed through Amazon, Nordstrom, and Farfetch are subject to those platforms' respective return policies.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-003",
+      "question": "Where should customers look for real-time carrier shipping estimates?",
+      "ground_truth": "Customers should check threadbox.com/shipping for real-time carrier estimates.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-004",
+      "question": "Which fulfillment centers ship domestic ThreadBox orders?",
+      "ground_truth": "Domestic orders ship from the fulfillment centers in Columbus, Ohio, and Reno, Nevada.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-005",
+      "question": "When are domestic orders processed the same day?",
+      "ground_truth": "Orders placed before 1:00 PM ET on business days are processed the same day.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-006",
+      "question": "When are domestic orders placed after 1:00 PM ET processed?",
+      "ground_truth": "Orders placed after 1:00 PM ET, on weekends, or on federal holidays are processed on the next business day.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-007",
+      "question": "Which federal holidays does ThreadBox not ship on?",
+      "ground_truth": "ThreadBox does not ship on New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving, or Christmas Day.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-008",
+      "question": "What are the Standard domestic service's carrier, transit time, and price under $75?",
+      "ground_truth": "Standard uses USPS or FedEx as carrier-selected, takes 5-8 business days, and costs $5.99 for an order under $75.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-009",
+      "question": "When is Standard domestic shipping free?",
+      "ground_truth": "Standard shipping is free when the order total is at least $75.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-010",
+      "question": "Is Standard domestic shipping guaranteed?",
+      "ground_truth": "No. Standard shipping is not guaranteed.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-011",
+      "question": "What are the Standard Plus carrier, transit time, and price under $75?",
+      "ground_truth": "Standard Plus uses FedEx Ground or UPS Ground, takes 3-5 business days, and costs $8.99 for an order under $75.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-012",
+      "question": "What order value qualifies for free Standard Plus shipping?",
+      "ground_truth": "Standard Plus is free for orders of $100 or more; otherwise the listed price for an order under $75 is $8.99, with the intervening tier governed by the rate table.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-013",
+      "question": "What are the Expedited domestic shipping details for an order under $75?",
+      "ground_truth": "Expedited uses FedEx 2Day or UPS 2nd Day, takes two business days, and costs $14.99 for an order under $75.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-014",
+      "question": "What does the Expedited money-back guarantee provide?",
+      "ground_truth": "If Expedited delivery is late, the guaranteed-delivery credit is applied as ThreadBox store credit rather than a cash refund, subject to weather, natural-disaster, and carrier-force-majeure exclusions.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-015",
+      "question": "How much does Expedited shipping cost on orders of at least $75?",
+      "ground_truth": "The Expedited price for an order total of at least $75 is $9.99.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-016",
+      "question": "What are the Overnight service's carriers and transit time?",
+      "ground_truth": "Overnight uses FedEx Priority or UPS Next Day Air and arrives the next business day.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-017",
+      "question": "What are the Overnight shipping prices below and at least $75?",
+      "ground_truth": "Overnight costs $29.99 for an order under $75 and $24.99 for an order of at least $75.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-018",
+      "question": "How does ThreadBox describe its Same-Day service?",
+      "ground_truth": "Same-Day uses DoorDash Drive, is available in select cities, delivers the same day for orders placed by noon, and is best effort rather than guaranteed.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-019",
+      "question": "Which cities have ThreadBox Same-Day shipping?",
+      "ground_truth": "The listed cities are New York City, Los Angeles, Chicago, Miami, Atlanta, Boston, Seattle, and Dallas.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-020",
+      "question": "What are the Same-Day prices below and at least $75?",
+      "ground_truth": "Same-Day costs $19.99 below $75 and $14.99 for an order total of at least $75.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-021",
+      "question": "What are the PO Box/APO/FPO shipping details?",
+      "ground_truth": "PO Box/APO/FPO orders use USPS Priority, take 5-10 business days, cost $6.99 below $75 or $4.99 at or above $75, and are not guaranteed.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-022",
+      "question": "When are domestic tracking numbers sent?",
+      "ground_truth": "Tracking numbers are emailed and sent by SMS when the customer has opted in, within 1-2 hours of shipment.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-023",
+      "question": "How often do ThreadBox tracking pages and carrier sites update?",
+      "ground_truth": "ThreadBox tracking pages update every four hours, while carrier sites update in near real time.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-024",
+      "question": "How many countries does ThreadBox ship to internationally and where do international orders originate?",
+      "ground_truth": "ThreadBox ships to 87 countries. International orders ship from Columbus, Ohio only.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-025",
+      "question": "Which carriers handle ThreadBox international orders?",
+      "ground_truth": "International orders are handled exclusively through FedEx International Priority or DHL Express, depending on destination.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-026",
+      "question": "What factors determine international shipping fees?",
+      "ground_truth": "Fees are calculated at checkout based on destination zone, package weight, and dimensional weight.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-027",
+      "question": "What are the Zone 1 international transit estimate, cost, duty treatment, and tracking level?",
+      "ground_truth": "Zone 1, Canada, is estimated at 3-6 business days, costs $12-$22, bills duties to the recipient at delivery through CBSA, and has full tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-028",
+      "question": "What are the Zone 2 international transit estimate, cost, duty treatment, and tracking level?",
+      "ground_truth": "Zone 2, Western Europe, is estimated at 5-9 business days, costs $22-$38, uses DDP with duties included in checkout, and has full tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-029",
+      "question": "What countries are examples of Zone 2?",
+      "ground_truth": "Examples include the UK, France, Germany, the Netherlands, and Sweden.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-030",
+      "question": "What are the Zone 3 international shipping terms?",
+      "ground_truth": "Zone 3 covers Australia and New Zealand, takes an estimated 7-12 business days, costs $28-$45, bills duties to the recipient through ATO or Customs NZ, and has full tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-031",
+      "question": "What are the Zone 4 international shipping terms?",
+      "ground_truth": "Zone 4 covers Japan, South Korea, Singapore, and Hong Kong, takes 6-10 business days, costs $25-$42, bills duties to the recipient, and has full tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-032",
+      "question": "What are the Zone 5 international shipping terms?",
+      "ground_truth": "Zone 5 covers Latin America, takes 8-16 business days, costs $30-$55, bills duties to the recipient, requires DDU for Brazil, and has partial tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-033",
+      "question": "What are the Zone 6 international shipping terms?",
+      "ground_truth": "Zone 6 covers the Middle East and South Asia, takes 9-18 business days, costs $35-$60, bills duties to the recipient, may require an import permit for India, and has partial tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-034",
+      "question": "What are the Zone 7 international shipping terms?",
+      "ground_truth": "Zone 7 covers the rest of the world, takes 10-21 business days, costs $40-$75 or more, bills duties to the recipient, and has limited tracking.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-035",
+      "question": "What does partial international tracking mean?",
+      "ground_truth": "Partial tracking provides scans at origin and destination, but there may be gaps while the package is in transit.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-036",
+      "question": "What does limited international tracking mean?",
+      "ground_truth": "Limited tracking confirms shipment and delivery only and has no in-transit updates.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-037",
+      "question": "How does ThreadBox handle duties and VAT for Zone 2?",
+      "ground_truth": "Zone 2 uses Delivered Duty Paid through a global customs broker. Duty and VAT are calculated and collected at checkout, so there are no additional delivery charges.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-038",
+      "question": "Who pays duties, taxes, and customs-broker fees outside Zone 2?",
+      "ground_truth": "For all other zones, ThreadBox ships Delivered Duty Unpaid and the recipient is responsible for import duties, taxes, and customs-broker fees.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-039",
+      "question": "Can ThreadBox predict or quote non-Zone-2 customs fees?",
+      "ground_truth": "No. ThreadBox cannot predict or quote those fees; customers should consult their country's customs authority.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-040",
+      "question": "Is ThreadBox responsible for packages held in customs?",
+      "ground_truth": "No. ThreadBox states that it is not responsible for packages held in customs.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-041",
+      "question": "Which destinations can ThreadBox not ship to?",
+      "ground_truth": "ThreadBox cannot ship to Cuba, Iran, North Korea, Syria, Russia, Belarus, or jurisdictions subject to OFAC sanctions.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-042",
+      "question": "What types of materials may be restricted from international shipping?",
+      "ground_truth": "Materials such as fur-trimmed items and exotic leather may not ship to California or countries with CITES restrictions.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-043",
+      "question": "How long does ThreadBox take to inspect returned items?",
+      "ground_truth": "The quality team inspects returned items within 2-3 business days after receipt at the facility.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-044",
+      "question": "What is the return window for unworn apparel with tags and original packaging?",
+      "ground_truth": "The return window is 45 days from delivery, with a refund to the original payment method, free return shipping via a prepaid label, and a packing slip or order number required.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-045",
+      "question": "What is the return policy for unworn apparel with tags but no original packaging?",
+      "ground_truth": "It may be returned within 30 days of delivery for a refund to the original payment method using a prepaid label. A $3 repackaging fee may apply.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-046",
+      "question": "What is the return policy for unworn items with tags removed?",
+      "ground_truth": "An unworn, unwashed item with tags removed may be returned within 15 days, but only for store credit. $6.99 is deducted from the refund or the customer may pay return shipping, and management approval may be required.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-047",
+      "question": "What is ThreadBox's policy for a worn item with a manufacturing defect?",
+      "ground_truth": "A defective worn item may be returned within 180 days of delivery for a full refund or replacement with free return shipping. Quality inspection and a photo at initiation are required.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-048",
+      "question": "Can worn apparel be returned for customer preference or fit?",
+      "ground_truth": "No. Worn items returned for preference or fit are not eligible.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-049",
+      "question": "What is the return policy for a gift without a receipt?",
+      "ground_truth": "A gift without a receipt may be returned within 30 days of estimated delivery for store credit at the current price. The customer pays return shipping and must provide a gift receipt or order number.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-050",
+      "question": "How should marketplace orders be returned?",
+      "ground_truth": "Marketplace orders follow the marketplace's policy and must not use the ThreadBox return portal.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-051",
+      "question": "What conditions cause an item to be classified as worn customer-preference merchandise?",
+      "ground_truth": "Odors, deodorant marks, pet hair, alterations, or other visible use can cause an item to be assessed as worn customer preference regardless of the stated reason.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-052",
+      "question": "What should a customer do first to initiate a ThreadBox return?",
+      "ground_truth": "Initiate it at threadbox.com/returns within the applicable return window using the order number from the confirmation email or Account > Orders.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-053",
+      "question": "What extra evidence is required for a defective-item return?",
+      "ground_truth": "The customer must upload one to three photos clearly showing the defect.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-054",
+      "question": "Where can a customer drop off a ThreadBox return?",
+      "ground_truth": "Returns may be dropped at a USPS location, FedEx Office, or authorized drop box.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-055",
+      "question": "May a ThreadBox return be placed in a residential mailbox?",
+      "ground_truth": "No. Customers should not place returns in residential mailboxes and should retain the drop-off receipt.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-056",
+      "question": "How long does return transit and inspection normally take after drop-off?",
+      "ground_truth": "The return typically reaches the facility 3-7 business days after drop-off, followed by 2-3 additional business days for inspection.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-057",
+      "question": "When is a return refund issued after inspection approval?",
+      "ground_truth": "The refund is issued within 5-10 business days after inspection approval; a bank may take additional time for a credit-card refund.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-058",
+      "question": "What exchanges does ThreadBox support?",
+      "ground_truth": "ThreadBox offers direct exchanges for a different size or color of the same style, subject to availability.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-059",
+      "question": "What are the eligibility and deadline rules for a direct exchange?",
+      "ground_truth": "The exchange must be initiated within 30 days of delivery for an unworn item with tags attached.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-060",
+      "question": "What happens if the requested exchange item is out of stock?",
+      "ground_truth": "ThreadBox issues a store credit instead.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-061",
+      "question": "How does a customer start an exchange in the returns portal?",
+      "ground_truth": "The customer selects Exchange instead of Return in the returns portal.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-062",
+      "question": "What does shipping cost for an exchange and how much is an expedited upgrade?",
+      "ground_truth": "Exchange items ship free by Standard service. Expedited shipping costs $9.99.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-063",
+      "question": "Does ThreadBox support cross-style exchanges?",
+      "ground_truth": "No. Cross-style exchanges are not supported; the customer must return the original item and place a new order.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-064",
+      "question": "What is Route Package Protection and when is it automatically added?",
+      "ground_truth": "It is optional shipment insurance offered through Route. It is automatically added to orders over $150 but can be removed during checkout.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-065",
+      "question": "How can customers add Route coverage to an order under $150?",
+      "ground_truth": "For orders under $150, Route coverage can be added at checkout for $0.98-$2.98 depending on order total.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-066",
+      "question": "Where are Route Package Protection claims filed?",
+      "ground_truth": "Claims are managed through Route at claims.route.com and are subject to Route's own terms.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-067",
+      "question": "What coverage applies when a package is marked delivered but not received?",
+      "ground_truth": "With Route, the customer may receive a full-order-value refund or reship. Without Route, ThreadBox offers a one-time courtesy reship for orders of at least $50 or $15 in store credit.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-068",
+      "question": "What is the claim deadline for a package marked delivered but not received?",
+      "ground_truth": "The claim must be filed within 15 days of the delivery scan.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-069",
+      "question": "What happens when a package is lost in transit with no delivery scan seven or more days beyond the estimate?",
+      "ground_truth": "Route provides a full refund or reship if purchased. ThreadBox also provides a full refund or reship without Route, and the claim is due within 30 days of the order date.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-070",
+      "question": "What is required for a damaged-on-arrival package claim?",
+      "ground_truth": "A photo of the damage and packaging is required, and the customer should keep all packaging materials. The claim deadline is within five days of delivery.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-071",
+      "question": "What remedy is available when ThreadBox sends the wrong item?",
+      "ground_truth": "ThreadBox can issue a full refund or send the correct item for free. The claim must be made within 30 days, and the customer should contact support and keep or donate the wrong item.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-072",
+      "question": "How are partially missing multi-item orders handled?",
+      "ground_truth": "Route covers the value of each missing item if purchased. Without Route, ThreadBox provides store credit for the missing-item value; the claim is due within 15 days and missing items should be listed in the returns portal.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-073",
+      "question": "What coverage applies to a high-value order over $500?",
+      "ground_truth": "Route covers up to $2,500, while ThreadBox covers up to $500 subject to its terms. The claim deadline is within 30 days, and a theft claim may require a police report.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-074",
+      "question": "How often can ThreadBox's standard stolen-package courtesy coverage be used?",
+      "ground_truth": "It applies once per customer account per rolling 12-month period. Repeated theft claims may require Route coverage for future orders.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-075",
+      "question": "Which product-page labels make an item final sale?",
+      "ground_truth": "Items marked Final Sale or Non-Returnable on the product page are final sale.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-076",
+      "question": "Are underwear, swimwear, and intimate apparel returnable?",
+      "ground_truth": "No. They are final sale under the hygiene policy, except for a confirmed manufacturing defect.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-077",
+      "question": "Are customized or made-to-order ThreadBox items returnable?",
+      "ground_truth": "No. Customized, monogrammed, and made-to-order items are final sale, except for a confirmed manufacturing defect.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-078",
+      "question": "What other products are final sale?",
+      "ground_truth": "Gift cards and store-credit vouchers, Black Friday Doorbuster items marked at checkout, and vintage or pre-owned ThreadBox Resale items are final sale.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-079",
+      "question": "Does the final-sale rule have an exception?",
+      "ground_truth": "Yes. Final-sale items may be returned or exchanged in the case of a confirmed manufacturing defect.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-080",
+      "question": "What is the holiday return extension for orders placed from November 15 through December 31?",
+      "ground_truth": "Those orders may be returned through January 31 of the following year.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-081",
+      "question": "Does the holiday return extension apply to final-sale items?",
+      "ground_truth": "No. The extension applies only to the standard return policy and does not extend final-sale eligibility.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-082",
+      "question": "Which countries are in Zone 1 and which carriers serve it?",
+      "ground_truth": "Zone 1 is Canada. FedEx International Economy is the primary carrier and UPS Standard is the backup carrier.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-083",
+      "question": "Which carriers serve Zone 2?",
+      "ground_truth": "Zone 2 uses FedEx International Priority as the primary carrier and DHL Express as the backup.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-084",
+      "question": "Which countries are included in Zone 3 and which carrier is primary?",
+      "ground_truth": "Zone 3 includes Australia and New Zealand. DHL Express is primary and FedEx International Priority is the backup.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-085",
+      "question": "Which countries are examples in Zone 4 and which carriers serve it?",
+      "ground_truth": "Zone 4 includes Japan, South Korea, Singapore, Hong Kong, and Taiwan. FedEx International Priority is primary and DHL Express is backup.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-086",
+      "question": "Which countries are included in Zone 5 and which carrier is primary?",
+      "ground_truth": "Zone 5 includes Mexico, Brazil, Argentina, Colombia, Chile, Peru, and Ecuador. DHL Express is primary and FedEx International Economy is backup.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-087",
+      "question": "Which countries are included in Zone 6 and which carriers serve it?",
+      "ground_truth": "Zone 6 includes the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Israel, India, and Pakistan. FedEx International Priority is primary and Aramex is backup.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-088",
+      "question": "How is Zone 7 defined and which carriers serve it?",
+      "ground_truth": "Zone 7 covers all other eligible destinations not listed in Zones 1-6. DHL Express is primary and the local postal service is backup.",
+      "source_pages": [
+        8
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-089",
+      "question": "What happens if an unworn item with tags attached is returned 40 days after delivery?",
+      "ground_truth": "It is within the 45-day window for unworn items with tags and original packaging, provided the required packaging or order documentation conditions are met.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-090",
+      "question": "What happens if an unworn item with tags removed is returned 20 days after delivery?",
+      "ground_truth": "It is outside the 15-day return window for an unworn item with tags removed and would not qualify under that row.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-091",
+      "question": "A customer wants to exchange a shirt for a different style. What should they do?",
+      "ground_truth": "ThreadBox does not support cross-style exchanges. The customer should return the original shirt and place a new order for the different style.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-092",
+      "question": "Can a Zone 2 customer be charged additional duties at delivery?",
+      "ground_truth": "No. Zone 2 uses DDP, so duty and VAT are included in the checkout total and there should be no additional delivery charges.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-093",
+      "question": "Is a Standard Plus order guaranteed to arrive within its 3-5 business-day transit estimate?",
+      "ground_truth": "No. Standard Plus is listed as not guaranteed, even though its estimated transit time is 3-5 business days.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-094",
+      "question": "What is the difference between ThreadBox and carrier tracking update frequency?",
+      "ground_truth": "ThreadBox's tracking page updates every four hours, while the carrier's own website updates in near real time.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-095",
+      "question": "A package is delivered but missing and the order total is $40. What standard courtesy remedy is listed without Route?",
+      "ground_truth": "Without Route, the standard coverage does not promise a courtesy reship for an order under $50; the listed standard remedy is a one-time courtesy reship for orders of at least $50 or $15 in store credit.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-096",
+      "question": "What is required to return an unworn item with original packaging?",
+      "ground_truth": "It must be within 45 days of delivery, have tags attached, include the original packaging, and include a packing slip or order number.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-097",
+      "question": "What is the maximum stated window for a worn defective apparel return?",
+      "ground_truth": "A worn item with a manufacturing defect may be returned within 180 days of delivery.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-098",
+      "question": "What is the claim deadline for an item damaged on arrival compared with a package marked delivered but not received?",
+      "ground_truth": "Damage-on-arrival claims are due within five days of delivery, while delivered-but-not-received claims are due within 15 days of the delivery scan.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-099",
+      "question": "What should a customer do before filing a merchant-related ThreadBox marketplace return?",
+      "ground_truth": "The customer should follow the marketplace's policy rather than the ThreadBox return portal, because marketplace orders are governed by the platform where they were purchased.",
+      "source_pages": [
+        1,
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "threadbox-100",
+      "question": "If an order is placed on December 20, through what date does the holiday extension allow a standard return?",
+      "ground_truth": "The standard return may be made through January 31 of the following year, because the order was placed between November 15 and December 31.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "ThreadBox Shipping and Returns Guide.pdf"
+    },
+    {
+      "id": "vaultpay-001",
+      "question": "What is the effective date and document reference for the VaultPay fee schedule?",
+      "ground_truth": "The Dispute Resolution Procedures & Comprehensive Fee Schedule is effective March 1, 2024, and its document reference is VP-FEE-2024-03.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-002",
+      "question": "How much advance notice does VaultPay give before changing fees or limits?",
+      "ground_truth": "Members are notified 30 days in advance through an in-app notification and email.",
+      "source_pages": [
+        1
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-003",
+      "question": "What is the monthly fee and overdraft-protection status for VaultBasic Checking?",
+      "ground_truth": "VaultBasic costs $0 per month, is always free, and has opt-in overdraft protection with a $15 event fee.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-004",
+      "question": "What conditions waive the VaultPlus monthly fee?",
+      "ground_truth": "The $9.99 VaultPlus fee is waived if monthly direct deposit is at least $500 or average daily balance is at least $1,500.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-005",
+      "question": "What are the VaultPlus overdraft-protection terms?",
+      "ground_truth": "VaultPlus overdraft protection is opt-in and costs $10 per event.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-006",
+      "question": "What conditions waive the VaultPremium monthly fee?",
+      "ground_truth": "The $24.99 VaultPremium fee is waived if monthly direct deposit is at least $3,000 or average balance is at least $10,000.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-007",
+      "question": "What overdraft protection is included with VaultPremium?",
+      "ground_truth": "VaultPremium includes overdraft protection with a $0 fee for up to $500 of coverage.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-008",
+      "question": "What is the monthly fee and overdraft status for VaultSavings?",
+      "ground_truth": "VaultSavings has no monthly fee and is always free; overdraft protection is not applicable.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-009",
+      "question": "What condition waives the VaultBusiness Basic monthly fee?",
+      "ground_truth": "The $14.99 fee is waived when the average monthly balance is at least $5,000.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-010",
+      "question": "What overdraft-protection terms apply to VaultBusiness Basic?",
+      "ground_truth": "It is opt-in and costs $25 per event.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-011",
+      "question": "What condition waives the VaultBusiness Pro monthly fee?",
+      "ground_truth": "The $39.99 fee is waived when the average monthly balance is at least $25,000.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-012",
+      "question": "What overdraft protection is included with VaultBusiness Pro?",
+      "ground_truth": "VaultBusiness Pro includes overdraft protection with a $0 fee for up to $2,000 of coverage.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-013",
+      "question": "When are VaultPay monthly fees assessed?",
+      "ground_truth": "Monthly fees are assessed on the last business day of the month.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-014",
+      "question": "When does meeting a fee-waiver condition during the month affect the monthly fee?",
+      "ground_truth": "If a fee-waiver condition is met at any point during the calendar month, the fee is not charged for that month.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-015",
+      "question": "How does VaultPay define an overdraft event?",
+      "ground_truth": "An overdraft occurs when a transaction is authorized or paid despite insufficient funds.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-016",
+      "question": "How does VaultPay define an NSF event?",
+      "ground_truth": "An NSF event occurs when a transaction is returned unpaid.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-017",
+      "question": "What is the maximum number of overdraft or NSF fees VaultPay applies per day?",
+      "ground_truth": "VaultPay applies a maximum of four overdraft or NSF fees per calendar day, regardless of the number of transactions.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-018",
+      "question": "What accounts or facilities can Overdraft Protection link to, and in what transfer increments does it operate?",
+      "ground_truth": "It can link to a VaultSavings account or an approved line of credit, and transfers occur in $50 increments.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-019",
+      "question": "What are VaultBasic's overdraft and NSF fees?",
+      "ground_truth": "VaultBasic charges $35 per paid overdraft item and $35 per returned NSF item.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-020",
+      "question": "What are VaultPlus's overdraft and NSF fees?",
+      "ground_truth": "VaultPlus charges $28 per paid overdraft item and $28 per returned NSF item.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-021",
+      "question": "What are VaultPremium's overdraft and NSF fees?",
+      "ground_truth": "VaultPremium has a $0 overdraft fee up to $500 of coverage and a $25 NSF fee per returned item.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-022",
+      "question": "What are VaultBusiness Basic's overdraft and NSF fees?",
+      "ground_truth": "VaultBusiness Basic charges $40 per paid overdraft item and $40 per returned NSF item.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-023",
+      "question": "What are VaultBusiness Pro's overdraft and NSF fees?",
+      "ground_truth": "VaultBusiness Pro has a $0 overdraft fee up to $2,000 of coverage and a $30 NSF fee per returned item.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-024",
+      "question": "What are the Overdraft Protection transfer fees by account tier?",
+      "ground_truth": "The transfer fee is $15 for VaultBasic, $10 for VaultPlus, $0 for VaultPremium, $25 for VaultBusiness Basic, and $0 for VaultBusiness Pro.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-025",
+      "question": "What extended-overdraft fees apply to VaultBasic and VaultPlus?",
+      "ground_truth": "VaultBasic charges $7 per day for an extended overdraft, capped at $35 per month. VaultPlus charges $5 per day, capped at $25 per month.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-026",
+      "question": "What extended-overdraft fee applies to VaultBusiness Basic?",
+      "ground_truth": "VaultBusiness Basic charges $10 per day for an extended overdraft, capped at $50 per month.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-027",
+      "question": "Which tiers have no extended-overdraft fee?",
+      "ground_truth": "VaultPremium and VaultBusiness Pro have no extended-overdraft fee.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-028",
+      "question": "What overdraft grace thresholds apply to VaultPlus, VaultPremium, and VaultBusiness Pro?",
+      "ground_truth": "VaultPlus waives balances negative by less than $5, VaultPremium waives balances negative by less than $50, and VaultBusiness Pro waives balances negative by less than $25.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-029",
+      "question": "Which tiers have no overdraft-grace threshold?",
+      "ground_truth": "VaultBasic and VaultBusiness Basic have no overdraft-grace threshold.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-030",
+      "question": "What daily NSF/overdraft caps apply to VaultBasic, VaultPlus, and VaultBusiness Basic?",
+      "ground_truth": "VaultBasic allows four fees per day with a $140 maximum, VaultPlus allows four with a $112 maximum, and VaultBusiness Basic allows three with a $120 maximum.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-031",
+      "question": "What is VaultPay's low-balance notification and same-day deposit grace rule?",
+      "ground_truth": "VaultPay sends a real-time push notification below a $10 balance. The member has until 11:59 PM ET on the same business day to make a deposit that brings the balance positive before an overdraft fee is assessed.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-032",
+      "question": "Which network processes domestic and international VaultPay wires?",
+      "ground_truth": "Domestic wires use the Fedwire Funds Service and international wires use the SWIFT network.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-033",
+      "question": "What happens when a wire request arrives after its cut-off time?",
+      "ground_truth": "It is processed on the next business day.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-034",
+      "question": "What extra review applies to international wires to FATF high-risk jurisdictions?",
+      "ground_truth": "They require additional compliance review, adding 2-5 business days, and VaultPay may decline transfers that trigger automated compliance flags.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-035",
+      "question": "What are VaultBasic domestic-wire minimum, per-transaction, daily, and monthly limits?",
+      "ground_truth": "The minimum is $25, the per-transaction and daily limits are $5,000, and the monthly limit is $20,000.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-036",
+      "question": "What fee and cut-off apply to a VaultBasic domestic wire?",
+      "ground_truth": "An outgoing wire costs $25, incoming wires cost $0, and the cut-off is 3:00 PM ET.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-037",
+      "question": "What are VaultPlus domestic-wire limits and fees?",
+      "ground_truth": "VaultPlus has a $25 minimum, $25,000 per-transaction and daily limits, a $100,000 monthly limit, an $18 outgoing fee, no incoming fee, and a 4:00 PM ET cut-off.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-038",
+      "question": "What are VaultPremium domestic-wire limits and fees?",
+      "ground_truth": "VaultPremium has a $25 minimum, $100,000 per-transaction and daily limits, an unlimited monthly limit subject to controls, a $10 outgoing fee, no incoming fee, and a 4:30 PM ET cut-off.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-039",
+      "question": "What are VaultBusiness domestic-wire limits and fees?",
+      "ground_truth": "VaultBusiness has a $100 minimum, a $250,000 per-transaction limit, a $500,000 daily limit, an unlimited monthly limit subject to controls, a $20 outgoing fee, no incoming fee, and a 4:30 PM ET cut-off.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-040",
+      "question": "What are the limits, fees, and cut-off for a personal international wire?",
+      "ground_truth": "The minimum is $100, the per-transaction and daily limits are $10,000, the monthly limit is $40,000, the outgoing fee is $40 plus a 0.75%-1.5% FX spread, the incoming fee is $15, and the cut-off is 2:00 PM ET.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-041",
+      "question": "What are the limits, fees, and cut-off for a VaultBusiness Pro international wire?",
+      "ground_truth": "The minimum is $100, the per-transaction limit is $100,000, the daily limit is $200,000, the monthly limit is unlimited subject to controls, the outgoing fee is $30 plus a 0.5%-1.0% FX spread, the incoming fee is $10, and the cut-off is 2:30 PM ET.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-042",
+      "question": "What limits and fees apply to Same-Day ACH?",
+      "ground_truth": "Same-Day ACH has a $1 minimum, a $1,000,000 per-transaction NACHA limit, monthly limits governed by NACHA, a $1.50 per-item outgoing fee, no incoming fee, and a 5:45 PM ET cut-off.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-043",
+      "question": "What reporting rule applies to a VaultPay wire over $10,000?",
+      "ground_truth": "Single transactions exceeding $10,000 are reported to FinCEN under BSA requirements.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-044",
+      "question": "What fee applies to a wire recall request?",
+      "ground_truth": "A wire recall request after submission incurs a $30 research fee regardless of outcome.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-045",
+      "question": "What happens to the recall fee when a wire recall succeeds?",
+      "ground_truth": "The $30 research fee is deducted from the returned funds.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-046",
+      "question": "What are the amendment fees before and after a wire settles?",
+      "ground_truth": "An amendment costs $20 if the wire has not settled. If it has settled, it costs $50 plus possible correspondent-bank fees.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-047",
+      "question": "Where can a VaultPay member initiate a dispute?",
+      "ground_truth": "They can use the VaultPay app at Account > Transactions > select the transaction > Dispute This Transaction, call 1-800-VAULTPAY, or submit a written dispute to VaultPay Dispute Operations, PO Box 7700, Wilmington, DE 19801.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-048",
+      "question": "Which regulations govern VaultPay unauthorized and fraudulent-charge disputes?",
+      "ground_truth": "Regulation E governs electronic fund transfers and Regulation Z governs credit transactions, as applicable.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-049",
+      "question": "What is the maximum debit/EFT liability when fraud is reported within two business days of learning of loss or theft?",
+      "ground_truth": "The maximum liability is $50.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-050",
+      "question": "What is the maximum debit/EFT liability when fraud is reported 3-60 days after the statement with the unauthorized transfer?",
+      "ground_truth": "The maximum liability is $500.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-051",
+      "question": "What may happen if a debit/EFT fraud report is made more than 60 days after statement transmission?",
+      "ground_truth": "Liability may be unlimited, up to the full amount of the loss.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-052",
+      "question": "What maximum liability applies to credit or charge products for fraud?",
+      "ground_truth": "The maximum is $50 regardless of timing, subject to exceptions.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-053",
+      "question": "When does VaultPay provide provisional credit for a debit dispute?",
+      "ground_truth": "It provides provisional credit within five business days of receiving the dispute, or within 10 business days for accounts open less than 30 days or when more time is needed for a new account.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-054",
+      "question": "Is provisional credit available for a wire-transfer dispute?",
+      "ground_truth": "No. Provisional credit is not available for wire transfers while the investigation is pending.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-055",
+      "question": "What is VaultPay's standard fraud-dispute investigation deadline?",
+      "ground_truth": "VaultPay investigates within 10 business days.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-056",
+      "question": "When can the fraud-dispute investigation take up to 45 days?",
+      "ground_truth": "The 45-day period applies to POS debit disputes, international transactions, or new accounts.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-057",
+      "question": "How does VaultPay notify a member about a dispute decision?",
+      "ground_truth": "VaultPay sends a written outcome through an in-app message and email within three business days after completing the investigation.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-058",
+      "question": "What happens to provisional credit when a dispute is resolved in the member's favor?",
+      "ground_truth": "The provisional credit becomes permanent.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-059",
+      "question": "What notice is given before a denied provisional credit is reversed?",
+      "ground_truth": "The member receives at least five business days' notice before the reversal.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-060",
+      "question": "What documents may VaultPay request for a fraud dispute?",
+      "ground_truth": "It may request a government photo ID, a signed fraud affidavit, a police report or FTC Identity Theft Report, merchant receipts or communications, and proof of address if contact information recently changed.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-061",
+      "question": "When must a fraud affidavit be notarized?",
+      "ground_truth": "It must be notarized for claims over $2,500.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-062",
+      "question": "How soon can a member request a re-investigation after a dispute decision?",
+      "ground_truth": "The member may request re-investigation within 10 calendar days of the decision notice and should provide new evidence not available initially.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-063",
+      "question": "How long does VaultPay have to complete a re-investigation?",
+      "ground_truth": "VaultPay completes the re-investigation within 10 additional business days.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-064",
+      "question": "Where can a member complain if a re-investigated dispute remains unresolved?",
+      "ground_truth": "They may file a complaint with the Consumer Financial Protection Bureau at consumerfinance.gov/complaint or by calling 1-855-411-2372.",
+      "source_pages": [
+        5
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-065",
+      "question": "What is a VaultPay chargeback used for?",
+      "ground_truth": "It is used when a merchant charged incorrectly, failed to deliver goods or services, or refused a valid refund.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-066",
+      "question": "How is a merchant chargeback different from a fraud dispute?",
+      "ground_truth": "A chargeback concerns a merchant dispute and follows Visa/Mastercard network rules, while a fraud dispute concerns unauthorized activity and is governed by Regulation E or Regulation Z as applicable.",
+      "source_pages": [
+        4,
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-067",
+      "question": "What must a member do before VaultPay pursues a merchant chargeback?",
+      "ground_truth": "The member must make a good-faith attempt to resolve the matter directly with the merchant first.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-068",
+      "question": "What evidence and filing period apply to a merchant no-delivery dispute?",
+      "ground_truth": "It must be filed within 120 days of the transaction and requires the order confirmation, proof of no delivery, and merchant communications. Typical resolution is 30-45 days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-069",
+      "question": "What evidence and filing period apply to a wrong-amount chargeback?",
+      "ground_truth": "It must be filed within 120 days and requires a receipt showing the correct amount; typical resolution is 15-30 days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-070",
+      "question": "What evidence and filing period apply to a duplicate-charge chargeback?",
+      "ground_truth": "It must be filed within 120 days and requires both transaction records; typical resolution is 15-30 days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-071",
+      "question": "What evidence and filing period apply to defective or not-as-described goods?",
+      "ground_truth": "The dispute must be filed within 120 days of discovery and requires photos, a description, and proof that the merchant refused a refund. Typical resolution is 45-75 days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-072",
+      "question": "What evidence and filing period apply when a cancelled subscription is still charged?",
+      "ground_truth": "It must be filed within 120 days of the post-cancellation charge and requires cancellation confirmation and the cancellation date. Typical resolution is 30-45 days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-073",
+      "question": "What evidence and deadline apply when a merchant has not processed an agreed credit?",
+      "ground_truth": "It must be filed within 30 days of the expected credit date and requires proof that the merchant agreed to issue the credit. Typical resolution is 20-35 days.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-074",
+      "question": "Why should a member wait before filing a chargeback after requesting a merchant refund?",
+      "ground_truth": "Filing while a merchant refund is pending may cause double recovery, which violates network rules. The member should wait 5-10 business days after requesting the refund.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-075",
+      "question": "What are the in-network ATM fees across VaultPay account groups?",
+      "ground_truth": "In-network VaultPay/Allpoint ATM withdrawals cost $0 for VaultBasic, VaultPlus, VaultPremium, and the Business tiers.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-076",
+      "question": "What are the domestic out-of-network ATM fees?",
+      "ground_truth": "VaultBasic charges $3 plus the operator fee; VaultPlus charges $2.50 plus the operator fee; VaultPremium gives two free per month then charges $2; Business tiers charge $3 plus the operator fee.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-077",
+      "question": "What international ATM fee and currency-conversion charge apply to VaultBasic?",
+      "ground_truth": "VaultBasic charges $5 plus a 3% currency-conversion charge.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-078",
+      "question": "What international ATM fee and currency-conversion charge apply to VaultPlus?",
+      "ground_truth": "VaultPlus charges $4 plus a 2% currency-conversion charge.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-079",
+      "question": "What international ATM fee and currency-conversion charge apply to VaultPremium?",
+      "ground_truth": "VaultPremium charges $2 plus a 1% currency-conversion charge.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-080",
+      "question": "What international ATM fee and currency-conversion charge apply to Business tiers?",
+      "ground_truth": "Business tiers charge $5 plus a 3% currency-conversion charge.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-081",
+      "question": "What foreign-transaction card-purchase fees apply to each account group?",
+      "ground_truth": "VaultBasic charges 3%, VaultPlus 2%, VaultPremium $0, and Business tiers 2.5% of the transaction.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-082",
+      "question": "What are the standard card-replacement fees and delivery times?",
+      "ground_truth": "Standard replacement takes 7-10 days and costs $0 for all account groups.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-083",
+      "question": "What are the expedited card-replacement fees and delivery times?",
+      "ground_truth": "Expedited replacement takes 2-3 days and costs $15 for VaultBasic, $10 for VaultPlus, $0 for VaultPremium, and $15 for Business tiers.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-084",
+      "question": "What are the same-day card-replacement fees?",
+      "ground_truth": "Same-day replacement costs $30 for VaultBasic, $25 for VaultPlus, $15 for VaultPremium, and $30 for Business tiers.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-085",
+      "question": "How many additional virtual cards can be issued without a fee?",
+      "ground_truth": "Additional virtual-card issuance is free for VaultBasic and VaultPlus; VaultPremium includes up to five virtual cards, and Business tiers include up to 20.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-086",
+      "question": "What fee applies when closing an account that has been open for less than 90 days?",
+      "ground_truth": "There is a $25 early-closure fee.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-087",
+      "question": "What fee applies when closing an account that has been open for at least 90 days?",
+      "ground_truth": "There is no closure fee.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-088",
+      "question": "When does the dormancy fee begin and what is its amount?",
+      "ground_truth": "After 12 months of no activity and a 12-month notice period, VaultPay charges $5 per month for dormancy.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-089",
+      "question": "What happens when a dormant account is escheated to the state?",
+      "ground_truth": "After 3-5 years of dormancy under state law, the balance is remitted to the state and VaultPay charges no fee.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-090",
+      "question": "What is the legal-hold or levy processing fee?",
+      "ground_truth": "It is $100 per legal order received.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-091",
+      "question": "What is the garnishment processing fee?",
+      "ground_truth": "It is $75 per garnishment order.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-092",
+      "question": "What are the paper statement and returned-mail fees?",
+      "ground_truth": "Paper statements cost $3 per month if opted in. Returned mail costs $5 per occurrence after the first return.",
+      "source_pages": [
+        7
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-093",
+      "question": "A VaultPlus member has a $4 negative balance. Is the overdraft-grace threshold relevant?",
+      "ground_truth": "Yes. VaultPlus waives balances negative by less than $5, so a $4 negative balance falls within the listed grace threshold.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-094",
+      "question": "A member reports a debit-card fraud 1 business day after learning of the theft. What maximum liability does the schedule state?",
+      "ground_truth": "The maximum debit/EFT liability is $50 when reported within two business days of learning of the loss or theft.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-095",
+      "question": "A merchant agreed to issue a credit but has not done so. How long does the member have to file a chargeback?",
+      "ground_truth": "The member has 30 days from the expected credit date and must provide proof that the merchant agreed to issue the credit.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-096",
+      "question": "What is the difference between a domestic wire and Same-Day ACH under the schedule?",
+      "ground_truth": "Domestic wires use Fedwire, have tier-specific minimums, limits, fees, and cut-offs, while Same-Day ACH is governed by NACHA, has a $1 minimum, a $1,000,000 per-transaction limit, a $1.50 item fee, and a 5:45 PM ET cut-off.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-097",
+      "question": "Does VaultPay promise unlimited monthly wire volume for premium or business accounts without conditions?",
+      "ground_truth": "No. Unlimited monthly limits are subject to VaultPay's internal risk controls and regulatory reporting obligations.",
+      "source_pages": [
+        3
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-098",
+      "question": "What is the maximum stated overdraft/NSF daily fee count, and which tier is listed with no daily cap?",
+      "ground_truth": "The general policy maximum is four fees per calendar day. The table lists VaultPremium and VaultBusiness Pro as N/A for the daily cap, while VaultBusiness Basic is listed at three fees per day.",
+      "source_pages": [
+        2
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-099",
+      "question": "What remedy may follow if VaultPay denies a dispute after provisional credit?",
+      "ground_truth": "The provisional credit is reversed after at least five business days' notice, and the member may request the documents used in the investigation.",
+      "source_pages": [
+        4
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    },
+    {
+      "id": "vaultpay-100",
+      "question": "Which account tiers have no foreign-transaction fee for card purchases?",
+      "ground_truth": "VaultPremium has a $0 foreign-transaction fee; VaultBasic, VaultPlus, and Business tiers have percentage fees.",
+      "source_pages": [
+        6
+      ],
+      "verified_passes": 2,
+      "source_document": "VaultPay Dispute Resolution & Fee Schedule.pdf"
+    }
+  ]
+}

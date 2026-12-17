@@ -12,6 +12,7 @@ load_dotenv()
 from app.celery_app import celery_app
 from app.database import SessionLocal
 from app import models
+from app.services.rag.corpus import invalidate_bm25_cache
 
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -69,6 +70,7 @@ def process_document_task(self, doc_id: int):
 
         doc.status = "active"
         db.commit()
+        invalidate_bm25_cache(collection_name=COLLECTION_NAME, user_id=doc.user_id)
         print(f"[+] Task: Successfully indexed: {doc.file_name}")
 
     except Exception as exc:

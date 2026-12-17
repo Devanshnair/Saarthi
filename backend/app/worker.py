@@ -42,6 +42,11 @@ def process_pending_files():
         )
         doc.status = "active"
         db.commit()
+        try:
+            from app.services.rag.corpus import invalidate_bm25_cache
+            invalidate_bm25_cache(collection_name=COLLECTION_NAME, user_id=doc.user_id)
+        except Exception:
+            pass
         print(f"[+] Successfully indexed: {doc.file_name}")
 
     except Exception as e:
